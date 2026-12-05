@@ -10,6 +10,20 @@ All notable changes to this project are written here. The format follows
 
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
+### Changed
+
+- Checked all 6,355 stroke counts against EDRDG's KANJIDIC2 database 2026-339 (2026-12-05). The stroke counts and radical memberships are unchanged.
+- Updated the picker and embed guides and checked the printed output in the README's lookup examples.
+
+### Fixed
+
+- Keep chosen parts in the displayed stroke-group order and look up parts for one whole Unicode character at a time.
+- Apply initial and updated picker selections consistently, including repeated keys or display forms and selections with no matches.
+- Follow inherited language changes, refresh the picker's accessible name, and restore element defaults when attributes or metadata overrides are removed.
+- Complete the Japanese picker strings, localize load failures and apply the interface language to result button labels.
+- Keep keyboard focus on the result button when it opens a kanji card.
+- Apply the usual form, count and name fallbacks to unknown keys that share a name with an object property.
+
 ## [1.1.2] - 2026-11-02
 
 The stroke counts are checked against EDRDG's newest KANJIDIC2 (database 2026-305, 2026-11-01; they were from 2026-274, 2026-10-01). Nothing a player sees has changed.

@@ -47,7 +47,7 @@ const NAMES: Readonly<Record<string, RadicalNameEntry>> = RADICAL_NAMES.names;
  * ```
  */
 export function radicalName(key: string): string | null {
-  return NAMES[key]?.name ?? null;
+  return radicalNameEntry(key)?.name ?? null;
 }
 
 /** Everything Kanji alive says about a RADKFILE radical: its name, romaji, English meaning, position and Kangxi number. Null where it says nothing.
@@ -62,7 +62,7 @@ export function radicalName(key: string): string | null {
  * ```
  */
 export function radicalNameEntry(key: string): RadicalNameEntry | null {
-  return NAMES[key] ?? null;
+  return Object.hasOwn(NAMES, key) ? NAMES[key]! : null;
 }
 
 /**

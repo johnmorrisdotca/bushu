@@ -115,8 +115,8 @@ export type BushuMount = {
   chosen(): string[];
   /** The kanji that match, all of them, in the order drawn. */
   matches(): string[];
-  /** Change a setting later: the words, the limit, the names or the strokes. */
-  set(options: Partial<Pick<BushuMountOptions, "language" | "limit" | "names" | "strokes">>): void;
+  /** Change the language, limit, metadata or selected parts. Replacing the selection emits one change if the parts differ. */
+  set(options: Partial<Pick<BushuMountOptions, "language" | "limit" | "names" | "strokes" | "chosen">>): void;
   destroy(): void;
 };
 
@@ -179,16 +179,26 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     if (!known.has(radicalForm(radical)) && !byShape.has(radicalForm(radical)))
       byShape.set(radicalForm(radical), radical);
   const keyOf = (part: string): string | null => (known.has(part) ? part : (byShape.get(part) ?? null));
+  const orderedKeys = (parts: readonly string[]) =>
+    orderChosen(grid, [...new Set(parts.map(keyOf).filter((key): key is string => key !== null))]);
   let names = options.names;
   let strokes = options.strokes;
-  let limit = options.limit ?? BUSHU_RESULT_LIMIT;
-  let language: BushuLanguage =
-    options.language ??
-    bushuLanguageOf(host.closest("[lang]")?.getAttribute("lang") ?? host.ownerDocument.documentElement.lang);
-  let chosen = orderChosen(
-    grid,
-    (options.chosen ?? []).map(keyOf).filter((key): key is string => key !== null),
-  );
+  const resultLimit = (value: number | undefined): number =>
+    value !== undefined && Number.isInteger(value) && value > 0 ? value : BUSHU_RESULT_LIMIT;
+  let limit = resultLimit(options.limit);
+  const languageSources: Element[] = [];
+  for (let ancestor: Element | null = host; ancestor !== null; ) {
+    languageSources.push(ancestor);
+    const root = ancestor.getRootNode();
+    ancestor = ancestor.parentElement ?? (root.nodeType === 11 && "host" in root ? (root as ShadowRoot).host : null);
+  }
+  const page = host.ownerDocument.documentElement;
+  if (!languageSources.includes(page)) languageSources.push(page);
+  const inheritedLanguage = () =>
+    bushuLanguageOf(languageSources.find((element) => element.hasAttribute("lang"))?.getAttribute("lang"));
+  let languageOverride = options.language;
+  let language = languageOverride ?? inheritedLanguage();
+  let chosen = orderedKeys(options.chosen ?? []);
   let selected: string | null = options.kanji ?? null;
   let matches: string[] = [];
   let destroyed = false;
@@ -221,6 +231,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
 
   /** The tiles, once: the grid by stroke count. A change of language draws them again, for their labels. */
   function buildGrid(): void {
+    root.lang = language;
     tiles.clear();
     gridBox.replaceChildren();
     gridBox.setAttribute("aria-label", say("gridLabel"));
@@ -367,12 +378,14 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     results.replaceChildren();
     const shown = matches.slice(0, limit);
     for (const kanji of shown) {
-      const button = make("button", "bp-kanji", kanji);
+      const button = make("button", "bp-kanji");
       button.type = "button";
       button.dataset.kanji = kanji;
-      button.lang = "ja";
       button.setAttribute("aria-label", say("pick", { kanji }));
       button.setAttribute("aria-pressed", String(kanji === selected));
+      const glyph = make("span", "bp-kanji-glyph", kanji);
+      glyph.lang = "ja";
+      button.append(glyph);
       button.addEventListener("click", () => api.select(kanji));
       results.append(button);
     }
@@ -420,7 +433,9 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     },
     select(kanji) {
       selected = kanji;
-      draw();
+      for (const button of results.querySelectorAll<HTMLButtonElement>(".bp-kanji"))
+        button.setAttribute("aria-pressed", String(button.dataset.kanji === selected));
+      drawDetail();
       const detailNow = eventDetail();
       if (kanji !== null) {
         options.onPick?.(detailNow);
@@ -430,24 +445,48 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     chosen: () => [...chosen],
     matches: () => [...matches],
     set(next) {
-      if (next.language !== undefined) language = next.language;
-      if (next.limit !== undefined) limit = next.limit;
+      if ("language" in next) {
+        languageOverride = next.language;
+        language = languageOverride ?? inheritedLanguage();
+        host.setAttribute("aria-label", say("pickerLabel"));
+      }
+      if ("limit" in next) limit = resultLimit(next.limit);
       if ("names" in next) names = next.names;
       if ("strokes" in next) strokes = next.strokes;
-      buildGrid();
-      draw();
+      if ("language" in next || "names" in next) buildGrid();
+      const wanted = next.chosen === undefined ? chosen : orderedKeys(next.chosen);
+      if (wanted.length === chosen.length && wanted.every((key, index) => key === chosen[index])) draw();
+      else {
+        chosen = wanted;
+        changed();
+      }
     },
     destroy() {
       destroyed = true;
       clearTimeout(copiedTimer);
+      languageObserver?.disconnect();
       host.replaceChildren();
       host.classList.remove("bushu");
       host.removeAttribute("role");
     },
   };
 
+  const Observer = host.ownerDocument.defaultView?.MutationObserver;
+  const languageObserver =
+    Observer === undefined
+      ? undefined
+      : new Observer(() => {
+          const next = languageOverride ?? inheritedLanguage();
+          if (next === language) return;
+          const usesDefaultLabel = host.getAttribute("aria-label") === say("pickerLabel");
+          language = next;
+          if (usesDefaultLabel) host.setAttribute("aria-label", say("pickerLabel"));
+          buildGrid();
+          draw();
+        });
   host.setAttribute("aria-label", say("pickerLabel"));
   buildGrid();
   draw();
+  for (const element of languageSources) languageObserver?.observe(element, { attributeFilter: ["lang"] });
   return api;
 }

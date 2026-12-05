@@ -20,8 +20,8 @@ picker.clear();
 picker.destroy();
 ```
 
-`toggle` and `remove` accept keys or supported forms. Initial unknown parts are dropped. An unusable part is not added by `toggle`; chosen parts can still be removed. `select(null)` closes the kanji card. `set` updates language, limit, names or strokes, while custom radical data belongs to mount creation.
+`toggle` and `remove` accept keys or supported forms. `toggle` can add a usable part or remove a chosen one. `select(null)` closes the kanji card. `set` updates language, limit, names, strokes or the full `chosen` array. Initial and replacement selections discard unknown or repeated keys and can produce zero matches. Pass custom radical data when mounting.
 
 ## Results and lifecycle
 
-The default display limit is 120. `matches()` returns the complete current match list; the displayed subset and narrowing message do not change the lookup’s answer. Names and stroke callbacks are optional, so a host can supply its own data sources. Destroy the picker once its host is removed. Browser-only examples are typechecked without running a DOM in Node.
+The default display limit is 120. `matches()` returns the complete current match array. The `matches` field in an event or callback gives the total count. Names and stroke callbacks are optional. With no explicit language, the picker follows the nearest `lang` attribute. Call `destroy()` when removing the host.

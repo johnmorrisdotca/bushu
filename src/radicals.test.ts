@@ -93,6 +93,11 @@ describe("orderChosen", () => {
   it("drops a radical the grid does not have", () => {
     expect(orderChosen(ENTRIES, ["日", "x"])).toEqual(["日"]);
   });
+
+  it("follows the drawn stroke groups and keeps the index order within each group", () => {
+    const radicals = [ENTRIES[2]!, ENTRIES[3]!, ENTRIES[1]!, ENTRIES[0]!];
+    expect(orderChosen(radicals, ["日", "寺", "一", "月"])).toEqual(["一", "月", "日", "寺"]);
+  });
 });
 
 /*
@@ -126,6 +131,16 @@ describe("radicalsInKanji", () => {
 
   it("does not confuse one character's radicals with another's", () => {
     expect(radicalsInKanji(entries, "海").map((entry) => entry.radical)).toEqual(["水"]);
+  });
+
+  it("looks up one whole code point and breaks stroke ties by code point", () => {
+    const index = [
+      { radical: "𠆢", strokes: 2, kanji: "𠀀明" },
+      { radical: "龴", strokes: 2, kanji: "𠀀明" },
+    ];
+    expect(radicalsInKanji(index, "𠀀").map((entry) => entry.radical)).toEqual(["龴", "𠆢"]);
+    expect(radicalsInKanji(index, "𠀀明")).toEqual([]);
+    expect(radicalsInKanji(index, "\ud840")).toEqual([]);
   });
 });
 
