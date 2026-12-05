@@ -231,6 +231,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
 
   /** The tiles, once: the grid by stroke count. A change of language draws them again, for their labels. */
   function buildGrid(): void {
+    root.lang = language;
     tiles.clear();
     gridBox.replaceChildren();
     gridBox.setAttribute("aria-label", say("gridLabel"));
@@ -377,12 +378,14 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     results.replaceChildren();
     const shown = matches.slice(0, limit);
     for (const kanji of shown) {
-      const button = make("button", "bp-kanji", kanji);
+      const button = make("button", "bp-kanji");
       button.type = "button";
       button.dataset.kanji = kanji;
-      button.lang = "ja";
       button.setAttribute("aria-label", say("pick", { kanji }));
       button.setAttribute("aria-pressed", String(kanji === selected));
+      const glyph = make("span", "bp-kanji-glyph", kanji);
+      glyph.lang = "ja";
+      button.append(glyph);
       button.addEventListener("click", () => api.select(kanji));
       results.append(button);
     }
@@ -430,7 +433,9 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     },
     select(kanji) {
       selected = kanji;
-      draw();
+      for (const button of results.querySelectorAll<HTMLButtonElement>(".bp-kanji"))
+        button.setAttribute("aria-pressed", String(button.dataset.kanji === selected));
+      drawDetail();
       const detailNow = eventDetail();
       if (kanji !== null) {
         options.onPick?.(detailNow);
@@ -479,9 +484,9 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
           buildGrid();
           draw();
         });
-  for (const element of languageSources) languageObserver?.observe(element, { attributeFilter: ["lang"] });
   host.setAttribute("aria-label", say("pickerLabel"));
   buildGrid();
   draw();
+  for (const element of languageSources) languageObserver?.observe(element, { attributeFilter: ["lang"] });
   return api;
 }

@@ -1,6 +1,6 @@
 /**
  * THE WORDS BUSHU SAYS, in English and Japanese: what the picker's buttons and lines of words say, and what a screen reader hears.
- * Plain data, so a page can read them, replace a few, or add a language of its own beside these two.
+ * A page can read or override the strings for either supported language.
  *
  * `{name}` in a line is a value filled in; a line `foo` that has a `fooOne` beside it is said as `fooOne` when its `{n}` is 1.
  *
@@ -52,6 +52,7 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
     copy: "Copy",
     copied: "Copied",
     pick: "Show the parts of {kanji}",
+    loadError: "The radical picker could not load.",
   },
   ja: {
     pickerLabel: "部品から漢字を探す",
@@ -62,8 +63,11 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
     resultsLabel: "選んだ部品をすべて含む漢字",
     gridLabel: "部品（画数順）",
     groupLabel: "{n}画",
+    groupLabelOne: "1画",
     tileLabel: "{part}、{name}、{n}画",
+    tileLabelOne: "{part}、{name}、1画",
     tileLabelBare: "{part}、{n}画",
+    tileLabelBareOne: "{part}、1画",
     chooseSome: "漢字の中に見える部品を選んでください。",
     found: "この部品をすべて含む漢字は{n}字です。",
     foundOne: "この部品をすべて含む漢字は1字です。",
@@ -72,10 +76,12 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
     detailEmpty: "漢字をタップすると、その部品が見られます。",
     detailTitle: "{kanji}の部品",
     detailStrokes: "{n}画",
+    detailStrokesOne: "1画",
     detailUnknown: "{kanji}は索引にありません。",
     copy: "コピー",
     copied: "コピーしました",
     pick: "{kanji}の部品を見る",
+    loadError: "部首選択画面を読み込めませんでした。",
   },
 };
 
@@ -91,11 +97,7 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
  * ```
  */
 export function bushuLanguageOf(tag: string | null | undefined): BushuLanguage {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  return /^ja(?:-|$)/i.test(tag ?? "") ? "ja" : "en";
 }
 
 /** A line in a language, with its `{name}` values filled in, and its `One` form when `n` is 1.
@@ -113,7 +115,10 @@ export function bushuLanguageOf(tag: string | null | undefined): BushuLanguage {
  */
 export function bushuSay(language: BushuLanguage, key: string, values: Record<string, string | number> = {}): string {
   const table = BUSHU_STRINGS[language];
-  const one = values.n === 1 && `${key}One` in table ? `${key}One` : key;
-  const line = table[one] ?? BUSHU_STRINGS.en[one] ?? table[key] ?? BUSHU_STRINGS.en[key] ?? key;
-  return line.replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
+  const one = values.n === 1 && Object.hasOwn(table, `${key}One`) ? `${key}One` : key;
+  const english = BUSHU_STRINGS.en;
+  const line = Object.hasOwn(table, one) ? table[one]! : Object.hasOwn(english, one) ? english[one]! : key;
+  return line.replace(/\{(\w+)\}/g, (whole, name: string) =>
+    Object.hasOwn(values, name) ? String(values[name]) : whole,
+  );
 }

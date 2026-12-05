@@ -18,16 +18,16 @@
       "gzip": 17090
     },
     "./picker": {
-      "minified": 243696,
-      "gzip": 89962
+      "minified": 244191,
+      "gzip": 90123
     },
     "./element": {
-      "minified": 249432,
-      "gzip": 92139
+      "minified": 250080,
+      "gzip": 92331
     },
     "./element/define": {
-      "minified": 249437,
-      "gzip": 92141
+      "minified": 250085,
+      "gzip": 92333
     }
   }
 }

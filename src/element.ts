@@ -1,7 +1,7 @@
 import { embedColorScheme, embedWidth, writeAttribute } from "./embed-attributes.ts";
 import { loadBushuData } from "./load.ts";
 import { type BushuMount, type BushuMountOptions, mountBushu } from "./picker.ts";
-import { bushuLanguageOf } from "./strings.ts";
+import { bushuLanguageOf, bushuSay } from "./strings.ts";
 import { BUSHU_STYLE } from "./style.ts";
 
 /**
@@ -170,7 +170,11 @@ export class BushuPicker extends ElementBase {
         const message = error instanceof Error ? error.message : String(error);
         const status = this.ownerDocument.createElement("p");
         status.setAttribute("role", "status");
-        status.textContent = message;
+        const language =
+          this.#settings().language ??
+          bushuLanguageOf(this.closest("[lang]")?.getAttribute("lang") ?? this.ownerDocument.documentElement.lang);
+        status.lang = language;
+        status.textContent = bushuSay(language, "loadError");
         this.replaceChildren(status);
         this.dispatchEvent(new CustomEvent("bushu-error", { bubbles: true, composed: true, detail: { message } }));
       });

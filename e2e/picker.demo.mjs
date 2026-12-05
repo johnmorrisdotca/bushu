@@ -84,6 +84,16 @@ test("a kanji tapped shows its parts, and a part there is chosen with a tap", as
   expect(errors).toEqual([]);
 });
 
+test("opening a kanji card keeps keyboard focus on the result", async ({ page }) => {
+  await open(page, "?lang=en&help=off&parts=日月");
+  const result = picker(page).getByRole("button", { name: "Show the parts of 明" });
+  await expect(result.locator("[lang=ja]")).toHaveText("明");
+  await result.press("Enter");
+  await expect(result).toBeFocused();
+  await expect(result).toHaveAttribute("aria-pressed", "true");
+  await expect(picker(page).locator(".bp-big")).toHaveText("明");
+});
+
 test("the page does not scroll sideways, and the boxes keep their height whatever is chosen", async ({ page }) => {
   const errors = await open(page, "?lang=en&help=off&parts=");
   const heights = async () =>
