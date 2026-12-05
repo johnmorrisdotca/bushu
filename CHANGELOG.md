@@ -6,8 +6,12 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+A minor version: the picker and its element follow their settings more faithfully, and the stroke counts are checked again. Nothing that 1.1.2 gave is taken away.
+
 ### Added
 
+- The picker's `set` also takes `chosen`, to replace the selected parts at once (one `bushu-change` when they differ).
 - The README opens with the package's thumbnail, and the demo carries it as its link preview (og:image) and publishes the card, a dark card and an icon on Pages at `thumbnail.png`, `thumbnail-dark.png` and `icon.png`.
 
 ### Changed
