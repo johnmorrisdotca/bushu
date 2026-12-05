@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Give the RADKFILE key 母 the Kanji alive name なかれ and the English gloss “mother”.
+
 ### Fixed
 
 - Draw the two-stroke component 𠂉 for the RADKFILE key 乞, as specified by KRADFILE, and keep the kanji 乞's three-stroke count.

@@ -5,7 +5,7 @@
  * licence (https://creativecommons.org/licenses/by/4.0/); its radicals table is read from one commit of
  * https://github.com/kanjialive/kanji-data-media. These names are derived from it and are under the same licence (see NOTICE.md).
  *
- * 227 of RADKFILE's 253 radicals have a name; the other 26 are components no school lists as a radical, and are left out rather than guessed.
+ * 228 of RADKFILE's 253 radicals have a sourced name. The other 25 are left out.
  * Keyed by the RADKFILE key, as everything about a radical is, so a stand-in is looked up as written: 汁 answers さんずい.
  *
  * @example
@@ -162,6 +162,7 @@ export const RADICAL_NAMES: {
     "穴": { name: "あな", romaji: "ana", meaning: "hole", position: null, kangxi: 116 },
     "立": { name: "たつ", romaji: "tatsu", meaning: "to stand", position: null, kangxi: 117 },
     "初": { name: "ころもへん", romaji: "koromohen", meaning: "clothing", position: "へん", kangxi: 145 },
+    "母": { name: "なかれ", romaji: "nakare", meaning: "mother", position: null, kangxi: 80 },
     "買": { name: "あみがしら", romaji: "amigashira", meaning: "net", position: "かんむり", kangxi: 122 },
     "牙": { name: "きば", romaji: "kiba", meaning: "fang", position: null, kangxi: 92 },
     "瓜": { name: "うり", romaji: "uri", meaning: "melon", position: null, kangxi: 97 },

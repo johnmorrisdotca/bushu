@@ -29,8 +29,7 @@ describe("what a Japanese school calls a radical", () => {
     expect(radicalName("心")).toBe("こころ");
   });
 
-  /* A component no school lists as a radical is not given a name it lacks. */
-  it("says nothing for a component that is not a radical", () => {
+  it("returns null for keys without a sourced name", () => {
     expect(radicalName("九")).toBeNull();
     expect(radicalName("井")).toBeNull();
     expect(radicalName("マ")).toBeNull();
@@ -46,6 +45,17 @@ describe("what a Japanese school calls a radical", () => {
       position: "へん",
       kangxi: 85,
     });
+  });
+
+  it("names the 母 form of radical 80 and keeps the gloss for 毋", () => {
+    expect(radicalNameEntry("母")).toEqual({
+      name: "なかれ",
+      romaji: "nakare",
+      meaning: "mother",
+      position: null,
+      kangxi: 80,
+    });
+    expect(radicalNameEntry("毋")?.meaning).toBe("not");
   });
 
   it("names nearly all of the index, every one in hiragana", () => {
@@ -88,7 +98,7 @@ describe("the same names by shape", () => {
     expect(radicalNameForShape("阝")).toBe("おおざと");
   });
 
-  it("says nothing for a component no school names", () => {
+  it("returns null for shapes without a sourced name", () => {
     expect(radicalNameForShape("九")).toBeNull();
     expect(radicalNameForShape("")).toBeNull();
   });

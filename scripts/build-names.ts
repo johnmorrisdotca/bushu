@@ -14,8 +14,7 @@
  * stand-in kanji where the shape had no character (`radicalForm` turns 汁 back into 氵), and Kanji alive writes the Kangxi block,
  * where ⽔ folds to 水 under NFKC, or the radicals supplement, where ⺡ folds to nothing: the supplement forms are paired by hand
  * below, and a handful of rows whose glyph is a private-use character in Kanji alive's own font are paired by their reading.
- * Whatever neither reaches has no Japanese name, and nothing is guessed: 26 of RADKFILE's 253 are components no school lists as a
- * radical (九, 乞, 久, 井...).
+ * Components without a sourced name stay out of the table.
  *
  * Needs Node 22.6 or later (it imports TypeScript: `--experimental-strip-types`, the default from Node 24).
  */
@@ -64,8 +63,8 @@ const SUPPLEMENT_GLYPHS: Readonly<Record<string, string>> = {
   斉: "⻫",
 };
 
-/** The two sides of 阝 are two rows in Kanji alive and two keys in RADKFILE, and they share a form, so they are paired by key rather than by shape. */
-const KEYED_GLYPHS: Readonly<Record<string, string>> = { 邦: "⻏", 阡: "⻖" };
+/** The two sides of 阝 have separate rows. 母 takes the name of Kangxi radical 80 (⽏), as documented in NOTICE.md. */
+const KEYED_GLYPHS: Readonly<Record<string, string>> = { 邦: "⻏", 阡: "⻖", 母: "⽏" };
 
 /** Rows whose glyph Kanji alive could only draw in its own font, paired by their reading instead; and shapes a Japanese dictionary files under a Kangxi radical it does not resemble under NFKC (已 under 己). */
 const READINGS: Readonly<Record<string, string>> = {
@@ -77,7 +76,7 @@ const READINGS: Readonly<Record<string, string>> = {
   竜: "りゅう",
 };
 
-/** Stand-ins that may go without a name: no school teaches them as a shape. */
+/** Stand-ins that may go without a name in the source. */
 const MAY_GO_UNNAMED = new Set(["マ", "ユ", "乞", "滴", "ノ", "｜"]);
 
 type Row = {
@@ -158,14 +157,18 @@ const unnamed: string[] = [];
 for (const { radical } of RADKFILE.radicals) {
   const row = findRow(radical);
   if (row === null) unnamed.push(radical);
-  else
+  else {
+    const meanings = row.meaning.split(",").map((meaning) => meaning.trim());
+    const meaning = radical === "母" ? meanings.find((gloss) => gloss === "mother") : meanings[0];
+    if (meaning === undefined) throw new Error(`Kanji alive has no matching gloss for ${radical}`);
     named[radical] = {
       name: row.reading,
       romaji: row.romaji,
-      meaning: row.meaning.split(",")[0]?.trim() ?? row.meaning,
+      meaning,
       position: row.position,
       kangxi: row.kangxi,
     };
+  }
 }
 
 // Every pairing written by hand must still find its row, or it has rotted.
@@ -194,7 +197,7 @@ const text = `/**
  * licence (https://creativecommons.org/licenses/by/4.0/); its radicals table is read from one commit of
  * https://github.com/kanjialive/kanji-data-media. These names are derived from it and are under the same licence (see NOTICE.md).
  *
- * ${Object.keys(named).length} of RADKFILE's ${RADKFILE.radicals.length} radicals have a name; the other ${unnamed.length} are components no school lists as a radical, and are left out rather than guessed.
+ * ${Object.keys(named).length} of RADKFILE's ${RADKFILE.radicals.length} radicals have a sourced name. The other ${unnamed.length} are left out.
  * Keyed by the RADKFILE key, as everything about a radical is, so a stand-in is looked up as written: 汁 answers さんずい.
  *
  * @example

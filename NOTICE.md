@@ -53,6 +53,10 @@ the repository's README and LICENSE.md, read 2026-10-01): *This work by Kanji al
 International License.* The data here is changed from the original (the rows are matched to RADKFILE's radicals and trimmed to a name, its
 romaji, an English meaning, a position and a Kangxi number), and carries the same licence.
 
+The key 母 uses the name なかれ (`nakare`) and the “mother” gloss from Kanji alive's ⽏ row. The
+[Unicode CJK Radicals Supplement](https://www.unicode.org/charts/PDF/U2E80.pdf) identifies ⺟ (母) as a variant of Kangxi radical 80.
+[Jim Breen's radical names table](https://www.edrdg.org/~jwb/radicalnames.html) also lists なかれ for 母.
+
 | File | Address | SHA-256 | Retrieved |
 | --- | --- | --- | --- |
 | japanese-radicals.csv | https://raw.githubusercontent.com/kanjialive/kanji-data-media/e1e24d39fc43e839948a8c7e99743b0994dedad5/language-data/japanese-radicals.csv | `7c24ce865b286576d4239d5d9d3811c21c4f022afd764472cdde7894bb0df8b0` | 2026-10-01 |

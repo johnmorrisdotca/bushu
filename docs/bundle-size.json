@@ -10,24 +10,24 @@
       "gzip": 60013
     },
     "./names": {
-      "minified": 23569,
-      "gzip": 5651
+      "minified": 23661,
+      "gzip": 5663
     },
     "./strokes": {
       "minified": 38962,
       "gzip": 17090
     },
     "./picker": {
-      "minified": 244286,
-      "gzip": 90153
+      "minified": 244378,
+      "gzip": 90166
     },
     "./element": {
-      "minified": 250175,
-      "gzip": 92370
+      "minified": 250267,
+      "gzip": 92384
     },
     "./element/define": {
-      "minified": 250180,
-      "gzip": 92373
+      "minified": 250272,
+      "gzip": 92387
     }
   }
 }

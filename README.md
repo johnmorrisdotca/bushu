@@ -76,7 +76,7 @@ And in a page, the whole picker, with nothing else to set up:
 - **Every part narrows.** The matches are the kanji that hold all of the chosen parts, and `usableRadicals` says which other parts still lead anywhere, so a picker can dim the dead ends instead of letting a reader click their way to an empty list.
 - **The data is EDRDG's own**: RADKFILE's 253 radicals with their 6,355 kanji, checked against KRADFILE, which lists the same thing from the other side, and rebuilt from the Group's files by a script that records each file's address, date and SHA-256.
 - **The shapes people see.** RADKFILE uses JIS X 0208 keys for shapes such as 氵, 扌 and 艹 (汁, 扎 and 艾), with the radical's stroke count beside each key. `radicalForm` gives the shape, and `withCorrectedStrokes` files 舛 under six strokes.
-- **The names a school teaches**: さんずい, にんべん, くさかんむり, 227 of the 253, in hiragana, with romaji, an English meaning, the Kangxi number and the position (へん, つくり, かんむり) where Kanji alive supplies it.
+- **The names a school teaches**: さんずい, にんべん, くさかんむり, 228 of the 253, in hiragana, with romaji, an English meaning, the Kangxi number and the position (へん, つくり, かんむり) where Kanji alive supplies it.
 - **Strokes** for every one of the 6,355 kanji, from KANJIDIC2, to put the matches simplest first.
 - **A picker for any page**: `mountBushu` or `<bushu-picker>`. The grid by stroke count, the chosen parts as chips, the matches, and a card for the kanji tapped, with its parts and a Copy button. Parts that cannot narrow are dimmed and cannot be pressed.
 - **English and Japanese** in the picker's words and in the radicals' names, followed from the page's `lang`.
@@ -470,13 +470,13 @@ files the radical under the shape's strokes, not the stand-in's. Drawn as writte
 | `｜` | 丨 | たてぼう |
 | `ノ` | 丿 | の |
 
-(`滴` stands for 啇, the part of 敵, 適 and 摘, which no school names. 邦 and 阡 are the same shape on the two sides of a character, and RADKFILE keeps two keys because the two kanji lists differ.)
+(`滴` stands for 啇, the part of 敵, 適 and 摘. 邦 and 阡 are the same shape on the two sides of a character, and RADKFILE keeps two keys because the two kanji lists differ.)
 EDRDG lists the same stand-ins, and the Unicode character it means by each (the CJK Radicals Supplement's ⺅ for 化), in `RADKFILE.unicode`. The shapes here are the CJK Unified Ideographs that look the same, which
 nearly every font draws; a test holds the two lists to the same stand-ins.
 
 The names are what a Japanese school calls a radical, and are neither a dictionary's English nor a course's mnemonics: 汁 (氵) is さんずい, 扎 (扌) is てへん, 艾 (艹) is くさかんむり.
 `radicalName(key)` answers by RADKFILE key, `radicalNameForShape(shape)` by the character a reader sees, and `radicalNameEntry(key)` gives everything: the name, its romaji, an English meaning, where the shape sits and the
-Kangxi radical it belongs to. 26 of the 253 have no entry in the names table (including 九, 井, 久 and 乞), and the name functions return `null` for those keys.
+Kangxi radical it belongs to. Both 母 and 毋 use なかれ for Kangxi radical 80, with “mother” for 母 and “not” for 毋. 25 of the 253 have no entry in the names table (including 九, 井, 久 and 乞), and the name functions return `null` for those keys.
 
 KRADFILE identifies the key 乞 as U+20089 (𠂉), a two-stroke component seen in 毎. The lookup keeps 乞 as the key, and `strokesOf("乞")` gives three for the whole kanji.
 `withCorrectedStrokes` uses KANJIDIC2's six strokes for 舛. The correction is applied on reading, so the source data retains RADKFILE's count.
@@ -566,7 +566,7 @@ All of these are held by tests, and the ones with a name are exported.
 | Radicals | 253 | `RADKFILE.radicals` |
 | Kanji in the index | 6,355, the JIS X 0208 set, none from JIS X 0212 or later | `RADKFILE`, `KANJI_STROKES` |
 | Stand-ins drawn as shapes | 26 | `RADICAL_FORMS` |
-| Radicals with a school name | 227 of 253 | `radicalNameCount` |
+| Radicals with a school name | 228 of 253 | `radicalNameCount` |
 | Matches a picker draws | 120 unless `limit` says | `BUSHU_RESULT_LIMIT` |
 | Stroke counts | 1 to 30 for a kanji, 1 to 17 for a radical | `KANJI_STROKES`, `RADKFILE` |
 

@@ -29,7 +29,7 @@ src/
 └── data/
     ├── radkfile.data.ts  the "/radkfile" entry: the 253 radicals and their kanji, from RADKFILE and KRADFILE
     ├── strokes.data.ts   the strokes of the 6,355 kanji, from KANJIDIC2
-    └── names.data.ts     the school names of 227 radicals, from Kanji alive
+    └── names.data.ts     the school names of 228 radicals, from Kanji alive
 ```
 
 Tests sit beside the code they test (`*.test.ts`). `scripts/` makes the data, builds the demo and its API reference page, takes the pictures and checks the package as npm packs it; `demo/` is the page, and `e2e/` its browser tests.

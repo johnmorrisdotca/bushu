@@ -4,8 +4,8 @@ import { radicalForm } from "./forms.ts";
 /**
  * WHAT A JAPANESE SCHOOL CALLS A RADICAL: 氵 is さんずい, 辶 is しんにょう, 艹 is くさかんむり. The names a learner hears from a teacher,
  * which are neither the dictionary's English ("water", "walk", "grass") nor any course's mnemonics. From Kanji alive's table of the 214
- * Kangxi radicals and their variants (CC BY 4.0, credit in NOTICE.md), joined to RADKFILE's 253 by shape. 227 have a name; the rest are
- * components no school lists as a radical (九, 乞, 久, 井), and a caller gets null for those, never a guess.
+ * Kangxi radicals and their variants (CC BY 4.0, credit in NOTICE.md), matched to RADKFILE's keys. 228 have a sourced name.
+ * A caller gets null for keys with no entry (such as 九, 乞, 久 and 井).
  *
  * Keyed by the RADKFILE key, as everything about a radical is, so a stand-in is looked up as written: 汁 answers さんずい. The names
  * are a plain import, so a page that draws a radical's name draws it with no request.
@@ -35,7 +35,7 @@ export { RADICAL_NAMES } from "./data/names.data.ts";
 
 const NAMES: Readonly<Record<string, RadicalNameEntry>> = RADICAL_NAMES.names;
 
-/** The Japanese name of a RADKFILE radical, in hiragana, or null where no school names it.
+/** The Japanese name of a RADKFILE radical, in hiragana, or null when the table has no entry.
  *
  * @param key - The RADKFILE radical key; use the key even when its displayed shape is a stand-in.
  * @returns The Japanese radical name, or null when the school-name table has no name for this key.
