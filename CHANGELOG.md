@@ -13,6 +13,7 @@ All notable changes to this project are written here. The format follows
 ### Changed
 
 - Checked all 6,355 stroke counts against EDRDG's KANJIDIC2 database 2026-339 (2026-12-05). The stroke counts and radical memberships are unchanged.
+- Updated the picker and embed guides and checked the printed output in the README's lookup examples.
 
 ### Fixed
 

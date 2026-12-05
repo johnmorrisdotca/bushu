@@ -199,7 +199,7 @@ describe("the README's promises", () => {
     expect(readme).toContain(`${RADKFILE.radicals.length} parts, each with every kanji that holds it`);
     expect(readme).toContain(`${radicalNameCount()} of the ${RADKFILE.radicals.length}`);
     expect(readme).toContain(
-      `${RADKFILE.radicals.length - radicalNameCount()} of the ${RADKFILE.radicals.length} are components no school lists`,
+      `${RADKFILE.radicals.length - radicalNameCount()} of the ${RADKFILE.radicals.length} have no entry in the names table`,
     );
     const limits = section("Limits");
     expect(limits).toContain(`| Radicals | ${RADKFILE.radicals.length} |`);

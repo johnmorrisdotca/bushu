@@ -19,4 +19,4 @@ The pure search intersects selected keys. Nothing selected returns `[]`, and a k
 
 ## Keep removal available
 
-`usableRadicals` returns the parts that can occur in a current match and keeps chosen parts in the set, even when there are no matches. A picker can always remove a choice. With no choices, all supplied parts are usable. `radicalsInKanji` lists a character’s indexed parts by strokes, breaking ties by code point rather than locale collation.
+`usableRadicals` returns the parts that can occur in a current match and keeps chosen parts in the set, even when there are no matches. A picker can always remove a choice. With no choices, all supplied parts are usable. Give `radicalsInKanji` one Unicode character. It lists the indexed parts by stroke count, breaking ties by code point.

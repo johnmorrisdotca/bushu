@@ -22,4 +22,6 @@ picker.remove();
 
 ## Events, registration and links
 
-Use `bushu-change` and `bushu-pick` and the corresponding native callbacks; the [full embed contract](../embeds.md) describes their detail and lifecycle. Validate a frame message’s origin and source before accepting it. The package does not persist lookup history. Import `/element` to register a host’s own tag, or `/element/define` for the standard tag; registration preserves an existing definition. The Docs links in the demo and builder follow initial and live language selection.
+Use `bushu-change` when parts change and `bushu-pick` when a kanji card opens. Both carry the chosen keys, total match count, open kanji and its parts. Use `bushu-load` to wait for `picker` and `bushu-error` to handle a failed load. Verify a frame message’s origin and source before accepting it. See the [full embed contract](../embeds.md).
+
+Lookup attributes override host options. Remove an attribute to restore the host setting or default. Set `parts=""` to explicitly clear the selection. Use `definePicker` from `/element` for a custom tag. Import `/element/define` for the standard tag.

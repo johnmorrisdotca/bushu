@@ -27,7 +27,8 @@ for (const part of parts(readme)) {
   // A block is a module, so that its `await`s and its names are its own, and each file has the same imports as the block says.
   const file = join(work, `line-${part.line}.${typescript ? "ts" : "mjs"}`);
   writeFileSync(file, `${part.body}\nexport {};\n`);
-  blocks.push({ file, line: part.line, typescript, run: !flags.includes("no-run") });
+  const expected = [...part.body.matchAll(/\/\/ => (.+)$/gm)].map((match) => match[1]);
+  blocks.push({ file, line: part.line, typescript, run: !flags.includes("no-run"), expected });
 }
 if (!blocks.length) {
   console.error("README.md has no ts or js block to run");
@@ -57,6 +58,9 @@ for (const block of blocks) {
   if (ran.status !== 0) {
     failed += 1;
     console.error(`FAIL README.md line ${block.line}: the block did not run\n${(ran.stderr || ran.stdout).trim().split("\n").slice(0, 12).join("\n")}`);
+  } else if (block.expected.length > 0 && ran.stdout.replace(/\r\n/g, "\n").trimEnd() !== block.expected.join("\n")) {
+    failed += 1;
+    console.error(`FAIL README.md line ${block.line}: expected ${JSON.stringify(block.expected.join("\n"))}, got ${JSON.stringify(ran.stdout.trimEnd())}`);
   } else console.log(`ok   README.md line ${block.line} ran${ran.stdout.trim() ? `: ${ran.stdout.trim().split("\n").slice(0, 4).join(" | ").slice(0, 110)}` : ""}`);
 }
 rmSync(work, { recursive: true, force: true });
