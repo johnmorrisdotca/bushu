@@ -101,7 +101,10 @@ if (RADKFILE.radicals.length !== ${local.radicals.length}) throw new Error("the 
 if (kanjiForRadicals(RADKFILE.radicals, ["日", "月"]).join("") !== ${JSON.stringify(expected)}) throw new Error("the installed lookup of 日 and 月 differs");
 if (usableRadicals(RADKFILE.radicals, ["日", "月"]).has("水")) throw new Error("水 is usable with 日 and 月");
 if (radicalForm("汁") !== "氵" || radicalName("汁") !== "さんずい") throw new Error("汁 is not 氵, さんずい");
-if (withCorrectedStrokes(RADKFILE.radicals).find((one) => one.radical === "乞").strokes !== 3) throw new Error("乞 is not three strokes");
+const corrected = withCorrectedStrokes(RADKFILE.radicals);
+if (radicalForm("乞") !== "𠂉" || corrected.find((one) => one.radical === "乞")?.strokes !== 2) throw new Error("the form or stroke count for 𠂉 is wrong");
+if (strokesOf("乞") !== 3 || corrected.find((one) => one.radical === "舛")?.strokes !== 6) throw new Error("the stroke count for 乞 or 舛 is wrong");
+if (radicalName("母") !== "なかれ") throw new Error("the name for 母 is wrong");
 if (strokesOf("明") !== 8 || sortByStrokes(["明", "日"]).join("") !== "日明") throw new Error("the strokes are wrong");
 if (VERSION !== ${JSON.stringify(pkg.version)}) throw new Error("VERSION is " + VERSION);
 const { bushuSay } = await import(${JSON.stringify(`${pkg.name}/picker`)});
