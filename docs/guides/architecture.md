@@ -14,7 +14,7 @@ src/
 ├── index.ts          the main entry: the lookup and the shapes, without the data or the page
 ├── types.ts          a radical
 ├── radicals.ts       the lookup: the grid by strokes, kanji for parts, the parts still usable, a kanji's parts
-├── forms.ts          the shapes behind RADKFILE's stand-ins, and the two corrected stroke counts
+├── forms.ts          the shapes behind RADKFILE's stand-ins and the corrected stroke count for 舛
 ├── names.ts          the "/names" entry: the school names of the radicals, by key and by shape
 ├── strokes.ts        the "/strokes" entry: the strokes of a kanji, and sorting by them
 ├── version.ts        the package's version

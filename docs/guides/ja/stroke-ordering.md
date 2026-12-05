@@ -2,7 +2,7 @@
 title: 部品と漢字を画数で並べる
 section: how-to
 order: 4
-description: 部品の2つの補正と、漢字自体の画数を区別します。
+description: 舛の画数を補正し、部品と漢字全体の画数を区別します。
 ---
 
 ## 部品の画数を補正する
@@ -14,7 +14,7 @@ console.log(radicalStrokes("乞",2),radicalStrokes("舛",7));
 console.log(radicalGroups(withCorrectedStrokes(RADKFILE.radicals)).map(group=>group.strokes));
 ```
 
-元のデータはRADKFILEの画数を保ちます。補正表では、乞を3画、舛を6画にします。`withCorrectedStrokes`は、同じ順の新しい項目を返し、元のデータを書き換えません。代用に使った漢字全体の画数と、部品の画数は別です。
+元のデータはRADKFILEの画数を保ちます。KRADFILEでは、キーの乞は部品𠂉を表すため、2画のままです。補正表では舛を6画にします。`withCorrectedStrokes`は、同じ順で新しい項目を返します。
 
 ## 漢字の候補を並べる
 

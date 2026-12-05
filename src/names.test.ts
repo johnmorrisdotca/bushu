@@ -63,7 +63,7 @@ describe("what a Japanese school calls a radical", () => {
   /* Every stand-in that draws as a shape is named as that shape, or the fix that draws 氵 for 汁 leaves it named as a kanji in Japanese too. */
   it("names every stand-in whose shape a school teaches", () => {
     expect(
-      Object.keys(RADICAL_FORMS).filter((key) => radicalName(key) === null && !["ノ", "｜", "滴"].includes(key)),
+      Object.keys(RADICAL_FORMS).filter((key) => radicalName(key) === null && !["ノ", "｜", "乞", "滴"].includes(key)),
     ).toEqual([]);
   });
 

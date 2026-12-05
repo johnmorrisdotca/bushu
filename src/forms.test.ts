@@ -59,26 +59,23 @@ describe("what a RADKFILE radical looks like", () => {
   });
 
   /* EDRDG lists, in KRADFILE's header, the stand-ins it means and the Unicode character for each. This table is the package's own, and covers every one. */
-  it("has a form for every stand-in EDRDG itself lists, 乞 aside, which is a kanji in its own right", () => {
+  it("has a form for every stand-in EDRDG itself lists", () => {
     const listed = Object.keys(RADKFILE.unicode);
     expect(listed.length).toBeGreaterThanOrEqual(20);
-    for (const key of listed) {
-      if (key === "乞") continue;
-      expect(RADICAL_FORMS[key], key).toBeDefined();
-    }
+    for (const key of listed) expect(RADICAL_FORMS[key], key).toBeDefined();
   });
 
   it("agrees with EDRDG's own list wherever the two are the same character, or the same character by Unicode's own compatibility mapping", () => {
-    // 个, 并, 尚 and 滴 are the very same character; EDRDG's 疔 and 禹 are the Kangxi block's ⽧ and ⽱, which Unicode folds to ours.
-    for (const key of ["个", "并", "尚", "疔", "禹", "滴"])
+    // 个, 并, 乞, 尚 and 滴 are the same character. Unicode folds EDRDG's Kangxi forms for 疔 and 禹 to ours.
+    for (const key of ["个", "并", "乞", "尚", "疔", "禹", "滴"])
       expect(radicalForm(key).normalize("NFKC"), key).toBe(RADKFILE.unicode[key]!.normalize("NFKC"));
   });
 });
 
-/* Two of RADKFILE's 253 are miscounted; the rest agree with a Japanese school's count. */
 describe("what RADKFILE miscounts", () => {
-  it("files 乞 under three strokes and 舛 under six", () => {
-    expect(radicalStrokes("乞", 2)).toBe(3);
+  it("keeps the two strokes of 𠂉 and corrects 舛 to six", () => {
+    expect(radicalForm("乞")).toBe("𠂉");
+    expect(radicalStrokes("乞", 2)).toBe(2);
     expect(radicalStrokes("舛", 7)).toBe(6);
   });
 
@@ -88,18 +85,17 @@ describe("what RADKFILE miscounts", () => {
     expect(Object.keys(RADKFILE_STROKE_CORRECTIONS).filter((key) => !KEYS.has(key))).toEqual([]);
   });
 
-  it("puts the two right in a copy, and changes nothing it was given", () => {
+  it("corrects 舛 in a copy", () => {
     const fixed = withCorrectedStrokes(RADKFILE.radicals);
     expect(fixed).toHaveLength(RADKFILE.radicals.length);
-    expect(fixed.find((entry) => entry.radical === "乞")?.strokes).toBe(3);
     expect(fixed.find((entry) => entry.radical === "舛")?.strokes).toBe(6);
-    expect(RADKFILE.radicals.find((entry) => entry.radical === "乞")?.strokes).toBe(2);
+    expect(RADKFILE.radicals.find((entry) => entry.radical === "舛")?.strokes).toBe(7);
     expect(
       fixed
         .filter((entry, index) => entry.strokes !== RADKFILE.radicals[index]!.strokes)
         .map((entry) => entry.radical)
         .sort(),
-    ).toEqual(["乞", "舛"]);
+    ).toEqual(["舛"]);
   });
 });
 
@@ -108,7 +104,7 @@ describe("the stroke counts against KANJIDIC2", () => {
   const radicals = withCorrectedStrokes(RADKFILE.radicals);
   const own = radicals.filter((entry) => strokesOf(entry.radical) !== null);
 
-  it("agree for every radical that is a kanji in its own right, once the two are put right, except the stand-ins, whose count is the shape's and not the kanji's", () => {
+  it("agree after correction for radicals drawn as their own kanji", () => {
     expect(own.length).toBeGreaterThan(200);
     const disagree = own.filter((entry) => strokesOf(entry.radical) !== entry.strokes).map((entry) => entry.radical);
     expect(disagree.sort()).toEqual(
@@ -118,7 +114,7 @@ describe("the stroke counts against KANJIDIC2", () => {
     );
   });
 
-  it("show that 乞 and 舛 are the two RADKFILE gets wrong", () => {
+  it("confirm the correction for 舛", () => {
     for (const key of Object.keys(RADKFILE_STROKE_CORRECTIONS)) {
       const raw = RADKFILE.radicals.find((entry) => entry.radical === key)!.strokes;
       expect(raw, key).not.toBe(strokesOf(key));

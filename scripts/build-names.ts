@@ -78,7 +78,7 @@ const READINGS: Readonly<Record<string, string>> = {
 };
 
 /** Stand-ins that may go without a name: no school teaches them as a shape. */
-const MAY_GO_UNNAMED = new Set(["マ", "ユ", "滴", "ノ", "｜"]);
+const MAY_GO_UNNAMED = new Set(["マ", "ユ", "乞", "滴", "ノ", "｜"]);
 
 type Row = {
   strokes: number;

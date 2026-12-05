@@ -22,11 +22,11 @@ test("the grid is the 253 radicals grouped by stroke count, fewest first, on til
   expect(box.width).toBeGreaterThanOrEqual(44);
   expect(box.height).toBeGreaterThanOrEqual(44);
   await expect(tile(page, "汁")).toHaveText("氵");
-  // 乞 is filed under three strokes, not RADKFILE's two.
+  await expect(tile(page, "乞")).toHaveText("𠂉");
   const group = await tile(page, "乞").evaluate(
     (button) => button.closest(".bp-group").querySelector(".bp-strokes").textContent,
   );
-  expect(group).toBe("3 strokes");
+  expect(group).toBe("2 strokes");
   expect(errors).toEqual([]);
 });
 

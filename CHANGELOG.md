@@ -6,6 +6,10 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Draw the two-stroke component 𠂉 for the RADKFILE key 乞, as specified by KRADFILE, and keep the kanji 乞's three-stroke count.
+
 ## [1.2.0] - 2026-12-06
 A minor version: the picker and its element follow their settings more faithfully, and the stroke counts are checked again. Nothing that 1.1.2 gave is taken away.
 

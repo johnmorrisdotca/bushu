@@ -11,7 +11,7 @@ says which files it was made from, at what address, with what SHA-256, and when.
 | `names` | `src/data/names.data.ts` | the radicals table of Kanji alive | CC BY 4.0 |
 | `.`, `picker`, `element` | everything else in `src/` | this package | MIT |
 
-The shapes table (`RADICAL_FORMS`, which turns a RADKFILE key such as 汁 into the shape people see, 氵), the two stroke corrections
+The shapes table (`RADICAL_FORMS`, which turns a RADKFILE key such as 汁 into the shape people see, 氵), the stroke correction for 舛
 and the picker are the package's own work and MIT. They are checked against EDRDG's data, not made from it.
 
 ## The EDRDG files: RADKFILE, KRADFILE and KANJIDIC2

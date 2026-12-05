@@ -32,6 +32,7 @@ export const RADICAL_FORMS: Readonly<Record<string, string>> = {
   并: "丷",
   刈: "刂",
   ハ: "八",
+  乞: "𠂉",
   // Three.
   込: "辶",
   汁: "氵",
@@ -90,52 +91,49 @@ export function isRadicalStandIn(key: string): boolean {
 }
 
 /**
- * THE TWO STROKE COUNTS RADKFILE GETS WRONG.
+ * THE STROKE COUNT CORRECTION FOR 舛.
  *
- * Measured across all 253 against KANJIDIC2 and Kanji alive: 乞 is three strokes and RADKFILE files it under two; 舛 is six and it
- * files it under seven. The other places the dictionary disagrees (辶, 艹 and 耂) are Kangxi counts (4, 6, 6), and RADKFILE's 3, 3 and 4
- * are what a Japanese school counts, so they stand.
+ * KANJIDIC2 counts six strokes for 舛, which RADKFILE files under seven. KRADFILE identifies 乞 as the
+ * key for 𠂉 (U+20089), the two-stroke component, so its RADKFILE count stands.
  *
- * Kept here, applied on reading (`radicalStrokes`, `withCorrectedStrokes`) and never edited into the data, so a rebuild
- * from RADKFILE cannot bring the two back.
+ * Kept here and applied on reading (`radicalStrokes`, `withCorrectedStrokes`) so rebuilding RADKFILE preserves the correction.
  *
  * @example
  * ```ts
  * import { RADKFILE_STROKE_CORRECTIONS } from "@johnmorrisdotca/bushu";
  *
- * console.log(RADKFILE_STROKE_CORRECTIONS["乞"]);
+ * console.log(RADKFILE_STROKE_CORRECTIONS["舛"]);
  * ```
  */
 export const RADKFILE_STROKE_CORRECTIONS: Readonly<Record<string, number>> = {
-  乞: 3,
   舛: 6,
 };
 
-/** The stroke count to file a RADKFILE radical under: its own, except for the two it miscounts.
+/** The stroke count to file a RADKFILE radical under, with the correction for 舛.
  *
  * @param key - The RADKFILE radical key; use the key even when its displayed shape is a stand-in.
  * @param radkfileStrokes - The original stroke count supplied by RADKFILE.
- * @returns The stroke count to file a RADKFILE radical under: its own, except for the two it miscounts.
+ * @returns The stroke count to file a RADKFILE radical under, with the correction for 舛.
  * @example
  * ```ts
  * import { radicalStrokes } from "@johnmorrisdotca/bushu";
  *
- * console.log(radicalStrokes("乞",2));
+ * console.log(radicalStrokes("舛",7));
  * ```
  */
 export function radicalStrokes(key: string, radkfileStrokes: number): number {
   return Object.hasOwn(RADKFILE_STROKE_CORRECTIONS, key) ? RADKFILE_STROKE_CORRECTIONS[key]! : radkfileStrokes;
 }
 
-/** The radicals with the two miscounts put right, as new entries in the same order. Hand it to everything that groups by strokes.
+/** The radicals with the stroke correction applied, as new entries in the same order.
  *
  * @param radicals - The native radical entries; these inputs are read without mutation.
- * @returns The radicals with the two miscounts put right, as new entries in the same order. Hand it to everything that groups by strokes.
+ * @returns The radicals with the stroke correction applied, as new entries in the same order.
  * @example
  * ```ts
  * import { withCorrectedStrokes } from "@johnmorrisdotca/bushu";
  *
- * console.log(withCorrectedStrokes([{radical:"乞",strokes:2,kanji:"乞"}])[0].strokes);
+ * console.log(withCorrectedStrokes([{radical:"舛",strokes:7,kanji:"舛"}])[0].strokes);
  * ```
  */
 export function withCorrectedStrokes(radicals: readonly Radical[]): Radical[] {
