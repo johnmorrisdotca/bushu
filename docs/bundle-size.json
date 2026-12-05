@@ -2,32 +2,32 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 1820,
-      "gzip": 926
+      "minified": 1854,
+      "gzip": 942
     },
     "./radkfile": {
       "minified": 164646,
       "gzip": 60013
     },
     "./names": {
-      "minified": 23488,
-      "gzip": 5624
+      "minified": 23550,
+      "gzip": 5643
     },
     "./strokes": {
       "minified": 38962,
       "gzip": 17090
     },
     "./picker": {
-      "minified": 244191,
-      "gzip": 90123
+      "minified": 244276,
+      "gzip": 90154
     },
     "./element": {
-      "minified": 250080,
-      "gzip": 92331
+      "minified": 250165,
+      "gzip": 92370
     },
     "./element/define": {
-      "minified": 250085,
-      "gzip": 92333
+      "minified": 250170,
+      "gzip": 92374
     }
   }
 }

@@ -33,6 +33,12 @@ describe("what a RADKFILE radical looks like", () => {
     expect(isRadicalStandIn("汁")).toBe(true);
   });
 
+  it("keeps unknown keys even when they share a name with an object property", () => {
+    expect(isRadicalStandIn("constructor")).toBe(false);
+    expect(radicalForm("constructor")).toBe("constructor");
+    expect(radicalStrokes("constructor", 8)).toBe(8);
+  });
+
   /* Every key in the map is a radical the index actually has: a form for a key RADKFILE does not use is a typo nothing else would catch. */
   it("maps only keys the index holds", () => {
     expect(Object.keys(RADICAL_FORMS).filter((key) => !KEYS.has(key))).toEqual([]);

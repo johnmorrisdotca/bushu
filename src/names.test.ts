@@ -34,6 +34,8 @@ describe("what a Japanese school calls a radical", () => {
     expect(radicalName("九")).toBeNull();
     expect(radicalName("井")).toBeNull();
     expect(radicalName("マ")).toBeNull();
+    expect(radicalName("constructor")).toBeNull();
+    expect(radicalNameEntry("constructor")).toBeNull();
   });
 
   it("carries the meaning, the position and the Kangxi number with the name", () => {

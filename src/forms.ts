@@ -71,7 +71,7 @@ export const RADICAL_FORMS: Readonly<Record<string, string>> = {
  * ```
  */
 export function radicalForm(key: string): string {
-  return RADICAL_FORMS[key] ?? key;
+  return isRadicalStandIn(key) ? RADICAL_FORMS[key]! : key;
 }
 
 /** True when the key is a stand-in, so that the form, not the key, is the thing to draw and to name.
@@ -86,7 +86,7 @@ export function radicalForm(key: string): string {
  * ```
  */
 export function isRadicalStandIn(key: string): boolean {
-  return key in RADICAL_FORMS;
+  return Object.hasOwn(RADICAL_FORMS, key);
 }
 
 /**
@@ -124,7 +124,7 @@ export const RADKFILE_STROKE_CORRECTIONS: Readonly<Record<string, number>> = {
  * ```
  */
 export function radicalStrokes(key: string, radkfileStrokes: number): number {
-  return RADKFILE_STROKE_CORRECTIONS[key] ?? radkfileStrokes;
+  return Object.hasOwn(RADKFILE_STROKE_CORRECTIONS, key) ? RADKFILE_STROKE_CORRECTIONS[key]! : radkfileStrokes;
 }
 
 /** The radicals with the two miscounts put right, as new entries in the same order. Hand it to everything that groups by strokes.

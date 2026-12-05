@@ -21,6 +21,7 @@ All notable changes to this project are written here. The format follows
 - Follow inherited language changes, refresh the picker's accessible name, and restore element defaults when attributes or metadata overrides are removed.
 - Complete the Japanese picker strings, localize load failures and apply the interface language to result button labels.
 - Keep keyboard focus on the result button when it opens a kanji card.
+- Apply the usual form, count and name fallbacks to unknown keys that share a name with an object property.
 
 ## [1.1.2] - 2026-11-02
 
