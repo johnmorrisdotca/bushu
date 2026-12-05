@@ -127,12 +127,15 @@ export class BushuPicker extends ElementBase {
     if (changed && this.isConnected) {
       this.disconnectedCallback();
       this.connectedCallback();
-    } else
+    } else {
+      const { language, limit } = this.#settings();
       this.#mount?.set({
-        ...this.#settings(),
+        language,
+        limit,
         ...(this.#options.names === undefined ? {} : { names: this.#options.names }),
         ...(this.#options.strokes === undefined ? {} : { strokes: this.#options.strokes }),
       });
+    }
     if (this.isConnected) this.#frame();
   }
   connectedCallback(): void {
@@ -186,11 +189,8 @@ export class BushuPicker extends ElementBase {
     if (this.isConnected) this.#frame();
     const mount = this.#mount;
     if (mount === null) return;
-    if (name === "parts") {
-      const wanted = this.#parts();
-      mount.clear();
-      for (const part of wanted) mount.toggle(part);
-    } else if (name === "kanji") mount.select(this.getAttribute("kanji"));
+    if (name === "parts") mount.set({ chosen: this.#parts() });
+    else if (name === "kanji") mount.select(this.getAttribute("kanji"));
     else {
       const { language, limit } = this.#settings();
       mount.set({ language, limit });
@@ -264,13 +264,12 @@ export class BushuPicker extends ElementBase {
   set label(value: string | number | boolean | null | undefined) {
     writeAttribute(this, "label", value);
   }
-  #parts(): string[] {
-    return [...(this.getAttribute("parts") ?? this.#options.chosen?.join("") ?? "")].filter(
-      (char) => char.trim() !== "",
-    );
+  #parts(): readonly string[] {
+    const parts = this.getAttribute("parts");
+    return parts === null ? (this.#options.chosen ?? []) : [...parts].filter((char) => char.trim() !== "");
   }
 
-  #settings(): { language?: BushuLanguage; limit?: number; chosen: string[]; kanji?: string } {
+  #settings(): { language?: BushuLanguage; limit?: number; chosen: readonly string[]; kanji?: string } {
     const lang = this.getAttribute("lang") ?? this.#options.language;
     const limit = Number(this.getAttribute("limit") ?? this.#options.limit);
     const kanji = this.getAttribute("kanji") ?? this.#options.kanji ?? null;

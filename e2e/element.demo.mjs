@@ -39,3 +39,23 @@ test("the tag changes when its attributes do, and tells the page what is chosen"
   await expect(picker.locator(".bp-chip")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("initial and reflected parts resolve aliases and keep empty intersections", async ({ page }) => {
+  await bare(page, `<bushu-picker id="p" parts="氵 汁"></bushu-picker>`);
+  const picker = page.locator("#p");
+  await expect(picker.locator(".bp-chip")).toHaveCount(1);
+  const changes = await picker.evaluate((element) => {
+    const seen = [];
+    element.addEventListener("bushu-change", (event) => seen.push(event.detail));
+    element.parts = "日 月";
+    element.parts = "月 日 日";
+    element.parts = "水 日 月 水";
+    return seen.map(({ chosen, matches }) => ({ chosen, matches }));
+  });
+  expect(changes).toEqual([
+    { chosen: ["日", "月"], matches: 31 },
+    { chosen: ["日", "月", "水"], matches: 0 },
+  ]);
+  await expect(picker.locator(".bp-chip")).toHaveCount(3);
+  await expect(picker.locator(".bp-kanji")).toHaveCount(0);
+});

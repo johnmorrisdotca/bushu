@@ -115,8 +115,8 @@ export type BushuMount = {
   chosen(): string[];
   /** The kanji that match, all of them, in the order drawn. */
   matches(): string[];
-  /** Change a setting later: the words, the limit, the names or the strokes. */
-  set(options: Partial<Pick<BushuMountOptions, "language" | "limit" | "names" | "strokes">>): void;
+  /** Change the language, limit, metadata or selected parts. Replacing the selection emits one change if the parts differ. */
+  set(options: Partial<Pick<BushuMountOptions, "language" | "limit" | "names" | "strokes" | "chosen">>): void;
   destroy(): void;
 };
 
@@ -179,16 +179,15 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     if (!known.has(radicalForm(radical)) && !byShape.has(radicalForm(radical)))
       byShape.set(radicalForm(radical), radical);
   const keyOf = (part: string): string | null => (known.has(part) ? part : (byShape.get(part) ?? null));
+  const orderedKeys = (parts: readonly string[]) =>
+    orderChosen(grid, [...new Set(parts.map(keyOf).filter((key): key is string => key !== null))]);
   let names = options.names;
   let strokes = options.strokes;
   let limit = options.limit ?? BUSHU_RESULT_LIMIT;
   let language: BushuLanguage =
     options.language ??
     bushuLanguageOf(host.closest("[lang]")?.getAttribute("lang") ?? host.ownerDocument.documentElement.lang);
-  let chosen = orderChosen(
-    grid,
-    (options.chosen ?? []).map(keyOf).filter((key): key is string => key !== null),
-  );
+  let chosen = orderedKeys(options.chosen ?? []);
   let selected: string | null = options.kanji ?? null;
   let matches: string[] = [];
   let destroyed = false;
@@ -434,8 +433,13 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       if (next.limit !== undefined) limit = next.limit;
       if ("names" in next) names = next.names;
       if ("strokes" in next) strokes = next.strokes;
-      buildGrid();
-      draw();
+      if (next.language !== undefined || "names" in next) buildGrid();
+      const wanted = next.chosen === undefined ? chosen : orderedKeys(next.chosen);
+      if (wanted.length === chosen.length && wanted.every((key, index) => key === chosen[index])) draw();
+      else {
+        chosen = wanted;
+        changed();
+      }
     },
     destroy() {
       destroyed = true;
