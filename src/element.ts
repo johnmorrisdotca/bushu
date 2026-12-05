@@ -1,7 +1,7 @@
 import { embedColorScheme, embedWidth, writeAttribute } from "./embed-attributes.ts";
 import { loadBushuData } from "./load.ts";
 import { type BushuMount, type BushuMountOptions, mountBushu } from "./picker.ts";
-import type { BushuLanguage } from "./strings.ts";
+import { bushuLanguageOf } from "./strings.ts";
 import { BUSHU_STYLE } from "./style.ts";
 
 /**
@@ -117,6 +117,7 @@ export class BushuPicker extends ElementBase {
   #mount: BushuMount | null = null;
   #revision = 0;
   #options: BushuElementOptions = {};
+  #defaultMetadata: Pick<BushuMountOptions, "names" | "strokes"> = {};
   /** Host data and callbacks. Callback and appearance changes preserve selection. */
   get options(): BushuElementOptions {
     return this.#options;
@@ -132,8 +133,8 @@ export class BushuPicker extends ElementBase {
       this.#mount?.set({
         language,
         limit,
-        ...(this.#options.names === undefined ? {} : { names: this.#options.names }),
-        ...(this.#options.strokes === undefined ? {} : { strokes: this.#options.strokes }),
+        names: this.#options.names ?? this.#defaultMetadata.names,
+        strokes: this.#options.strokes ?? this.#defaultMetadata.strokes,
       });
     }
     if (this.isConnected) this.#frame();
@@ -143,16 +144,11 @@ export class BushuPicker extends ElementBase {
     const revision = ++this.#revision;
     if (this.#mount !== null) return;
     void (
-      this.#options.radicals === undefined
-        ? loadBushuData()
-        : Promise.resolve({
-            radicals: this.#options.radicals,
-            names: this.#options.names,
-            strokes: this.#options.strokes,
-          })
+      this.#options.radicals === undefined ? loadBushuData() : Promise.resolve({ radicals: this.#options.radicals })
     )
-      .then((data) => {
+      .then((data: BushuMountOptions) => {
         if (!this.isConnected || revision !== this.#revision || this.#mount !== null) return;
+        this.#defaultMetadata = data;
         this.#mount = mountBushu(this, {
           ...data,
           ...this.#options,
@@ -190,8 +186,8 @@ export class BushuPicker extends ElementBase {
     const mount = this.#mount;
     if (mount === null) return;
     if (name === "parts") mount.set({ chosen: this.#parts() });
-    else if (name === "kanji") mount.select(this.getAttribute("kanji"));
-    else {
+    else if (name === "kanji") mount.select(this.#settings().kanji ?? null);
+    else if (name === "lang" || name === "limit" || name === "label") {
       const { language, limit } = this.#settings();
       mount.set({ language, limit });
     }
@@ -269,15 +265,14 @@ export class BushuPicker extends ElementBase {
     return parts === null ? (this.#options.chosen ?? []) : [...parts].filter((char) => char.trim() !== "");
   }
 
-  #settings(): { language?: BushuLanguage; limit?: number; chosen: readonly string[]; kanji?: string } {
-    const lang = this.getAttribute("lang") ?? this.#options.language;
-    const limit = Number(this.getAttribute("limit") ?? this.#options.limit);
-    const kanji = this.getAttribute("kanji") ?? this.#options.kanji ?? null;
+  #settings(): Pick<BushuMountOptions, "language" | "limit" | "chosen" | "kanji"> {
+    const lang = this.getAttribute("lang");
+    const limit = Number(this.getAttribute("limit"));
     return {
-      ...(lang === "en" || lang === "ja" ? { language: lang } : {}),
-      ...(Number.isInteger(limit) && limit > 0 ? { limit } : {}),
+      language: lang === null ? this.#options.language : bushuLanguageOf(lang),
+      limit: Number.isInteger(limit) && limit > 0 ? limit : this.#options.limit,
       chosen: this.#parts(),
-      ...(kanji === null ? {} : { kanji }),
+      kanji: this.getAttribute("kanji") ?? this.#options.kanji,
     };
   }
 }

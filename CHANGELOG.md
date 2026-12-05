@@ -18,6 +18,7 @@ All notable changes to this project are written here. The format follows
 
 - Keep chosen parts in the displayed stroke-group order and look up parts for one whole Unicode character at a time.
 - Apply initial and updated picker selections consistently, including repeated keys or display forms and selections with no matches.
+- Follow inherited language changes, refresh the picker's accessible name, and restore element defaults when attributes or metadata overrides are removed.
 
 ## [1.1.2] - 2026-11-02
 
