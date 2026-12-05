@@ -20,7 +20,7 @@ The radicals, the kanji that hold them and the stroke counts are the property of
 Development Group (https://www.edrdg.org/). They are used under the Creative Commons Attribution-ShareAlike 4.0 licence
 (https://creativecommons.org/licenses/by-sa/4.0/) and the Group's conditions: https://www.edrdg.org/edrdg/licence.html (read 2026-10-01).
 RADKFILE and KRADFILE are by Michael Raine, James Breen and the Group (https://www.edrdg.org/krad/kradinf.html); KANJIDIC2 is described at
-https://www.edrdg.org/wiki/index.php/KANJIDIC_Project. The data in this package is derived from them and is shared under the same
+https://www.edrdg.org/wiki/KANJIDIC_Project.html. The data in this package is derived from them and is shared under the same
 licence. Copyright in the files remains the Group's, and nobody who uses this data may claim it.
 
 What the Group's conditions ask, and where this package does it:
@@ -39,7 +39,7 @@ What the Group's conditions ask, and where this package does it:
 | --- | --- | --- | --- | --- |
 | RADKFILE | http://ftp.edrdg.org/pub/Nihongo/radkfile.gz | October 2013 (last line of its header) | `20baf276a98173466c29c373668e044719809f510487695fe40abfd0269a004e` | 2026-10-01 |
 | KRADFILE | http://ftp.edrdg.org/pub/Nihongo/kradfile.gz | March 2023 (last line of its header) | `0c5487c1de77e36ffb5bde652f469f2de9c52efc8320137c115506f3500e9c5f` | 2026-10-01 |
-| KANJIDIC2 | http://www.edrdg.org/kanjidic/kanjidic2.xml.gz | file version 4, database version 2026-305, created 2026-11-01 | `68c2e554bab8ad39a054cc6e964b8307787a833a7ffbb3ab4d25ccb946808d1e` | 2026-11-01 |
+| KANJIDIC2 | http://www.edrdg.org/kanjidic/kanjidic2.xml.gz | file version 4, database version 2026-339, created 2026-12-05 | `63cab0caef3569a4e1721f2ab8987b38aa099030ebccafeab2d0c7f4deb2c8a9` | 2026-12-05 |
 
 RADKFILE and KRADFILE say the same thing from two sides, radical by radical and kanji by kanji. The build checks that they agree on every one of the 6,355
 kanji and refuses to write anything if they do not.
