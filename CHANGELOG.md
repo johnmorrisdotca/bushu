@@ -6,17 +6,20 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-06
+A minor version: one radical gains a name and one key's shape and stroke count are corrected. These are the only lookup results that differ from 1.2.0; the index (`RADKFILE`, `KANJI_STROKES`) is byte for byte the same.
+
 ### Added
 
-- Give the RADKFILE key 母 the Kanji alive name なかれ and the English gloss “mother”.
-
-### Changed
-
-- Check the display form 𠂉, the separate stroke counts and the name for 母 in the installed package.
+- `radicalName("母")` is なかれ (`nakare`), with the gloss "mother" and Kangxi number 80, from Kanji alive's ⽏ row; it was null. 228 of the 253 radicals have a name.
 
 ### Fixed
 
-- Draw the two-stroke component 𠂉 for the RADKFILE key 乞, as specified by KRADFILE, and keep the kanji 乞's three-stroke count.
+- The RADKFILE key 乞 stands for the two-stroke component 𠂉, as KRADFILE has it. `radicalForm("乞")` is now 𠂉 (it was 乞), `isRadicalStandIn("乞")` is true, and `radicalStrokes("乞", 2)` and `withCorrectedStrokes` give 2 (they gave 3); `RADKFILE_STROKE_CORRECTIONS` no longer has 乞. The kanji 乞 is still three strokes in `KANJI_STROKES`. The correction for 舛 (six strokes) is unchanged.
+
+### Changed
+
+- The installed-package check covers the form 𠂉, the stroke counts of 乞 and 舛, and the name for 母.
 
 ## [1.2.0] - 2026-12-06
 A minor version: the picker and its element follow their settings more faithfully, and the stroke counts are checked again. Nothing that 1.1.2 gave is taken away.
