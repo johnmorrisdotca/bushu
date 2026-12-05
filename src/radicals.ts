@@ -131,7 +131,11 @@ export function usableRadicals(radicals: readonly Radical[], chosen: readonly st
  * ```
  */
 export function orderChosen(radicals: readonly Radical[], chosen: readonly string[]): string[] {
-  const order = new Map(radicals.map((entry, index) => [entry.radical, index]));
+  const order = new Map(
+    radicalGroups(radicals)
+      .flatMap((group) => group.radicals)
+      .map((key, index) => [key, index]),
+  );
   return [...chosen]
     .filter((radical) => order.has(radical))
     .sort((left, right) => order.get(left)! - order.get(right)!);
@@ -146,7 +150,7 @@ export function orderChosen(radicals: readonly Radical[], chosen: readonly strin
  * breaks a tie, never a locale's collation, so the same character lists its parts in the same order on every machine.
  *
  * @param radicals - The native radical entries; these inputs are read without mutation.
- * @param kanji - The kanji to look up, or the supplied kanji list where the signature requires an array.
+ * @param kanji - A single Unicode character. Empty or multi-character input returns no parts.
  * @returns The radicals a character is written with, fewest strokes first.
  * @example
  * ```ts
@@ -158,11 +162,10 @@ export function orderChosen(radicals: readonly Radical[], chosen: readonly strin
  * ```
  */
 export function radicalsInKanji(radicals: readonly Radical[], kanji: string): Radical[] {
-  if (kanji.length === 0) return [];
+  if (!/^\P{Surrogate}$/u.test(kanji)) return [];
   return radicals
     .filter((entry) => entry.kanji.includes(kanji))
     .sort(
-      (left, right) =>
-        left.strokes - right.strokes || (left.radical < right.radical ? -1 : left.radical > right.radical ? 1 : 0),
+      (left, right) => left.strokes - right.strokes || left.radical.codePointAt(0)! - right.radical.codePointAt(0)!,
     );
 }

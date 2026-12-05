@@ -14,6 +14,10 @@ All notable changes to this project are written here. The format follows
 
 - Checked all 6,355 stroke counts against EDRDG's KANJIDIC2 database 2026-339 (2026-12-05). The stroke counts and radical memberships are unchanged.
 
+### Fixed
+
+- Keep chosen parts in the displayed stroke-group order and look up parts for one whole Unicode character at a time.
+
 ## [1.1.2] - 2026-11-02
 
 The stroke counts are checked against EDRDG's newest KANJIDIC2 (database 2026-305, 2026-11-01; they were from 2026-274, 2026-10-01). Nothing a player sees has changed.
