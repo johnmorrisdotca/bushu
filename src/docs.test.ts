@@ -160,6 +160,16 @@ describe("the README's promises", () => {
       "thirty",
       "thirty-one",
       "thirty-two",
+      "thirty-three",
+      "thirty-four",
+      "thirty-five",
+      "thirty-six",
+      "thirty-seven",
+      "thirty-eight",
+      "thirty-nine",
+      "forty",
+      "forty-one",
+      "forty-two",
     ];
     expect(block).toContain(`one of ${words[family.length]} packages`);
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
