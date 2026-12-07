@@ -3,9 +3,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import type { Page } from "@playwright/test";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
+const TYPES: Record<string, string> = {
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -14,7 +15,7 @@ const TYPES = {
 };
 
 /** Serve `site/` to a page at http://bushu.test/. */
-export async function serve(page) {
+export async function serve(page: Page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:demo` does)");
   await page.route("http://bushu.test/**", (route) => {
@@ -29,19 +30,19 @@ export async function serve(page) {
 }
 
 /** Collect anything the page complains of. */
-export function listen(page) {
-  const errors = [];
+export function listen(page: Page) {
+  const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   return errors;
 }
 
-export const at = (id) => `[data-testid="${id}"]`;
-export const picker = (page) => page.locator(at("picker"));
-export const tile = (page, key) => page.locator(`${at("picker")} .bp-tile[data-radical="${key}"]`);
+export const at = (id: string) => `[data-testid="${id}"]`;
+export const picker = (page: Page) => page.locator(at("picker"));
+export const tile = (page: Page, key: string) => page.locator(`${at("picker")} .bp-tile[data-radical="${key}"]`);
 
 /** Open the demo with a query and wait until its picker is drawn; returns what the page complains of. */
-export async function open(page, query = "") {
+export async function open(page: Page, query = "") {
   const errors = listen(page);
   await serve(page);
   await page.goto(`http://bushu.test/${query}`);
@@ -50,7 +51,7 @@ export async function open(page, query = "") {
 }
 
 /** A page holding only what is given, with the element defined from the built package. */
-export async function bare(page, html, { lang = "en" } = {}) {
+export async function bare(page: Page, html: string, { lang = "en" } = {}) {
   const errors = listen(page);
   await serve(page);
   await page.route("http://bushu.test/bare.html", (route) =>

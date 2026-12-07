@@ -73,8 +73,8 @@ the repository for such content before every release.
 ## Making the data again
 
 ```sh
-pnpm data:radkfile                            # RADKFILE, KRADFILE and KANJIDIC2 from EDRDG: src/data/radkfile.data.ts and strokes.data.ts
-node --experimental-strip-types scripts/build-names.ts   # the names, from the pinned commit of Kanji alive: src/data/names.data.ts
+node scripts/build-data.ts   # RADKFILE, KRADFILE and KANJIDIC2 from EDRDG: src/data/radkfile.data.ts and strokes.data.ts
+node scripts/build-names.ts  # the names, from the pinned commit of Kanji alive: src/data/names.data.ts
 ```
 
 Both are deterministic: the same files make the same bytes, and a file whose SHA-256 is unchanged keeps its `retrieved` date. `--from DIR` reads

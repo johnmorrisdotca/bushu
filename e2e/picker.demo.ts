@@ -1,10 +1,10 @@
 // The picker, played: parts chosen by tap, the kanji that hold them, the parts that can still narrow, and the card of a kanji.
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-import { at, open, picker, tile } from "./demo.mjs";
+import { at, open, picker, tile } from "./demo.ts";
 
-const results = (page) => page.locator(`${at("picker")} .bp-kanji`);
-const says = (page) => picker(page).locator(".bp-says");
+const results = (page: Page) => page.locator(`${at("picker")} .bp-kanji`);
+const says = (page: Page) => picker(page).locator(".bp-says");
 
 test("the grid is the 253 radicals grouped by stroke count, fewest first, on tiles a finger can press", async ({
   page,
@@ -19,12 +19,12 @@ test("the grid is the 253 radicals grouped by stroke count, fewest first, on til
   // Every tile is at least 44 pixels square, and a stand-in is drawn as the shape (汁 as 氵), under its key.
   await tile(page, "日").scrollIntoViewIfNeeded();
   const box = await tile(page, "日").boundingBox();
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  expect(box!.width).toBeGreaterThanOrEqual(44);
+  expect(box!.height).toBeGreaterThanOrEqual(44);
   await expect(tile(page, "汁")).toHaveText("氵");
   await expect(tile(page, "乞")).toHaveText("𠂉");
   const group = await tile(page, "乞").evaluate(
-    (button) => button.closest(".bp-group").querySelector(".bp-strokes").textContent,
+    (button) => button.closest(".bp-group")!.querySelector(".bp-strokes")!.textContent,
   );
   expect(group).toBe("2 strokes");
   expect(errors).toEqual([]);
@@ -99,7 +99,7 @@ test("the page does not scroll sideways, and the boxes keep their height whateve
   const heights = async () =>
     picker(page).evaluate((host) =>
       [".bp-chosen", ".bp-results", ".bp-detail", ".bp-grid"].map((selector) =>
-        Math.round(host.querySelector(selector).getBoundingClientRect().height),
+        Math.round(host.querySelector(selector)!.getBoundingClientRect().height),
       ),
     );
   const before = await heights();
@@ -126,13 +126,18 @@ test("a long list says so, and is cut at the limit chosen", async ({ page }) => 
 
 test("matches are fewest strokes first, or in the dictionary's order when asked", async ({ page }) => {
   const errors = await open(page, `?lang=en&help=off&order=strokes&parts=${encodeURIComponent("日月")}`);
-  const strokesOf = (kanji) => page.evaluate(async (one) => (await import("/dist/strokes.js")).strokesOf(one), kanji);
-  const list = await results(page).evaluateAll((buttons) => buttons.map((button) => button.dataset.kanji));
+  const strokesOf = (kanji: string) =>
+    page.evaluate(async (one) => {
+      const url = "/dist/strokes.js";
+      const strokes = (await import(url)) as typeof import("../src/strokes.ts");
+      return strokes.strokesOf(one);
+    }, kanji);
+  const list = await results(page).evaluateAll((buttons) => buttons.map((button) => button.dataset.kanji!));
   const counts = [];
-  for (const kanji of list.slice(0, 30)) counts.push(await strokesOf(kanji));
+  for (const kanji of list.slice(0, 30)) counts.push((await strokesOf(kanji))!);
   expect(counts).toEqual([...counts].sort((a, b) => a - b));
   await page.locator(`${at("order")} button[data-value="dictionary"]`).click();
-  const dictionary = await results(page).evaluateAll((buttons) => buttons.map((button) => button.dataset.kanji));
+  const dictionary = await results(page).evaluateAll((buttons) => buttons.map((button) => button.dataset.kanji!));
   expect(dictionary).not.toEqual(list);
   expect([...dictionary].sort()).toEqual([...list].sort());
   expect(errors).toEqual([]);
