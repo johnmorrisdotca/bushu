@@ -11,6 +11,9 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.4
         version: 2.6.4
+      '@johnmorrisdotca/kazoku-ui':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@playwright/test':
         specifier: ^1.63.0
         version: 1.63.0
@@ -252,6 +255,16 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@johnmorrisdotca/kazoku-ui@1.1.0':
+    resolution: {integrity: sha512-ZIrvo2rz21+eGbAip0dgDsOqLYSPOS2YqHoEBOyWPTsTGqTJ+wvzU6UvjoPFiFUiqwhZ1/SkoRiZzo2USQPETQ==}
+    engines: {node: '>=22'}
+    hasBin: true
+    peerDependencies:
+      three: '>=0.160.0'
+    peerDependenciesMeta:
+      three:
+        optional: true
 
   '@jridgewell/resolve-uri@3.1.2':
     resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
@@ -815,6 +828,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@johnmorrisdotca/kazoku-ui@1.1.0': {}
 
   '@jridgewell/resolve-uri@3.1.2': {}
 

@@ -9,14 +9,15 @@ test("the words and the names change with the language, and the parts stay chose
   await expect(chip).toContainText("water");
   await expect(picker(page).locator(".bp-says")).toContainText("hold all of these parts");
   await expect(picker(page).locator(".bp-strokes").first()).toHaveText("1 stroke");
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await expect(chip).toContainText("さんずい");
   await expect(picker(page).locator(".bp-says")).toContainText("この部品をすべて含む漢字");
   await expect(picker(page).locator(".bp-strokes").first()).toHaveText("1画");
   await expect(tile(page, "汁")).toHaveAttribute("aria-label", /さんずい/);
   await expect(tile(page, "汁")).toHaveAttribute("aria-pressed", "true");
   // And back again.
-  await page.locator('[data-lang="en"]').click();
+  await page.locator('kazoku-language-picker [data-v="en"]').click();
   await expect(chip).toContainText("water");
   await expect(tile(page, "汁")).toHaveAttribute("aria-label", /water/);
   expect(errors).toEqual([]);
@@ -35,7 +36,9 @@ test("the names can be hidden, and a radical no school names has none", async ({
 
 test("the language and the options are kept on the device", async ({ page }) => {
   const errors = await open(page, `?lang=en&help=off&parts=${encodeURIComponent("日")}`);
-  await page.locator('[data-lang="ja"]').click();
+  await page.locator("kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker [data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await page.locator(`${at("limit")} button[data-value="30"]`).click();
   await page.goto("http://bushu.test/?help=off");
   await page.waitForSelector(`${at("picker")}[data-ready="true"] .bp-tile`);

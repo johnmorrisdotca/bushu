@@ -20,7 +20,7 @@
 // The page's own words are a table { en: { pitch, name, nameLink, foot, … }, ja: { … } }; every
 // element with data-say="key" is given words[lang][key] as text, never as HTML.
 //
-// THE HELP SWITCH. The header carries a "Help" / 「説明」 switch beside the cloth patches, a fixed width in
+// THE HELP SWITCH. The header's Menu carries a "Help" / 「説明」 switch under the cloth patches, a fixed width in
 // both languages and no taller than a patch, so that the header wraps and measures the same in both. Off (the
 // default), a demo looks as it always did. On, every OPTION ROW shows one short plain line under it,
 // saying what the row does and how to use it. A page marks a row with the words for it in both
@@ -46,7 +46,7 @@
 const OWNER = "johnmorrisdotca";
 
 /** The day this file was last changed, in every repository at once. A test records the file's hash beside it. */
-export const FAMILY_TEMPLATE_VERSION = "2026-10-15d";
+export const FAMILY_TEMPLATE_VERSION = "2026-12-07";
 
 /** The packages, in the order the footer lists them. `kana` is the name as it is written in Japanese. */
 export const FAMILY = [
@@ -55,6 +55,7 @@ export const FAMILY = [
   { id: "narabe", name: "Narabe", kana: "並べ" },
   { id: "sugoroku", name: "Sugoroku", kana: "双六" },
   { id: "tenka", name: "Tenka", kana: "天下" },
+  { id: "fuda-cards", name: "Fuda Cards", kana: "札" },
   { id: "hitotsu", name: "Hitotsu", kana: "一つ" },
   { id: "jarajara", name: "Jarajara", kana: "ジャラジャラ" },
   { id: "kumimoji", name: "Kumimoji", kana: "組み文字" },
@@ -72,27 +73,38 @@ export const FAMILY = [
   { id: "tane", name: "Tane", kana: "種" },
   { id: "bushu", name: "Bushu", kana: "部首" },
   { id: "hikidashi", name: "Hikidashi", kana: "引き出し" },
+  { id: "jisho", name: "Jisho", kana: "辞書" },
   { id: "kotoba", name: "Kotoba", kana: "言葉" },
+  { id: "chikyu-earth", name: "Chikyu Earth", kana: "地球" },
+  { id: "hoshi-stars", name: "Hoshi Stars", kana: "星" },
+  { id: "uchusen-rockets", name: "Uchusen Rockets", kana: "宇宙船" },
+  { id: "wakusei-planets", name: "Wakusei Planets", kana: "惑星" },
   { id: "address-plus", name: "address-plus", kana: "アドレスプラス", repo: "https://github.com/johnmorrisdotca/address-plus", site: "https://johnmorrisdotca.github.io/address-plus/" },
   { id: "chizu", name: "Chizu", kana: "地図" },
+  { id: "hako-devices", name: "Hako Devices", kana: "箱" },
   { id: "hata", name: "Hata", kana: "旗" },
+  { id: "koyomi-calendars", name: "Koyomi Calendars", kana: "暦" },
   { id: "kuni", name: "Kuni", kana: "国" },
   { id: "dougu-sports", name: "Dougu Sports", kana: "道具" },
   { id: "kyogijo-stadiums", name: "Kyogijo Stadiums", kana: "競技場" },
+  { id: "meigen-sports", name: "Meigen Sports", kana: "名言" },
   { id: "senshu-jerseys", name: "Senshu Jerseys", kana: "選手" },
   { id: "taisen-brackets", name: "Taisen Brackets", kana: "対戦" },
+  { id: "kamon-crests", name: "Kamon Crests", kana: "家紋" },
   { id: "rest-in-pieces", name: "REST in Pieces", kana: "レスト・イン・ピーシーズ", repo: "https://github.com/spxis/rest-in-pieces", site: "https://spxis.github.io/rest-in-pieces/" },
 ];
 
 /** The kinds, in display order, with members alphabetical within each kind. */
 export const FAMILY_GROUPS = [
   { id: "board", en: "Games — board", ja: "ボードゲーム", members: ["domino", "gunjin", "narabe", "sugoroku", "tenka"] },
-  { id: "cards", en: "Games — cards & tiles", ja: "カードと牌のゲーム", members: ["hitotsu", "jarajara", "kumimoji", "toranpu"] },
+  { id: "cards", en: "Games — cards & tiles", ja: "カードと牌のゲーム", members: ["fuda-cards", "hitotsu", "jarajara", "kumimoji", "toranpu"] },
   { id: "puzzles", en: "Games — puzzles", ja: "パズルゲーム", members: ["houseki", "jirai", "karakuri", "kazu", "kyuubu", "meikyuu", "suido", "tobiishi", "tsunagi"] },
   { id: "random", en: "Games — dice & random", ja: "ダイスと乱数", members: ["korokoro", "tane"] },
-  { id: "language", en: "Language", ja: "ことばと文字", members: ["bushu", "hikidashi", "kotoba"] },
-  { id: "geography", en: "Geography & data", ja: "地理とデータ", members: ["address-plus", "chizu", "hata", "kuni"] },
-  { id: "sports", en: "Sports", ja: "スポーツ", members: ["dougu-sports", "kyogijo-stadiums", "senshu-jerseys", "taisen-brackets"] },
+  { id: "language", en: "Language", ja: "ことばと文字", members: ["bushu", "hikidashi", "jisho", "kotoba"] },
+  { id: "space", en: "Space Program X", ja: "Space Program X", members: ["chikyu-earth", "hoshi-stars", "uchusen-rockets", "wakusei-planets"] },
+  { id: "geography", en: "Geography & data", ja: "地理とデータ", members: ["address-plus", "chizu", "hako-devices", "hata", "koyomi-calendars", "kuni"] },
+  { id: "sports", en: "Sports", ja: "スポーツ", members: ["dougu-sports", "kyogijo-stadiums", "meigen-sports", "senshu-jerseys", "taisen-brackets"] },
+  { id: "emblems", en: "Emblems & heraldry", ja: "紋章と図案", members: ["kamon-crests"] },
   { id: "developer", en: "Developer tools", ja: "開発ツール", members: ["rest-in-pieces"] },
 ];
 
@@ -125,7 +137,10 @@ export const FAMILY_PITCH = {
   kazu: "grid number puzzles: Sudoku and its variants, Futoshiki and Skyscrapers",
   meikyuu: "mazes on squares, hexagons, triangles and circles, made from a seed and drawn through with a finger or the mouse",
   hikidashi: "a drawer of small Japanese text tools: era dates, kanji numerals, readings and sentence difficulty",
+  "chikyu-earth": "a line-drawn globe that turns at the Earth's own rate, with an optional realistic Earth from space and markers for any place",
   chizu: "maps of the world and of countries' regions, in English and Japanese, with a quiz and callouts",
+  "hako-devices": "line drawings and 3D views of computers, phones, consoles and NAS boxes, from published sizes",
+  "hoshi-stars": "the stars you can see without a telescope, with names, colours and distances, the constellations with their lines and boundaries, and the Messier objects, drawn on any of seven sky maps",
   bushu: "find a kanji by the parts it is made of",
   tobiishi: "peg solitaire with nine boards and seeded solvable challenges",
   jirai: "minesweeper on shaped grids with verified no-guess boards",
@@ -135,19 +150,33 @@ export const FAMILY_PITCH = {
   "address-plus": "parse and format addresses in the United States, Canada, Japan, Australia, France, Germany and the United Kingdom",
   "hata": "country and regional flags as SVG, at their true proportions and keyed by ISO code",
   "kuni": "countries and their regions, with ISO codes and names in English and Japanese",
+  "kamon-crests": "Japanese family crests as SVG drawn from their construction, searchable by their parts, with a construction animation",
+  "uchusen-rockets": "rockets drawn from sourced sizes, as line drawings and 3D views you can take apart and turn, with a check that a rocket really goes together",
+  "wakusei-planets": "the Sun, the planets and their moons, as line drawings, shaded drawings and painted surface maps, with their real sizes, tilt and rotation",
   "rest-in-pieces": "seeded test data and REST APIs for frontend development, with latency and error drills",
   "kyogijo-stadiums": "sports fields, rinks, courts and ballparks drawn to scale as SVG, with each team and the score on them",
   "taisen-brackets": "a sport-agnostic tournament bracket, drawn as SVG, from a list of ties",
   "dougu-sports": "sports emblems as SVG: trophies, medals, crests, and the ball and gear of every sport, with optional 3D turning",
   "senshu-jerseys": "sports jerseys, sweaters, kits, caps, helmets and retired-number banners as SVG, front and back, with optional 2.5D turning",
+  "fuda-cards": "collectible card frames with a true thickness, foil, stacks, wear and a binder, as two web components",
+  jisho: "words of Japanese looked up by reading or written form, and the grades, JLPT levels, readings and look-alike pairs of 2,999 kanji",
+  "meigen-sports": "sports quotations and on-this-day history",
+  "koyomi-calendars": "calendar-page icons and whole months as SVG, in light and dark, with page-turning from one day to the next",
 };
 
 /** Japanese pitches for the new geography and developer members; awaiting native review. */
 export const FAMILY_PITCH_JA = {
   "address-plus": "アメリカ、カナダ、日本、オーストラリア、フランス、ドイツ、イギリスの住所を解析・整形",
+  "hako-devices": "公開された寸法から、コンピューター、電話、ゲーム機、NASの線画と3Dを描きます",
+  "hoshi-stars": "肉眼で見える星の名前・色・距離、星座の線と境界、メシエ天体を収録。7種類の星図で描けます",
   "hata": "国と行政区画の旗を、実際の縦横比のSVGで収録。ISOコードで引けます",
   "kuni": "世界の国と行政区画を、ISOコードと英語・日本語の名称つきで収録",
+  "kamon-crests": "日本の家紋を、割付から描いたSVGで収録。構成部品で検索でき、作図の過程をアニメーションで見られます",
+  "uchusen-rockets": "出典つきの寸法からロケットを描きます。線画と3Dで、分解して回して見られ、ロケットが本当に組み合わさるかも確かめられます",
+  "wakusei-planets": "太陽・惑星・衛星を、線画・陰影つきの絵・表面の地図で描きます。実際の大きさ・傾き・自転つき",
   "rest-in-pieces": "フロントエンド開発向けの、シード値で固定できるテストデータとREST API（遅延・エラーの再現つき）",
+  "fuda-cards": "コレクション用のカード枠。本物の厚み、箔、山、傷み、バインダーを、2つのWebコンポーネントで",
+  jisho: "日本語の単語を読みや表記から引け、2,999字の漢字の学年、JLPTレベル、読み、形の似た漢字の組も収録",
 };
 
 /**
@@ -166,8 +195,8 @@ export const FAMILY_CLOTHS = {
 
 /** The words the shared header and footer say themselves, in both languages. A page's own table is laid over these. */
 export const FAMILY_WORDS = {
-  en: { family: "The family:", licence: "MIT", help: "Help", helpTip: "Show a short note under each option, saying what it does", cloth: "Table cloth", cloth_green: "Green", cloth_blue: "Blue", cloth_red: "Red", cloth_black: "Black", cloth_wood: "Wood", ...Object.fromEntries(FAMILY_GROUPS.map((group) => [`family_${group.id}`, group.en])) },
-  ja: { family: "ファミリー：", licence: "MIT", help: "説明", helpTip: "各項目の下に、その使い方を短く表示します", cloth: "テーブルの色", cloth_green: "緑", cloth_blue: "青", cloth_red: "赤", cloth_black: "黒", cloth_wood: "木目", ...Object.fromEntries(FAMILY_GROUPS.map((group) => [`family_${group.id}`, group.ja])) },
+  en: { family: "The family:", licence: "MIT", menu_language: "Language", menu_theme: "Theme", help: "Help", helpTip: "Show a short note under each option, saying what it does", cloth: "Table cloth", cloth_green: "Green", cloth_blue: "Blue", cloth_red: "Red", cloth_black: "Black", cloth_wood: "Wood", ...Object.fromEntries(FAMILY_GROUPS.map((group) => [`family_${group.id}`, group.en])) },
+  ja: { family: "ファミリー：", licence: "MIT", menu_language: "言語", menu_theme: "テーマ", help: "説明", helpTip: "各項目の下に、その使い方を短く表示します", cloth: "テーブルの色", cloth_green: "緑", cloth_blue: "青", cloth_red: "赤", cloth_black: "黒", cloth_wood: "木目", ...Object.fromEntries(FAMILY_GROUPS.map((group) => [`family_${group.id}`, group.ja])) },
 };
 
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -196,15 +225,52 @@ export function familyHead({ id, title, description, ogTitle, ogDescription }) {
   ].join("\n    ");
 }
 
+/** The path a header link names, without a query or a hash, so `docs/index.html` is not the same page as `index.html`. */
+const linkPath = (href) => String(href).split("?")[0].split("#")[0].replace(/^\.\//, "");
+
+/** Whether this link is the page being read: its own href, or a file named in `also` (a constellation page is the Constellations link). */
+const linkIsCurrent = (link, current) => current !== "" && (linkPath(link.href) === current || (Array.isArray(link.also) && link.also.includes(current)));
+
+/**
+ * One header pill. `aria-current="page"` is the page being read, and the stylesheet gives it the pressed look of the family's buttons.
+ * @param { { href: string, say: string, also?: readonly string[] } } link
+ * @param { string } current
+ */
+const headerAnchor = (link, current) => `<a href="${escape(link.href)}" data-say="${escape(link.say)}"${linkIsCurrent(link, current) ? ` aria-current="page"` : ""}></a>`;
+
+/** One labelled row of the Menu: a small label (data-say) and the control beside it. */
+const menuRow = (say, control) => `<div class="fam-menu-row"><span class="fam-menu-label" data-say="${say}"></span>${control}</div>`;
+
 /**
  * The header: the name with its kana, the pitch (data-say="pitch"), a line on the name
- * (data-say="name", and a link to the README's "The name", data-say="nameLink"), the
- * "English · 日本語" chooser, the cloth patches, the Help switch, and the GitHub and npm pills. `links` adds pills before those
- * two: [{ href, say }] where `say` is a key in the page's words.
+ * (data-say="name", and a link to the README's "The name", data-say="nameLink"), the page links, and the one Menu
+ * (kazoku-ui's `<kazoku-menu which="menu">`) that holds the page's settings: the kazoku-ui language picker, the cloth
+ * patches, the kazoku-ui theme switch, each on a labelled row, then the Help switch and the GitHub and npm pills.
+ * The page imports the `define` modules of the menu, the language picker and the theme switch from kazoku-ui.
+ * `links` adds pills before the Menu: [{ href, say, group?, also? }]. `say` is a key in the page's words.
+ * `group: "resources"` puts that link in kazoku-ui's Resources menu (`<kazoku-menu which="resources">`); the menu's button is the current page when one of its links is.
+ * `current` is the file being built (`kids.html`, `constellation.html`, `docs/index.html`).
  */
-export function familyHeader({ id, links = [] }) {
+export function familyHeader({ id, links = [], current = "" }) {
   const { name, kana } = member(id);
   const onNpm = !FAMILY_NOT_ON_NPM.includes(id);
+  const resources = links.filter((link) => link.group === "resources");
+  const resourceOn = resources.some((link) => linkIsCurrent(link, current));
+  let menuPlaced = false;
+  const pills = [];
+  for (const link of links) {
+    if (link.group === "resources") {
+      if (!menuPlaced) {
+        pills.push(`<kazoku-menu which="resources"${resourceOn ? ` aria-current="page"` : ""}>${resources.map((one) => headerAnchor(one, current)).join("")}</kazoku-menu>`);
+        menuPlaced = true;
+      }
+      continue;
+    }
+    pills.push(headerAnchor(link, current));
+  }
+  const cloth = `<div class="cloth" role="radiogroup" data-say-label="cloth" style="display:inline-flex;flex-wrap:wrap;gap:0;align-items:center">${Object.entries(FAMILY_CLOTHS)
+    .map(([name, cloth]) => `<button type="button" role="radio" data-cloth="${name}" data-say-label="cloth_${name}" style="width:44px;height:44px;min-width:44px;padding:8px;border:0;border-radius:12px;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%, ${cloth.felt} 0%, ${cloth.deep} 100%) content-box;box-shadow:inset 0 0 0 8px transparent"></button>`)
+    .join("")}</div>`;
   return `<header>
         <div class="intro">
           <h1>${name}<span lang="ja">${kana}</span></h1>
@@ -212,16 +278,13 @@ export function familyHeader({ id, links = [] }) {
           <p class="name"><span data-say="name"></span> <a href="${repo(id)}#the-name" data-say="nameLink"></a></p>
         </div>
         <nav>
-          <div class="lang" role="group" aria-label="Language / 言語">
-            <button type="button" data-lang="en" lang="en">English</button>
-            <button type="button" data-lang="ja" lang="ja">日本語</button>
-          </div>${links.map((link) => `\n          <a href="${escape(link.href)}" data-say="${escape(link.say)}"></a>`).join("")}
-          <div class="cloth" role="radiogroup" data-say-label="cloth" style="display:inline-flex;gap:0;align-items:center">${Object.entries(FAMILY_CLOTHS)
-            .map(([name, cloth]) => `<button type="button" role="radio" data-cloth="${name}" data-say-label="cloth_${name}" style="width:44px;height:44px;min-width:44px;padding:8px;border:0;border-radius:12px;cursor:pointer;background:radial-gradient(120% 90% at 30% 20%, ${cloth.felt} 0%, ${cloth.deep} 100%) content-box;box-shadow:inset 0 0 0 8px transparent"></button>`)
-            .join("")}</div>
-          <button type="button" class="fam-button" data-help-switch aria-pressed="false" data-say="help" data-say-title="helpTip" style="min-width:68px"></button>
-          <a href="${repo(id)}">GitHub</a>
-${onNpm ? `          <a href="${npm(id)}">npm</a>\n` : ""}        </nav>
+${pills.map((pill) => `          ${pill}\n`).join("")}          <kazoku-menu which="menu" class="fam-menu">
+            ${menuRow("menu_language", `<kazoku-language-picker languages="en ja" address storage="${id}.page.lang"></kazoku-language-picker>`)}
+            ${menuRow("cloth", cloth)}
+            ${menuRow("menu_theme", `<kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch>`)}
+            <div class="fam-menu-row fam-menu-links"><button type="button" class="fam-button" data-help-switch aria-pressed="false" data-say="help" data-say-title="helpTip" style="min-width:68px"></button><a href="${repo(id)}">GitHub</a>${onNpm ? `<a href="${npm(id)}">npm</a>` : ""}</div>
+          </kazoku-menu>
+        </nav>
       </header>`;
 }
 
@@ -254,8 +317,9 @@ export function familyFooter({ id }) {
  * The chooser's behaviour, as the source of a classic script that defines `familyLanguage`.
  * The address first (?lang=ja or ?lang=en), then what this device chose, then the browser's
  * language. `familyLanguage({ id, words, onChange })` fills every [data-say], sets <html lang>,
- * presses the right button, shows the not-yet-reviewed line in Japanese only, and returns
- * { lang, asked, say(), set(lang) }. `onChange(lang)` runs after each switch, not on the first fill.
+ * shows the not-yet-reviewed line in Japanese only, and returns { lang, asked, say(), set(lang) }.
+ * The choosing itself is the header's <kazoku-language-picker>: its `kazoku-languagechange` event moves the page.
+ * `onChange(lang)` runs after each switch, not on the first fill.
  * [data-say-label] sets aria-label, [data-say-placeholder] sets placeholder and [data-say-title] sets title, the same way.
  * Each switch of language also re-reads the rows marked for the Help switch (see the top of this file).
  */
@@ -391,18 +455,22 @@ function familyLanguage(options) {
     document.querySelectorAll("[data-say-placeholder]").forEach(function (el) { var text = word(el.dataset.sayPlaceholder); if (text !== undefined) el.setAttribute("placeholder", text); });
     document.querySelectorAll("[data-say-title]").forEach(function (el) { var text = word(el.dataset.sayTitle); if (text !== undefined) el.setAttribute("title", text); });
     familyHelp.refresh();
-    document.querySelectorAll("[data-lang]").forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.lang === state.lang)); });
     var note = document.getElementById("unreviewed");
     if (note !== null) note.hidden = state.lang !== "ja";
   };
-  state.set = function (lang) {
+  var follow = function (lang) {
     state.lang = lang === "ja" ? "ja" : "en";
-    try { localStorage.setItem(KEY, state.lang); } catch (error) { /* Not remembered; still switched. */ }
     state.say();
     if (typeof options.onChange === "function") options.onChange(state.lang);
   };
-  document.querySelectorAll("[data-lang]").forEach(function (button) {
-    button.addEventListener("click", function () { state.set(button.dataset.lang); });
+  state.set = function (lang) {
+    var picker = document.querySelector("kazoku-language-picker");
+    try { localStorage.setItem(KEY, lang === "ja" ? "ja" : "en"); } catch (error) { /* Not remembered; still switched. */ }
+    follow(lang);
+    if (picker !== null && picker.value !== state.lang) picker.value = state.lang;
+  };
+  document.addEventListener("kazoku-languagechange", function (event) {
+    if (event.detail.lang !== state.lang && (event.detail.lang === "ja" || event.detail.lang === "en")) follow(event.detail.lang);
   });
   state.say();
   return state;
@@ -412,6 +480,15 @@ function familyLanguage(options) {
  * The shared embed builder. A package supplies its option list, groups, makers,
  * version and words; rendering a live preview remains the package's job.
  * This function is self-contained so a site can emit it as a browser module.
+ *
+ * The code section. A builder page that holds the family's embed panel, <kazoku-embed-panel id="bld-embed">
+ * (kazoku-ui's embed-panel, defined by the page), gets it filled: one tab for each of the maker's formats with
+ * the builder's own names, the code of the choices that differ from the defaults, Copy, "Open the embed page"
+ * (the maker's embed page with the choices), the note that only differing choices are in the code, and from
+ * the config `docsHref` and `credits` (a text, pieces some of which link, or a function of { maker, settings, lang }). The panel shows no
+ * picture and no size of its own: the builder's preview and its choices (a size among them) are the package's. The builder's
+ * "Copy a link to this setup" and "Start again" go in the panel's actions slot. A page without the panel keeps
+ * its own code section (#bld-formats, #bld-panel, #bld-code, #bld-copy), so a package moves when it is ready.
  */
 export const FAMILY_EMBED_BUILDER_WORDS = {
   "en": {
@@ -442,9 +519,9 @@ export const FAMILY_EMBED_BUILDER_WORDS = {
     "reset": "元に戻す",
     "startAgain": "最初からやり直す",
     "copy": "コードをコピー",
-    "copied": "コピーしました。",
+    "copied": "コピーしました",
     "copyLink": "この設定へのリンクをコピー",
-    "linkCopied": "リンクをコピーしました。",
+    "linkCopied": "リンクをコピーしました",
     "codeTitle": "コード",
     "codeText": "ページへの埋め込み方法を選びます。",
     "onlyDifferent": "初期値と異なる選択だけがコードに含まれます。",
@@ -650,6 +727,8 @@ export function familyEmbedBuilder(config) {
     let preview = null;
     let previewKey = "";
     let typing = 0;
+    /** Typed text is waiting for its next key: the code shown is not yet up to date. */
+    let pending = false;
 
     const page = language({ id: config.id, words: WORDS, onChange: () => draw() });
     const say = (key, values = {}) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), WORDS[page.lang]?.[key] ?? page.word(key) ?? key);
@@ -674,9 +753,56 @@ export function familyEmbedBuilder(config) {
       preview = renderPreview({ stage, maker, settings, call: state.call, attrs: state.attrs, note, say });
     }
 
+    /** The family's embed panel, when the page has one (`<kazoku-embed-panel id="bld-embed">`): it draws the tabs, the code, Copy, the embed page, the docs and the credit. Without it the page's own code section is used. */
+    const panel = $("bld-embed");
+    let panelKinds = "";
+    let panelLang = "";
+
+    function drawPanel() {
+      const formats = spec().formats;
+      // the tabs, their names and the language are set only when they change, so a choice re-renders the panel once
+      if (panelKinds !== formats.join(" ")) {
+        panelKinds = formats.join(" ");
+        panel.kinds = formats;
+        panelLang = "";
+      }
+      if (panelLang !== page.lang) {
+        panelLang = page.lang;
+        panel.labels = Object.fromEntries(formats.map((name) => [name, formatList[name].label[page.lang]]));
+        panel.setAttribute("lang", page.lang);
+      }
+      if (panel.kind !== format) panel.kind = format;
+      // links as attributes and update only once the tag is defined: the page may define the panel after the builder mounts, and the panel reads all of it when it comes up
+      panel.setAttribute("open-href", api.embedAddress(optionList, settings, maker) ?? "");
+      panel.update?.();
+    }
+
+    /** The reader chose a tab in the panel: the builder's format and the address follow. */
+    const panelKind = (event) => {
+      if (event.detail.reason !== "kind" || event.detail.kind === format) return;
+      format = event.detail.kind;
+      keepAddress();
+    };
+    /** A press inside the panel (Copy above all) while typed text still waits for its next key: the code is brought up to date first. */
+    const panelPress = () => {
+      if (pending) changed();
+    };
+    if (panel) {
+      // the builder's preview and its own choices (a size among them) are the package's, so the panel shows neither
+      panel.toggleAttribute("no-preview", true);
+      panel.toggleAttribute("no-size", true);
+      if (config.docsHref) panel.setAttribute("docs-href", config.docsHref);
+      panel.generate = ({ kind }) => codeFor(maker, kind, optionList, settings) ?? "";
+      panel.note = () => say("onlyDifferent");
+      if (config.credits !== undefined) panel.credits = typeof config.credits === "function" ? () => config.credits({ maker, settings, lang: page.lang }) : config.credits;
+      panel.addEventListener("kazoku-embedchange", panelKind);
+      panel.addEventListener("click", panelPress, true);
+    }
+
     function drawCode() {
       const formats = spec().formats;
       if (!formats.includes(format)) format = formats[0];
+      if (panel) return drawPanel();
       const tabs = $("bld-formats");
       tabs.replaceChildren(
         ...formats.map((name) => {
@@ -713,6 +839,7 @@ export function familyEmbedBuilder(config) {
     }
 
     function refreshCode() {
+      if (panel) return drawPanel();
       $("bld-panel").setAttribute("aria-labelledby", `bld-tab-${format}`);
       $("bld-code").textContent = codeFor(maker, format, optionList, settings) ?? "";
       $("bld-copy").disabled = $("bld-code").textContent === "";
@@ -727,11 +854,13 @@ export function familyEmbedBuilder(config) {
     /** Something was chosen: the preview, the code and the address follow. Text being typed waits a moment for the next key. */
     function changed(slowly = false) {
       const now = () => {
+        pending = false;
         drawPreview();
         drawCode();
         keepAddress();
       };
       globalThis.clearTimeout(typing);
+      pending = slowly;
       if (slowly) typing = globalThis.setTimeout(now, 200);
       else now();
     }
@@ -979,14 +1108,24 @@ export function familyEmbedBuilder(config) {
         into.textContent = "";
       }
     };
-    $("bld-copy").addEventListener("click", () => { changed(); if ($("bld-code").textContent !== "") void copy($("bld-code").textContent, $("bld-code-copied"), "copied"); });
+    $("bld-copy")?.addEventListener("click", () => { changed(); if ($("bld-code").textContent !== "") void copy($("bld-code").textContent, $("bld-code-copied"), "copied"); });
     $("bld-link").addEventListener("click", () => { keepAddress(); void copy(globalThis.location.href, $("bld-copied"), "linkCopied"); });
 
     draw();
     globalThis.document.documentElement.dataset.ready = "true";
 
     return { get maker() { return maker; }, get settings() { return { ...settings }; },
-      draw, refreshCode, destroy() { globalThis.clearTimeout(typing); preview?.destroy?.(); },
+      draw, refreshCode, destroy() {
+        globalThis.clearTimeout(typing);
+        preview?.destroy?.();
+        if (panel) {
+          panel.removeEventListener("kazoku-embedchange", panelKind);
+          panel.removeEventListener("click", panelPress, true);
+          panel.generate = undefined;
+          panel.note = "";
+          panel.credits = "";
+        }
+      },
     };
 
   }
