@@ -433,7 +433,7 @@ bushu-picker { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; --bp-surface: #fffdf
 | `@johnmorrisdotca/bushu/strokes` | `strokesOf`, `sortByStrokes` and `KANJI_STROKES`, grouped by count | KANJIDIC2 |
 
 Each is its own entry point, so a page loads only what it uses. Every file of data says what it was made from, at what address, with what SHA-256, and what date the file gave itself, and a test holds
-[NOTICE.md](./NOTICE.md) to the same figures. `node scripts/build-data.mjs` makes the radicals and strokes again from EDRDG's files and `pnpm data:names` the names; both are deterministic.
+[NOTICE.md](./NOTICE.md) to the same figures. `pnpm data:radkfile` makes the radicals and strokes again from EDRDG's files and `pnpm data:names` the names; both are deterministic.
 
 ## Shapes and names
 

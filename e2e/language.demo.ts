@@ -1,7 +1,7 @@
 // English and Japanese: the picker's words and the radicals' names follow the page's language, and the choice survives the switch.
 import { expect, test } from "@playwright/test";
 
-import { at, open, picker, tile } from "./demo.mjs";
+import { at, open, picker, tile } from "./demo.ts";
 
 test("the words and the names change with the language, and the parts stay chosen", async ({ page }) => {
   const errors = await open(page, `?lang=en&help=off&parts=${encodeURIComponent("汁")}`);

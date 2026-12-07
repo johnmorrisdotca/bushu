@@ -1,7 +1,7 @@
 // The Help switch in the family header: see the top of scripts/family-template.mjs.
 import { expect, test } from "@playwright/test";
 
-import { open } from "./demo.mjs";
+import { open } from "./demo.ts";
 
 // The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
@@ -29,7 +29,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
         return (
           line?.classList.contains("fam-help") &&
           window.getComputedStyle(line).display !== "none" &&
-          line.textContent.length > 10
+          line.textContent!.length > 10
         );
       });
       expect(shown).toBe(true);
@@ -39,16 +39,18 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   }
   const after = await surface.boundingBox();
   // The play area keeps its box (to a fraction of a pixel).
-  expect(Math.abs(after.width - before.width)).toBeLessThan(0.5);
-  expect(Math.abs(after.height - before.height)).toBeLessThan(0.5);
+  expect(Math.abs(after!.width - before!.width)).toBeLessThan(0.5);
+  expect(Math.abs(after!.height - before!.height)).toBeLessThan(0.5);
   // Every button in an option row says what it does on hover.
   const untitled = await page.evaluate(() =>
-    [...document.querySelectorAll("[data-help-en] button")].filter((b) => !b.title).map((b) => b.textContent.trim()),
+    [...document.querySelectorAll<HTMLButtonElement>("[data-help-en] button")]
+      .filter((b) => !b.title)
+      .map((b) => b.textContent!.trim()),
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
   await page.locator('[data-lang="ja"]').click();
-  await expect(lines.first()).not.toHaveText(english);
+  await expect(lines.first()).not.toHaveText(english!);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");

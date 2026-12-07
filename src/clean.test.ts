@@ -17,10 +17,10 @@ const FORBIDDEN = [
   /heisig/i,
 ];
 const SKIP = new Set(["node_modules", "dist", "site", ".git", "test-results", "playwright-report", "pnpm-lock.yaml"]);
-const THIS = "clean.test.js";
+const THIS = "clean.test.ts";
 
 /** Every text file of the repository, by path. */
-function files(dir = ".") {
+function files(dir = "."): string[] {
   return readdirSync(dir).flatMap((name) => {
     if (SKIP.has(name)) return [];
     const path = join(dir, name);

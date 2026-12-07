@@ -1,8 +1,16 @@
 import { expect, test } from "@playwright/test";
-import { serve } from "./demo.mjs";
+import type { BushuPicker } from "../src/element.ts";
+import type { BushuEventDetail } from "../src/picker.ts";
+import { serve } from "./demo.ts";
+
+declare global {
+  interface Window {
+    messages: { type: string }[];
+  }
+}
 
 test("the shared builder covers picker options and every format in Japanese", async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
   await page.goto("http://bushu.test/builder.html?lang=ja");
@@ -25,11 +33,12 @@ test("reflected choices and host callbacks preserve the mounted picker", async (
   const picker = page.locator("bushu-picker");
   await expect(picker.locator(".bp-tile").first()).toBeVisible();
   await expect(picker).toHaveAttribute("aria-label", "<img>");
-  const result = await picker.evaluate(async (element) => {
-    const { definePicker } = await import("../dist/element.js");
+  const result = await picker.evaluate(async (element: BushuPicker) => {
+    const url = "../dist/element.js";
+    const { definePicker } = (await import(url)) as typeof import("../src/element.ts");
     definePicker("article-radicals");
     definePicker("article-radicals");
-    const mount = element.picker;
+    const mount = element.picker!;
     const before = mount.chosen();
     element.options = { onChange: () => {} };
     element.limit = 30;
@@ -56,7 +65,7 @@ test("picker events cross shadow roots, and theme and labels remain per element"
     const host = globalThis.document.createElement("div");
     const shadow = host.attachShadow({ mode: "open" });
     globalThis.document.body.append(host);
-    const picker = globalThis.document.createElement("bushu-picker");
+    const picker = globalThis.document.createElement("bushu-picker") as BushuPicker;
     picker.theme = "light";
     picker.lang = "ja";
     picker.label = "Article";
@@ -65,7 +74,12 @@ test("picker events cross shadow roots, and theme and labels remain per element"
     const change = new Promise((resolve) =>
       globalThis.document.addEventListener(
         "bushu-change",
-        (e) => resolve({ composed: e.composed, bubbles: e.bubbles, detail: JSON.parse(JSON.stringify(e.detail)) }),
+        (e) =>
+          resolve({
+            composed: e.composed,
+            bubbles: e.bubbles,
+            detail: JSON.parse(JSON.stringify((e as CustomEvent<BushuEventDetail>).detail)) as unknown,
+          }),
         { once: true },
       ),
     );
@@ -94,7 +108,7 @@ test("a copied iframe forwards structured events and fits a narrow article", asy
   await page.goto("http://bushu.test/builder.html?lang=en");
   await expect(page.locator("#bld-stage .bp-tile").first()).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
-  const code = (await page.locator("#bld-code").textContent())
+  const code = (await page.locator("#bld-code").textContent())!
     .replaceAll("https://johnmorrisdotca.github.io/bushu/", "http://bushu.test/")
     .replace('loading="lazy"', "");
   await page.route("http://article.test/", (route) =>
@@ -106,10 +120,16 @@ test("a copied iframe forwards structured events and fits a narrow article", asy
   await page.goto("http://article.test/");
   await expect(page.frameLocator("iframe").locator(".bp-tile").first()).toBeVisible();
   await page.frameLocator("iframe").locator('.bp-tile[data-radical="汁"]').click();
-  await expect.poll(() => page.evaluate(() => globalThis.messages.some((m) => m.type === "bushu-change"))).toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        return window.messages.some((message) => message.type === "bushu-change");
+      }),
+    )
+    .toBe(true);
   const frame = page.frames().find((f) => f.url().includes("bushu.test/embed/"));
   expect(
-    await frame.evaluate(
+    await frame!.evaluate(
       () =>
         globalThis.document.documentElement.scrollHeight <= globalThis.innerHeight &&
         globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth &&
