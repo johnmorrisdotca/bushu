@@ -1,8 +1,9 @@
-// The documents and the demo, held to the source. Plain JavaScript, so that reading files needs no Node types.
+// The documents and the demo, held to the source.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import pkg from "../package.json";
 import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 import { RADICAL_NAMES } from "./data/names.data.ts";
 import { RADKFILE } from "./data/radkfile.data.ts";
@@ -15,12 +16,11 @@ import { BUSHU_STRINGS } from "./strings.ts";
 import { BUSHU_STYLE } from "./style.ts";
 import { VERSION } from "./version.ts";
 
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const readme = readFileSync("README.md", "utf8");
 const notice = readFileSync("NOTICE.md", "utf8");
 
 /** A README section's text, from its heading to the next heading of the same level. */
-const section = (heading) => {
+const section = (heading: string) => {
   const from = readme.indexOf(`\n## ${heading}\n`);
   if (from < 0) throw new Error(`no “## ${heading}” in the README`);
   const next = readme.indexOf("\n## ", from + 5);
@@ -28,7 +28,7 @@ const section = (heading) => {
 };
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
-const rows = (text) =>
+const rows = (text: string) =>
   text
     .split("\n")
     .filter((line) => line.startsWith("|") && !/^\|[\s|:-]+\|$/.test(line))
@@ -40,9 +40,11 @@ const rows = (text) =>
     );
 
 /** The custom properties a block of CSS declares: { name: value }. */
-const declarations = (css) =>
-  Object.fromEntries([...css.matchAll(/(--[a-z0-9-]+):\s*([^;}]+)[;}]/g)].map((match) => [match[1], match[2].trim()]));
-const grouped = (n) => n.toLocaleString("en-US");
+const declarations = (css: string): Record<string, string> =>
+  Object.fromEntries(
+    [...css.matchAll(/(--[a-z0-9-]+):\s*([^;}]+)[;}]/g)].map((match) => [match[1]!, match[2]!.trim()]),
+  );
+const grouped = (n: number) => n.toLocaleString("en-US");
 
 describe("the documents", () => {
   it("say the version package.json says, in the code and at the top of the changelog", () => {
@@ -66,7 +68,7 @@ describe("the documents", () => {
 
   it("keep the family's stylesheet byte for byte, as its first line's hash says", () => {
     const [first, ...rest] = readFileSync("demo/family.css", "utf8").split("\n");
-    const hash = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first)?.[1];
+    const hash = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first!)?.[1];
     expect(createHash("sha256").update(rest.join("\n")).digest("hex")).toBe(hash);
   });
 });
@@ -111,11 +113,12 @@ describe("the README's promises", () => {
   it("links only to files that exist", () => {
     const targets = [...readme.matchAll(/\]\((?!https?:|#|mailto:)([^)\s#]+)/g)].map((match) => match[1]);
     expect(targets.length).toBeGreaterThan(5);
-    for (const target of targets) expect(existsSync(target), target).toBe(true);
+    for (const target of targets) expect(existsSync(target!), target).toBe(true);
   });
 
   it("lists every package of the family, with its kana, as the demo's footer does", () => {
     const family = FAMILY;
+    expect(readFileSync("scripts/site.ts", "utf8")).toContain("familyFooter(");
     expect(family.length).toBeGreaterThanOrEqual(17);
     expect(family.some((one) => one.id === "bushu")).toBe(true);
     const block = readme.slice(
@@ -164,29 +167,29 @@ describe("the README's promises", () => {
 
   it("gives every colour of the picker with its light and dark values", () => {
     const light = declarations(BUSHU_STYLE.slice(0, BUSHU_STYLE.indexOf("@media")));
-    const dark = declarations(BUSHU_STYLE.slice(BUSHU_STYLE.indexOf(':root[data-theme="dark"]')).split("}")[0]);
-    const table = Object.fromEntries(
+    const dark = declarations(BUSHU_STYLE.slice(BUSHU_STYLE.indexOf(':root[data-theme="dark"]')).split("}")[0]!);
+    const table: Record<string, string[]> = Object.fromEntries(
       rows(section("Theming"))
-        .filter((row) => row[0].startsWith("`--"))
-        .map((row) => [row[0].replace(/`/g, ""), row]),
+        .filter((row) => row[0]?.startsWith("`--"))
+        .map((row) => [row[0]!.replace(/`/g, ""), row]),
     );
     expect(Object.keys(table).sort()).toEqual(Object.keys(light).sort());
     for (const [name, value] of Object.entries(light)) {
-      expect(table[name][2], name).toBe(`\`${value}\``);
-      expect(table[name][3], name).toBe(
+      expect(table[name]![2], name).toBe(`\`${value}\``);
+      expect(table[name]![3], name).toBe(
         dark[name] === undefined || dark[name] === value ? "the same" : `\`${dark[name]}\``,
       );
     }
   });
 
   it("lists every stand-in and its shape and school name, as the code has them", () => {
-    const table = rows(section("Shapes and names")).filter((row) => row[0].startsWith("`") && row.length === 3);
+    const table = rows(section("Shapes and names")).filter((row) => row[0]?.startsWith("`") && row.length === 3);
     expect(table).toHaveLength(Object.keys(RADICAL_FORMS).length);
     for (const [key, shape] of Object.entries(RADICAL_FORMS)) {
       const row = table.find((one) => one[0] === `\`${key}\``);
       expect(row, key).toBeDefined();
-      expect(row[1], key).toBe(shape);
-      expect(row[2], key).toBe(radicalName(key) ?? "(none)");
+      expect(row![1], key).toBe(shape);
+      expect(row![2], key).toBe(radicalName(key) ?? "(none)");
     }
     expect(readme).toContain(`These are all ${Object.keys(RADICAL_FORMS).length}`);
   });
@@ -215,7 +218,7 @@ describe("the README's promises", () => {
   });
 
   it("keeps docs/strings-ja.md as the picker's words, English beside Japanese (pnpm docs:make rewrites it)", () => {
-    const cell = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
+    const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
     const lines = [
       "# Bushu's words, in English and Japanese",
       "",
@@ -227,8 +230,8 @@ describe("the README's promises", () => {
       "| Name | English | Japanese |",
       "| --- | --- | --- |",
     ];
-    for (const key of Object.keys(BUSHU_STRINGS.en))
-      lines.push(`| \`${key}\` | ${cell(BUSHU_STRINGS.en[key])} | ${cell(BUSHU_STRINGS.ja[key] ?? "")} |`);
+    for (const [key, english] of Object.entries(BUSHU_STRINGS.en))
+      lines.push(`| \`${key}\` | ${cell(english)} | ${cell(BUSHU_STRINGS.ja[key] ?? "")} |`);
     const made = `${lines.join("\n")}\n`;
     if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
     expect(readFileSync("docs/strings-ja.md", "utf8")).toBe(made);
@@ -285,6 +288,6 @@ describe("the notice", () => {
   it("has a monthly refresh, as EDRDG's licence asks", () => {
     const workflow = readFileSync(".github/workflows/radkfile-refresh.yml", "utf8");
     expect(workflow).toMatch(/cron: "\d+ \d+ 1 \* \*"/);
-    expect(workflow).toContain("scripts/build-data.mjs");
+    expect(workflow).toContain("scripts/build-data.ts");
   });
 });

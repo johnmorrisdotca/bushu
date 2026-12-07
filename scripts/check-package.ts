@@ -5,19 +5,21 @@
 // file that is not in the tarball fails here, before it can be published.
 // `pnpm test:package` builds first.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+import packageJson from "../package.json" with { type: "json" };
+
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const pkg: typeof packageJson & { bin?: Record<string, string> } = packageJson;
 const windows = process.platform === "win32";
 const scratch = mkdtempSync(join(tmpdir(), "bushu-package-"));
 
 /** Run a command and hand back what it printed. On Windows, npm and the installed commands are .cmd files, which only a shell runs; node itself is run directly. */
-function run(command, args, cwd, viaShell = false) {
+function run(command: string, args: string[], cwd: string, viaShell = false) {
   const shell = viaShell && windows;
   // A path is quoted for the shell; a bare name such as npm is left for the shell to find.
   const ran = spawnSync(shell && /[\\/]/.test(command) ? `"${command}"` : command, args, {
@@ -29,16 +31,16 @@ function run(command, args, cwd, viaShell = false) {
     console.error(`FAIL ${command} ${args.join(" ")}\n${ran.stdout}\n${ran.stderr}`);
     process.exit(1);
   }
-  return ran.stdout;
+  return ran.stdout!;
 }
 
 // 1. Pack, with npm.
-const packed = JSON.parse(
+const [packed] = JSON.parse(
   run("npm", ["pack", "--json", "--ignore-scripts", "--pack-destination", scratch], root, true),
-);
-const tarball = join(scratch, packed[0].filename);
-const inTarball = new Set(packed[0].files.map((file) => file.path));
-console.log(`ok   npm pack: ${packed[0].filename}, ${packed[0].files.length} files`);
+) as [{ filename: string; files: { path: string }[] }];
+const tarball = join(scratch, packed.filename);
+const inTarball = new Set(packed.files.map((file) => file.path));
+console.log(`ok   npm pack: ${packed.filename}, ${packed.files.length} files`);
 // The README's pictures are in docs/images, for GitHub and npm to show by address, and are never in what is installed.
 const shipped = [...inTarball].filter((file) => file.startsWith("docs/") || /\.(webp|png|jpe?g|gif)$/.test(file));
 if (shipped.length > 0) {
@@ -79,8 +81,12 @@ run("npm", ["install", "--no-audit", "--no-fund", "--silent", tarball], project,
 console.log("ok   npm install of the tarball");
 
 // What the built package in this checkout says, to be compared with what the installed one says.
-const { RADKFILE: local } = await import(new URL("../dist/data/radkfile.data.js", import.meta.url).href);
-const { kanjiForRadicals: localFind } = await import(new URL("../dist/index.js", import.meta.url).href);
+const { RADKFILE: local } = (await import(
+  new URL("../dist/data/radkfile.data.js", import.meta.url).href
+)) as typeof import("../src/data/radkfile.data.ts");
+const { kanjiForRadicals: localFind } = (await import(
+  new URL("../dist/index.js", import.meta.url).href
+)) as typeof import("../src/index.ts");
 const expected = localFind(local.radicals, ["日", "月"]).join("");
 if (!expected.includes("明")) throw new Error("the built package does not find 明 by 日 and 月");
 

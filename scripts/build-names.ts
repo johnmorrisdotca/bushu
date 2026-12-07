@@ -16,7 +16,7 @@
  * below, and a handful of rows whose glyph is a private-use character in Kanji alive's own font are paired by their reading.
  * Components without a sourced name stay out of the table.
  *
- * Needs Node 22.6 or later (it imports TypeScript: `--experimental-strip-types`, the default from Node 24).
+ * Needs Node 22.18 or later for built-in type stripping.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -25,7 +25,7 @@ import process from "node:process";
 
 import { RADKFILE } from "../src/data/radkfile.data.ts";
 import { RADICAL_FORMS, radicalForm } from "../src/forms.ts";
-import { parseCsv } from "./data-parse.mjs";
+import { parseCsv } from "./data-parse.ts";
 
 /** The commit of Kanji alive's repository the names are read from. */
 const COMMIT = "e1e24d39fc43e839948a8c7e99743b0994dedad5";

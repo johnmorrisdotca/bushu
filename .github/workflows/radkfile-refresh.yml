@@ -5,7 +5,7 @@ name: EDRDG refresh
 # files for "a procedure for regular updating… at least once a month".
 #
 # On the 1st of each month this fetches the newest RADKFILE, KRADFILE and KANJIDIC2 and writes
-# src/data/radkfile.data.ts and strokes.data.ts again (scripts/build-data.mjs). If they changed
+# src/data/radkfile.data.ts and strokes.data.ts again (scripts/build-data.ts). If they changed
 # (the SHA-256 of a file is in the data), it pushes them to a branch, data/edrdg-YYYY-MM, and FAILS on purpose,
 # so the failure is the reminder: land the branch on main with a patch version in CHANGELOG.md, then tag it.
 # It opens no pull request and never pushes to main. A push to a branch that is not main starts no other workflow here.
@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 24
       - name: Fetch the newest files and write the data again
-        run: node scripts/build-data.mjs
+        run: node scripts/build-data.ts
       - name: Leave the new data on a branch, and say so by failing
         run: |
           if git diff --quiet -- src/data; then

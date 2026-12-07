@@ -1,4 +1,4 @@
-// The parsers the data is built with (scripts/data-parse.mjs), on small samples: the same text always makes the same data.
+// The parsers the data is built with (scripts/data-parse.ts), on small samples: the same text always makes the same data.
 import { describe, expect, it } from "vitest";
 
 import {
@@ -9,7 +9,7 @@ import {
   parseKanjidic,
   parseKradfile,
   parseRadkfile,
-} from "../scripts/data-parse.mjs";
+} from "../scripts/data-parse.ts";
 
 const RADK = `#
 # Jim Breen, Tokyo, January 2001

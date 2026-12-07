@@ -73,7 +73,7 @@ the repository for such content before every release.
 ## Making the data again
 
 ```sh
-node scripts/build-data.mjs                  # RADKFILE, KRADFILE and KANJIDIC2 from EDRDG: src/data/radkfile.data.ts and strokes.data.ts
+pnpm data:radkfile                            # RADKFILE, KRADFILE and KANJIDIC2 from EDRDG: src/data/radkfile.data.ts and strokes.data.ts
 node --experimental-strip-types scripts/build-names.ts   # the names, from the pinned commit of Kanji alive: src/data/names.data.ts
 ```
 

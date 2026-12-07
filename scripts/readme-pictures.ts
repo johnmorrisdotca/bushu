@@ -3,13 +3,17 @@
 // The page is served to a browser without a port, never fetched from the live site, and the same each run: the parts are
 // chosen by address, a kanji is tapped, and motion is reduced. It waits on the picker saying it is ready, never on a clock.
 // Output: docs/images/<subject>-<desk|phone>-<light|dark>.webp.
+import type { Page } from "@playwright/test";
+
 import { takePictures } from "./readme-pictures-lib.mjs";
 
 const READY = '[data-testid="picker"][data-ready="true"] .bp-tile';
-const address = (parts, lang = "en") => `/?lang=${lang}&help=off&parts=${encodeURIComponent(parts)}`;
+const address = (parts: string, lang: "en" | "ja" = "en") =>
+  `/?lang=${lang}&help=off&parts=${encodeURIComponent(parts)}`;
 
 /** Open a kanji's card by tapping it in the list. */
-const open = (kanji) => (page) => page.locator(`[data-testid="picker"] .bp-kanji[data-kanji="${kanji}"]`).click();
+const open = (kanji: string) => (page: Page) =>
+  page.locator(`[data-testid="picker"] .bp-kanji[data-kanji="${kanji}"]`).click();
 
 await takePictures({
   shots: [
@@ -85,11 +89,13 @@ await takePictures({
     label: "Bushu 部首",
     async prepare(page) {
       await page.evaluate(() => {
-        const picker = document.querySelector('[data-testid="picker"]');
-        const group = [...picker.querySelectorAll(".bp-group")].find((one) => one.querySelector('[data-radical="日"]'));
+        const picker = document.querySelector('[data-testid="picker"]')!;
+        const group = [...picker.querySelectorAll(".bp-group")].find((one) =>
+          one.querySelector('[data-radical="日"]'),
+        )!;
         const tiles = [...group.querySelectorAll(".bp-tile")].map((tile) => tile.outerHTML);
         const found = [...picker.querySelectorAll(".bp-kanji")].map((kanji) => kanji.textContent);
-        const box = (items, columns) =>
+        const box = (items: (string | undefined)[], columns: number) =>
           `<div style="display:grid;grid-template-columns:repeat(${columns},44px);gap:4px">${items.join("")}</div>`;
         const arrow = `<svg width="56" height="40" viewBox="0 0 56 40" aria-hidden="true"><path d="M4 20 H46 M34 8 L48 20 L34 32" fill="none" stroke="var(--bp-muted)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         const big = `<button class="bp-tile" type="button" aria-pressed="true" style="width:132px;height:132px;font-size:92px;border-radius:18px">${found[0]}</button>`;
@@ -99,7 +105,7 @@ await takePictures({
           .join("")}</div>`;
         const stage = `<div id="thumbnail-stage" class="bushu" style="display:flex;align-items:center;gap:28px;padding:8px;width:max-content;container-type:normal;zoom:1.45">${box(tiles.slice(0, 30), 6)}${arrow}<div style="display:grid;justify-items:center;gap:16px">${big}${rest}</div></div>`;
         // The icon: 日 and 月 chosen in the middle row, between parts the picker dimmed and parts still open.
-        const chosen = (key) => tiles.find((tile) => tile.includes(`data-radical="${key}"`));
+        const chosen = (key: string) => tiles.find((tile) => tile.includes(`data-radical="${key}"`));
         const others = tiles.filter((tile) => !/data-radical="[日月]"/.test(tile));
         const open = others.filter((tile) => tile.includes('data-dim="false"'));
         const dim = others.filter((tile) => tile.includes('data-dim="true"'));

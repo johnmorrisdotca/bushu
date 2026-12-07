@@ -92,6 +92,9 @@ Bug reports and ideas go in the [issues](https://github.com/johnmorrisdotca/bush
 
 ### Commands and rules
 
+Repository commands use Node 22.18 or later to run TypeScript directly.
+リポジトリのコマンドで TypeScript を直接実行するには、Node 22.18 以降が必要です。
+
 ```sh
 pnpm check          # lint, types and tests: the data checked against itself, the lookup, the shapes, the names, the strokes
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry

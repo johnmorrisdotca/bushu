@@ -2,9 +2,9 @@
 // WRITES THE RADICAL INDEX AND THE KANJI STROKE COUNTS from the Electronic Dictionary Research and Development
 // Group's own files, so the data in this repository is machine output anybody can make again, never hand-kept.
 //
-//   node scripts/build-data.mjs                 fetches the three files from EDRDG and writes src/data/
-//   node scripts/build-data.mjs --from DIR      reads radkfile.gz, kradfile.gz and kanjidic2.xml.gz from DIR instead
-//   node scripts/build-data.mjs --date 2026-10-01   the day recorded as retrieved (default: today, UTC)
+//   node scripts/build-data.ts                 fetches the three files from EDRDG and writes src/data/
+//   node scripts/build-data.ts --from DIR      reads radkfile.gz, kradfile.gz and kanjidic2.xml.gz from DIR instead
+//   node scripts/build-data.ts --date 2026-10-01   the day recorded as retrieved (default: today, UTC)
 //
 // The sources (read 2026-10-01):
 //   RADKFILE   http://ftp.edrdg.org/pub/Nihongo/radkfile.gz              the radicals, each with its kanji
@@ -24,24 +24,25 @@ import { join } from "node:path";
 import process from "node:process";
 import { gunzipSync } from "node:zlib";
 
-import { disagreements, groupByStrokes, parseKanjidic, parseKradfile, parseRadkfile } from "./data-parse.mjs";
+import { disagreements, groupByStrokes, parseKanjidic, parseKradfile, parseRadkfile } from "./data-parse.ts";
 
 const SOURCES = {
   radkfile: { name: "RADKFILE", url: "http://ftp.edrdg.org/pub/Nihongo/radkfile.gz", file: "radkfile.gz" },
   kradfile: { name: "KRADFILE", url: "http://ftp.edrdg.org/pub/Nihongo/kradfile.gz", file: "kradfile.gz" },
   kanjidic: { name: "KANJIDIC2", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz", file: "kanjidic2.xml.gz" },
 };
+type Source = (typeof SOURCES)[keyof typeof SOURCES];
 const OUT_RADKFILE = "src/data/radkfile.data.ts";
 const OUT_STROKES = "src/data/strokes.data.ts";
 
 const args = process.argv.slice(2);
-const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const from = option("--from");
 const today = option("--date") ?? new Date().toISOString().slice(0, 10);
-const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
 /** The bytes of one source: from the directory given, or from EDRDG. */
-async function bytesOf(source) {
+async function bytesOf(source: Source) {
   if (from !== undefined) return new Uint8Array(readFileSync(join(from, source.file)));
   console.log(`Fetching ${source.url}`);
   const response = await fetch(source.url);
@@ -55,7 +56,7 @@ const dic = await bytesOf(SOURCES.kanjidic);
 const hashes = { radkfile: sha256(radk), kradfile: sha256(krad), kanjidic: sha256(dic) };
 
 /** The `retrieved` date a data file already carries when it was made from these very bytes, else today. */
-function retrievedFor(path, hash) {
+function retrievedFor(path: string, hash: string) {
   if (!existsSync(path)) return today;
   return (
     new RegExp(`sha256: "${hash}", retrieved: "(\\d{4}-\\d{2}-\\d{2})"`).exec(readFileSync(path, "utf8"))?.[1] ?? today
@@ -78,9 +79,10 @@ if (missing.length > 0)
     `KANJIDIC2 has no stroke count for ${missing.length} kanji of RADKFILE (${missing.slice(0, 8).join(" ")})`,
   );
 
-const sourceBlock = (source, hash, extra = "") =>
+const sourceBlock = (source: Source, hash: string, extra = "") =>
   `{ name: ${JSON.stringify(source.name)}, url: ${JSON.stringify(source.url)}, ${extra}sha256: ${JSON.stringify(hash)}, retrieved: ${JSON.stringify(retrievedFor(source === SOURCES.kanjidic ? OUT_STROKES : OUT_RADKFILE, hash))} }`;
 
+// Keep the original producer names in the emitted headers so the same inputs reproduce the same bytes.
 const radkfileText = `import type { Radical } from "../types.ts";
 
 /**

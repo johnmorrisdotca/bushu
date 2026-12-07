@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Repository scripts and their tests now use TypeScript with Node's built-in type stripping.
+  リポジトリのスクリプトとそのテストを TypeScript に移行し、Node 標準の型除去を使うようにしました。
+
 ## [1.3.0] - 2026-12-06
 A minor version: one radical gains a name and one key's shape and stroke count are corrected. These are the only lookup results that differ from 1.2.0; the index (`RADKFILE`, `KANJI_STROKES`) is byte for byte the same.
 
