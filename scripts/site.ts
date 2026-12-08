@@ -3,10 +3,6 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-
-import { build } from "esbuild";
-
-import { API_CSS, apiPage } from "./api.ts";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -15,7 +11,9 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { build } from "esbuild";
+import { API_CSS, apiPage } from "./api.ts";
 import { type PackageJson, publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "bushu";

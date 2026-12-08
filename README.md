@@ -554,7 +554,7 @@ Nothing here is branded. The picker is coloured by custom properties on `.bushu`
 #find { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; }
 ```
 
-The demo's own page is the worked example: its colours are the family's stylesheet, [`demo/family.css`](./demo/family.css), which is the same file byte for byte in every sibling's demo, and a test holds it to its hash. The picker sets a font stack for Japanese
+The demo's own page is the worked example: its colours are the family's stylesheet, `@johnmorrisdotca/kazoku-ui/family.css`, the same file in every sibling's demo. The picker sets a font stack for Japanese
 (Hiragino Sans, Yu Gothic, Noto Sans CJK JP). Shapes such as 𠆢, 𠂉 and ⺌ need a font with those glyphs.
 
 ## Limits
@@ -629,8 +629,8 @@ Bushu was written for the kanji lookup of UmaKuma, a Japanese study app by the s
 
 ### The family
 
-<!-- family:start (made by scripts/family-readme.mjs from scripts/family-template.mjs; change those, not this) -->
-Bushu is one of forty-two packages, each made for the same site, each at
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Bushu is one of forty-three packages, each made for the same site, each at
 [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). The code of every one is MIT.
 
 **Games — board**
@@ -672,6 +672,7 @@ Bushu is one of forty-two packages, each made for the same site, each at
 - [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し): a drawer of small Japanese text tools: era dates, kanji numerals, readings and sentence difficulty. [Demo](https://johnmorrisdotca.github.io/hikidashi/).
 - [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書): words of Japanese looked up by reading or written form, and the grades, JLPT levels, readings and look-alike pairs of 2,999 kanji. [Demo](https://johnmorrisdotca.github.io/jisho/).
 - [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉): word lists and word-game rules in English, French, German and Japanese. [Demo](https://johnmorrisdotca.github.io/kotoba/).
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り): Japanese names for test data, weighted by real frequency. [Demo](https://johnmorrisdotca.github.io/nanori/).
 
 **Space Program X**
 
@@ -706,7 +707,7 @@ Bushu is one of forty-two packages, each made for the same site, each at
 - [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ): seeded test data and REST APIs for frontend development, with latency and error drills. [Demo](https://spxis.github.io/rest-in-pieces/).
 
 
-**This package is Bushu.** The demos of all forty-two share one header and footer, so each links the rest.
+**This package is Bushu.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
 ## Development
