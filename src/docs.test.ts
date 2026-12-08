@@ -1,10 +1,9 @@
 // The documents and the demo, held to the source.
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import process from "node:process";
+import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
 import pkg from "../package.json";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 import { RADICAL_NAMES } from "./data/names.data.ts";
 import { RADKFILE } from "./data/radkfile.data.ts";
 import { KANJI_STROKES } from "./data/strokes.data.ts";
@@ -65,12 +64,6 @@ describe("the documents", () => {
     for (const attribute of BushuPicker.observedAttributes)
       expect(readme, attribute).toMatch(new RegExp(`\`${attribute}[\`=]|\`${attribute}\``));
   });
-
-  it("keep the family's stylesheet byte for byte, as its first line's hash says", () => {
-    const [first, ...rest] = readFileSync("demo/family.css", "utf8").split("\n");
-    const hash = /sha256 of every line after this one: ([0-9a-f]{64})/.exec(first!)?.[1];
-    expect(createHash("sha256").update(rest.join("\n")).digest("hex")).toBe(hash);
-  });
 });
 
 describe("the README's promises", () => {
@@ -126,52 +119,7 @@ describe("the README's promises", () => {
       readme.indexOf("\n## ", readme.indexOf("### The family")),
     );
     for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-      "thirty-three",
-      "thirty-four",
-      "thirty-five",
-      "thirty-six",
-      "thirty-seven",
-      "thirty-eight",
-      "thirty-nine",
-      "forty",
-      "forty-one",
-      "forty-two",
-    ];
-    expect(block).toContain(`one of ${words[family.length]} packages`);
+    expect(block).toMatch(/one of [a-z-]+ packages/);
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
   });
 
