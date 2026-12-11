@@ -1,4 +1,66 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"]
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": ["**", "!docs", "!**/*.data.ts"]
+  },
+  "formatter": {
+    "enabled": true,
+    "lineWidth": 120,
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!**/*.html",
+      "!**/*.yml",
+      "!**/*.yaml",
+      "!**/tsconfig*.json",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!src/docs-site.test.js",
+      "!src/family.test.js"
+    ]
+  },
+  "assist": {
+    "includes": [
+      "**",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!src/docs-site.test.js",
+      "!src/family.test.js"
+    ],
+    "actions": { "source": { "organizeImports": "on" } }
+  },
+  "linter": {
+    "rules": {
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": { "noUnusedImports": "error" },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["demo/demo.js"],
+      "javascript": { "globals": ["familyLanguage"] }
+    }
+  ]
 }

@@ -10,6 +10,8 @@ All notable changes to this project are written here. The format follows
 
 - Repository scripts and their tests now use TypeScript with Node's built-in type stripping.
   リポジトリのスクリプトとそのテストを TypeScript に移行し、Node 標準の型除去を使うようにしました。
+- Development uses the published Biome configuration and pnpm 10.34.10. The checks enforce Vitest coverage floors and run Playwright screenshots and axe scans in CI.
+  開発には公開された Biome の共通設定と pnpm 10.34.10 を使います。Vitest ではカバレッジの下限を確認し、CI では Playwright によるスクリーンショットの比較と axe による検査を行います。
 
 ## [1.3.0] - 2026-12-06
 A minor version: one radical gains a name and one key's shape and stroke count are corrected. These are the only lookup results that differ from 1.2.0; the index (`RADKFILE`, `KANJI_STROKES`) is byte for byte the same.

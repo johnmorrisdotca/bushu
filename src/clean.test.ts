@@ -16,7 +16,17 @@ const FORBIDDEN = [
   /colleague/i,
   /heisig/i,
 ];
-const SKIP = new Set(["node_modules", "dist", "site", ".git", "test-results", "playwright-report", "pnpm-lock.yaml"]);
+const SKIP = new Set([
+  ".git",
+  ".pnpm-store",
+  "coverage",
+  "dist",
+  "node_modules",
+  "playwright-report",
+  "pnpm-lock.yaml",
+  "site",
+  "test-results",
+]);
 const THIS = "clean.test.ts";
 
 /** Every text file of the repository, by path. */

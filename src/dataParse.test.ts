@@ -84,6 +84,8 @@ describe("the two files agreeing", () => {
   it("finds a kanji whose parts differ, and one that is in only one file", () => {
     const changed = parseKradfile(KRAD.replace("晴 : 日", "晴 : 日 一"));
     expect(disagreements(parseRadkfile(RADK), changed)).toEqual(["晴"]);
+    const replaced = parseKradfile(KRAD.replace("明 : 一 日", "明 : 一 化"));
+    expect(disagreements(parseRadkfile(RADK), replaced)).toEqual(["明"]);
     const missing = parseKradfile(KRAD.replace("晴 : 日\n", ""));
     expect(disagreements(parseRadkfile(RADK), missing)).toEqual(["晴"]);
   });
@@ -108,6 +110,16 @@ describe("KANJIDIC2", () => {
 
   it("keeps only the kanji asked for", () => {
     expect([...parseKanjidic(XML, "唖").strokes]).toEqual([["唖", 10]]);
+  });
+
+  it("keeps stroke counts from an extract without file metadata", () => {
+    const read = parseKanjidic(XML.slice(XML.indexOf("<character>")), "亜");
+    expect(read).toEqual({
+      fileVersion: null,
+      databaseVersion: null,
+      createdOn: null,
+      strokes: new Map([["亜", 7]]),
+    });
   });
 
   it("refuses a file it cannot read", () => {

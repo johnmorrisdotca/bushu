@@ -3,31 +3,31 @@
   "entries": {
     ".": {
       "minified": 1864,
-      "gzip": 943
+      "gzip": 936
     },
     "./radkfile": {
       "minified": 164646,
-      "gzip": 60013
+      "gzip": 60375
     },
     "./names": {
       "minified": 23661,
-      "gzip": 5663
+      "gzip": 5676
     },
     "./strokes": {
       "minified": 38962,
-      "gzip": 17090
+      "gzip": 16555
     },
     "./picker": {
       "minified": 244378,
-      "gzip": 90166
+      "gzip": 89448
     },
     "./element": {
       "minified": 250267,
-      "gzip": 92384
+      "gzip": 91604
     },
     "./element/define": {
       "minified": 250272,
-      "gzip": 92387
+      "gzip": 91606
     }
   }
 }

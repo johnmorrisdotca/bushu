@@ -96,12 +96,16 @@ Repository commands use Node 22.18 or later to run TypeScript directly.
 リポジトリのコマンドで TypeScript を直接実行するには、Node 22.18 以降が必要です。
 
 ```sh
-pnpm check          # lint, types and tests: the data checked against itself, the lookup, the shapes, the names, the strokes
+pnpm check          # Biome, strict types, build, Vitest coverage, packed package and source size
+pnpm test:coverage  # check coverage without running the rest of the gate
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
-pnpm test:demo      # build the demo and play it in a real browser, at a phone's width and a desk's
+pnpm test:demo      # desktop and phone browser tests with screenshot and axe checks
 pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the picker
 pnpm data           # make src/data/ again from EDRDG's files and Kanji alive's
 ```
+
+Bushu extends the Biome config published by kazoku-ui. For the gate and the screenshot update command, see [AGENTS.md](AGENTS.md).
+Bushu は kazoku-ui が公開する Biome の共通設定を使います。チェックとスクリーンショットの更新コマンドは [AGENTS.md](AGENTS.md) にあります。
 
 The data is machine output: change a script in `scripts/` and run it again, never edit a file in `src/data/` by hand. A radical's shape (`RADICAL_FORMS`) or a stroke correction
 is a change to `src/forms.ts` with a test that says why, checked against EDRDG's own list. Nothing may be added to the data from a course, a mnemonic list or anything else whose licence does not let it be shipped: a test reads every file for such content,
