@@ -6,10 +6,11 @@ const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile:
 export default defineConfig({
   testDir: "e2e",
   testMatch: ["*.demo.ts", "docs-site.demo.mjs"],
+  snapshotPathTemplate: "{testDir}/snapshots/{testFilePath}/{arg}{ext}",
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US" },
+  use: { baseURL: "http://bushu.test:8370", reducedMotion: "reduce", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

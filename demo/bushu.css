@@ -35,7 +35,7 @@ section > h2 {
 
 /* The picker takes the family's colours, light and dark, over its own (the id outranks the picker's dark-mode rule). */
 #picker.bushu,
-#tag .bushu {
+#tag.bushu {
   --bp-ink: var(--ink);
   --bp-muted: var(--muted);
   --bp-rule: var(--rule);

@@ -13,7 +13,7 @@ test("the shared builder covers picker options and every format in Japanese", as
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await serve(page);
-  await page.goto("http://bushu.test/builder.html?lang=ja");
+  await page.goto("/builder.html?lang=ja");
   await expect(page.locator("#bld-stage .bp-tile").first()).toBeVisible();
   await expect(page.locator("#bld-preview-title")).toHaveText("プレビュー");
   await expect(page.locator("#bld-copy")).toHaveText("コードをコピー");
@@ -29,7 +29,7 @@ test("the shared builder covers picker options and every format in Japanese", as
 });
 test("reflected choices and host callbacks preserve the mounted picker", async ({ page }) => {
   await serve(page);
-  await page.goto("http://bushu.test/embed/?parts=氵%20日&size=small&theme=dark&label=%3Cimg%3E");
+  await page.goto("/embed/?parts=氵%20日&size=small&theme=dark&label=%3Cimg%3E");
   const picker = page.locator("bushu-picker");
   await expect(picker.locator(".bp-tile").first()).toBeVisible();
   await expect(picker).toHaveAttribute("aria-label", "<img>");
@@ -40,7 +40,7 @@ test("reflected choices and host callbacks preserve the mounted picker", async (
     definePicker("article-radicals");
     const mount = element.picker!;
     const before = mount.chosen();
-    element.options = { onChange: () => {} };
+    element.options = { onChange: () => undefined };
     element.limit = 30;
     element.theme = "light";
     return {
@@ -59,7 +59,7 @@ test("reflected choices and host callbacks preserve the mounted picker", async (
 });
 test("picker events cross shadow roots, and theme and labels remain per element", async ({ page }) => {
   await serve(page);
-  await page.goto("http://bushu.test/embed/?parts=氵&theme=dark&label=Mine");
+  await page.goto("/embed/?parts=氵&theme=dark&label=Mine");
   await expect(page.locator(".bp-tile").first()).toBeVisible();
   const result = await page.evaluate(async () => {
     const host = globalThis.document.createElement("div");
@@ -103,21 +103,22 @@ test("picker events cross shadow roots, and theme and labels remain per element"
   expect(result.native).not.toBe("Article");
   expect(result.shadowStyle).toBe(true);
 });
-test("a copied iframe forwards structured events and fits a narrow article", async ({ page }) => {
+test("a copied iframe forwards structured events and fits a narrow article", async ({ page, baseURL }) => {
+  const article = "http://article.test:8371/";
   await serve(page);
-  await page.goto("http://bushu.test/builder.html?lang=en");
+  await page.goto("/builder.html?lang=en");
   await expect(page.locator("#bld-stage .bp-tile").first()).toBeVisible();
   await page.locator('#bld-formats [data-format="iframe"]').click();
   const code = (await page.locator("#bld-code").textContent())!
-    .replaceAll("https://johnmorrisdotca.github.io/bushu/", "http://bushu.test/")
+    .replaceAll("https://johnmorrisdotca.github.io/bushu/", new URL("/", baseURL).href)
     .replace('loading="lazy"', "");
-  await page.route("http://article.test/", (route) =>
+  await page.route(article, (route) =>
     route.fulfill({
       contentType: "text/html",
       body: `<style>body{margin:0;width:320px}</style><script>window.messages=[];addEventListener('message',e=>messages.push(e.data));</script>${code}`,
     }),
   );
-  await page.goto("http://article.test/");
+  await page.goto(article);
   await expect(page.frameLocator("iframe").locator(".bp-tile").first()).toBeVisible();
   await page.frameLocator("iframe").locator('.bp-tile[data-radical="汁"]').click();
   await expect
@@ -127,7 +128,7 @@ test("a copied iframe forwards structured events and fits a narrow article", asy
       }),
     )
     .toBe(true);
-  const frame = page.frames().find((f) => f.url().includes("bushu.test/embed/"));
+  const frame = page.frames().find((frame) => frame.url().startsWith(new URL("/embed/", baseURL).href));
   expect(
     await frame!.evaluate(
       () =>
@@ -136,7 +137,7 @@ test("a copied iframe forwards structured events and fits a narrow article", asy
         globalThis.localStorage.length === 0,
     ),
   ).toBe(true);
-  await page.goto("http://bushu.test/embed/?parts=%3Cscript%3E&kanji=bad&limit=-1&width=Infinity&theme=bad");
+  await page.goto("/embed/?parts=%3Cscript%3E&kanji=bad&limit=-1&width=Infinity&theme=bad");
   await expect(page.locator(".bp-tile").first()).toBeVisible();
   await expect(page.locator("bushu-picker")).not.toHaveAttribute("parts", /.*/);
   await expect(page.locator("bushu-picker")).not.toHaveAttribute("kanji", /.*/);

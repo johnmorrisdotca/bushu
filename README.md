@@ -719,7 +719,7 @@ pnpm test:coverage  # run Vitest and check the four coverage floors
 pnpm test:package   # pack, install and import it as somebody who installed it would
 pnpm test:demo      # Playwright in Chromium and WebKit, with screenshot and axe checks
 pnpm docs:check     # typecheck and run the API and guide examples
-pnpm docs:site      # build the docs and local search index
+pnpm docs:site      # build the demo, docs and local search index
 pnpm site           # build the demo into site/, as the Pages workflow publishes it
 pnpm test:readme    # type-check and run every example in this README against the built package
 pnpm screenshots:readme   # build the demo and retake the pictures in docs/images

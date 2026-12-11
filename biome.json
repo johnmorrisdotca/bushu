@@ -59,6 +59,10 @@
   },
   "overrides": [
     {
+      "includes": ["**/*.ts"],
+      "linter": { "rules": { "suspicious": { "noVar": "error" } } }
+    },
+    {
       "includes": ["demo/demo.js"],
       "javascript": { "globals": ["familyLanguage"] }
     }

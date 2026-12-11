@@ -3,6 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -99,6 +100,9 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
+// The docs generator copies this stylesheet, so the demo and the docs share the same light-mode contrast.
+const familyCss = readFileSync(familyCssPath(), "utf8");
+writeFileSync("site/family.css", `${familyCss}\n:root { --muted: #656861; }\n`);
 writeFileSync("site/index.html", page);
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");

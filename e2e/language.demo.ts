@@ -40,7 +40,7 @@ test("the language and the options are kept on the device", async ({ page }) => 
   await page.locator('kazoku-language-picker [data-v="ja"]').click();
   await page.keyboard.press("Escape");
   await page.locator(`${at("limit")} button[data-value="30"]`).click();
-  await page.goto("http://bushu.test/?help=off");
+  await page.goto("/?help=off");
   await page.waitForSelector(`${at("picker")}[data-ready="true"] .bp-tile`);
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator(`${at("limit")} button[data-value="30"]`)).toHaveAttribute("aria-pressed", "true");
