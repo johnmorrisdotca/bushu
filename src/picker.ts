@@ -73,7 +73,7 @@ export type BushuMountOptions = {
   names?: (key: string) => BushuNameEntry | null;
   /** The strokes in a kanji, or null: `strokesOf` from `@johnmorrisdotca/bushu/strokes`. Without it the matches are in the dictionary's order. */
   strokes?: (kanji: string) => number | null;
-  /** The words: `en` or `ja`. Default the host's (or the page's) `lang`. */
+  /** The words: `en`, `ja` or `fr`. Default the host's (or the page's) `lang`. */
   language?: BushuLanguage;
   /** The most matches drawn at once; past it the picker says to choose another part. Default 120. */
   limit?: number;

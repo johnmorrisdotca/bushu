@@ -18,7 +18,7 @@ src/
 ├── names.ts          the "/names" entry: the school names of the radicals, by key and by shape
 ├── strokes.ts        the "/strokes" entry: the strokes of a kanji, and sorting by them
 ├── version.ts        the package's version
-├── strings.ts        the picker's words, in English and Japanese
+├── strings.ts        the picker's words, in English, Japanese and French
 ├── style.ts          the picker's style: its colours as custom properties, its boxes and its tiles
 ├── picker.ts         mountBushu: draws the picker into an element and plays it, with its words and events
 ├── load.ts           loadBushuData: the radicals, the names and the strokes, each loaded when asked for

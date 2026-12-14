@@ -1,6 +1,6 @@
 /**
- * THE WORDS BUSHU SAYS, in English and Japanese: what the picker's buttons and lines of words say, and what a screen reader hears.
- * A page can read or override the strings for either supported language.
+ * THE WORDS BUSHU SAYS, in English, Japanese and French: what the picker's buttons and lines of words say, and what a screen reader hears.
+ * A page can read or override the strings for any supported language.
  *
  * `{name}` in a line is a value filled in; a line `foo` that has a `fooOne` beside it is said as `fooOne` when its `{n}` is 1.
  *
@@ -12,10 +12,10 @@
  * console.log(value);
  * ```
  */
-export type BushuLanguage = "en" | "ja";
+export type BushuLanguage = "en" | "ja" | "fr";
 
 /**
- * Native English and Japanese radical-picker controls, results and accessible announcements.
+ * Native English, Japanese and French radical-picker controls, results and accessible announcements.
  *
  * @example
  * ```ts
@@ -83,12 +83,42 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
     pick: "{kanji}の部品を見る",
     loadError: "部首選択画面を読み込めませんでした。",
   },
+  fr: {
+    pickerLabel: "Trouver un kanji par ses éléments",
+    chosenLabel: "Éléments choisis",
+    chosenNone: "Aucun élément choisi pour l'instant.",
+    clear: "Effacer",
+    removePart: "Retirer {part}",
+    resultsLabel: "Kanji qui contiennent tous les éléments choisis",
+    gridLabel: "Éléments, par nombre de traits",
+    groupLabel: "{n} traits",
+    groupLabelOne: "1 trait",
+    tileLabel: "{part}, {name}, {n} traits",
+    tileLabelOne: "{part}, {name}, 1 trait",
+    tileLabelBare: "{part}, {n} traits",
+    tileLabelBareOne: "{part}, 1 trait",
+    chooseSome: "Choisissez les éléments que vous voyez dans le kanji.",
+    found: "{n} kanji contiennent tous ces éléments.",
+    foundOne: "1 kanji contient tous ces éléments.",
+    foundNone: "Aucun kanji ne contient tous ces éléments. Retirez-en un.",
+    foundMore:
+      "{n} kanji contiennent tous ces éléments. Les {shown} premiers sont affichés\u00a0: choisissez un autre élément pour affiner la recherche.",
+    detailEmpty: "Touchez un kanji pour voir de quoi il est composé.",
+    detailTitle: "Éléments de {kanji}",
+    detailStrokes: "{n} traits",
+    detailStrokesOne: "1 trait",
+    detailUnknown: "{kanji} n'est pas dans l'index.",
+    copy: "Copier",
+    copied: "Copié",
+    pick: "Afficher les éléments de {kanji}",
+    loadError: "Le sélecteur de radicaux n'a pas pu être chargé.",
+  },
 };
 
-/** The language a `lang` attribute asks for: Japanese for any `ja`, English for everything else.
+/** The language a `lang` attribute asks for: Japanese for any `ja`, French for any `fr`, English for everything else.
  *
- * @param tag - A language tag; Japanese tags select ja and all other tags select en.
- * @returns The language a `lang` attribute asks for: Japanese for any `ja`, English for everything else.
+ * @param tag - A language tag; Japanese tags select ja, French tags select fr and all other tags select en.
+ * @returns The language a `lang` attribute asks for: Japanese for any `ja`, French for any `fr`, English for everything else.
  * @example
  * ```ts
  * import { bushuLanguageOf } from "@johnmorrisdotca/bushu/picker";
@@ -97,12 +127,13 @@ export const BUSHU_STRINGS: Record<BushuLanguage, Record<string, string>> = {
  * ```
  */
 export function bushuLanguageOf(tag: string | null | undefined): BushuLanguage {
-  return /^ja(?:-|$)/i.test(tag ?? "") ? "ja" : "en";
+  const language = /^(ja|fr)(?:-|$)/i.exec(tag ?? "")?.[1]?.toLowerCase();
+  return language === "ja" || language === "fr" ? language : "en";
 }
 
 /** A line in a language, with its `{name}` values filled in, and its `One` form when `n` is 1.
  *
- * @param language - The native English or Japanese picker language.
+ * @param language - The native English, Japanese or French picker language.
  * @param key - The native localized-message key, such as found.
  * @param values - Replacement values for brace-delimited native message placeholders.
  * @returns A line in a language, with its `{name}` values filled in, and its `One` form when `n` is 1.

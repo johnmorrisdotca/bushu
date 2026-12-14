@@ -17,7 +17,7 @@ import { BUSHU_STYLE } from "./style.ts";
  * one short load, and nothing is loaded for a page that never shows it.
  *
  * Attributes (each is read again when it changes):
- *  - `lang`: `en` or `ja`, or the page's.
+ *  - `lang`: `en`, `ja` or `fr`, or the page's.
  *  - `parts`: the parts chosen, as the shapes people see (氵) or RADKFILE keys, one character each, with or without spaces: `氵 日`. `kanji`: a kanji whose card is open.
  *  - `limit`: the most matches drawn, 120 unless it says.
  *

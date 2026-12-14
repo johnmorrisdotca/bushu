@@ -124,6 +124,12 @@ describe("mountBushu", () => {
     expect(host.hasAttribute("role")).toBe(false);
   });
 
+  it("speaks French and shows a radical's English meaning where there is no French one", () => {
+    const { host } = mount({ chosen: ["氵"], names: radicalNameEntry, language: "fr" });
+    expect(host.getAttribute("aria-label")).toBe(BUSHU_STRINGS.fr.pickerLabel);
+    expect(host.querySelector(".bp-name")?.textContent).toBe("water");
+  });
+
   it("copies the selected character and clears the confirmation after the delay", async () => {
     vi.useFakeTimers();
     const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);

@@ -69,7 +69,7 @@ And in a page, the whole picker, with nothing else to set up:
 
 - **Kanji dictionaries and study apps** that want a lookup by parts for a reader who cannot type the character, as Jisho and WWWJDIC have, without a server: the data is a plain import and the search is a set intersection.
 - **Anyone who needs the decomposition**: which parts is this kanji made of, and which kanji hold this part, in the 6,355 kanji of JIS X 0208, with the shapes and the names of the parts as people see and say them.
-- **Pages that want the picker**: the grid by stroke count, the narrowing, the card of a kanji, in English and Japanese, as one call or one tag.
+- **Pages that want the picker**: the grid by stroke count, the narrowing, the card of a kanji, in English, Japanese and French, as one call or one tag.
 
 ## Features
 
@@ -79,7 +79,7 @@ And in a page, the whole picker, with nothing else to set up:
 - **The names a school teaches**: さんずい, にんべん, くさかんむり, 228 of the 253, in hiragana, with romaji, an English meaning, the Kangxi number and the position (へん, つくり, かんむり) where Kanji alive supplies it.
 - **Strokes** for every one of the 6,355 kanji, from KANJIDIC2, to put the matches simplest first.
 - **A picker for any page**: `mountBushu` or `<bushu-picker>`. The grid by stroke count, the chosen parts as chips, the matches, and a card for the kanji tapped, with its parts and a Copy button. Parts that cannot narrow are dimmed and cannot be pressed.
-- **English and Japanese** in the picker's words and in the radicals' names, followed from the page's `lang`.
+- **English, Japanese and French** in the picker's words, and in the radicals' names in English and Japanese, followed from the page's `lang`.
 - **Light and dark**, custom properties to set, 44-pixel touch targets, nothing moving when something is chosen, and a layout that fits a phone at 390 pixels.
 - **No dependencies**, no network requests (the data is imported, not fetched), and nothing stored outside the page it is in.
 
@@ -592,8 +592,8 @@ imported on Linux, macOS and Windows. A Copy button needs the clipboard API, and
 
 ## Languages
 
-English and Japanese, chosen by the `language` option, the host's `lang` or the page's, and followed when the page's `lang` changes. The picker's words (`BUSHU_STRINGS`) are in both, and a radical's name is the school's in Japanese and Kanji alive's English meaning in English.
-The demo has a chooser of its own and takes the browser's language on a first visit. **Japanese: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md), and there is an
+English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's (any `ja-*` or `fr-*` tag), and followed when the page's `lang` changes. The picker's words (`BUSHU_STRINGS`) are in all three. A radical's name is the school's in Japanese and Kanji alive's English meaning in English and in French: Kanji alive has no French, so the meanings are left as the source gives them.
+The demo has a chooser of its own, English and Japanese, and takes the browser's language on a first visit; its builder and embed page also offer French. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/bushu/issues/new?template=fix-a-translation.md) for fixing one.
 
 ## Roadmap

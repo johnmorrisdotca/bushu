@@ -100,7 +100,7 @@ pnpm check          # Biome, strict types, build, Vitest coverage, packed packag
 pnpm test:coverage  # check coverage without running the rest of the gate
 pnpm test:package   # pack it as npm does, install it in an empty project, import every entry
 pnpm test:demo      # desktop and phone browser tests with screenshot and axe checks
-pnpm docs:make      # rewrite docs/strings-ja.md after changing a word of the picker
+pnpm docs:make      # rewrite docs/strings-ja.md and docs/strings-fr.md after changing a word of the picker
 pnpm data           # make src/data/ again from EDRDG's files and Kanji alive's
 ```
 

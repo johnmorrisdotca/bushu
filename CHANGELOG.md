@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- French: the picker's words (`BUSHU_STRINGS.fr`), chosen by `language: "fr"` or `lang="fr"`. The picker now reads any `fr-*` tag as French. A radical's name in French is Kanji alive's English meaning, which has no French. New review list `docs/strings-fr.md`, held by `src/docs.test.ts`. The builder and embed page offer French.
+  フランス語を追加しました。部首選択の言葉を `language: "fr"` または `lang="fr"` で切り替えられます。`fr-*` の言語タグもフランス語として扱います。部首の名前は、出典の Kanji alive にフランス語がないため英語の意味のままです。確認用の一覧は `docs/strings-fr.md` で、ビルダーと埋め込みページでも選べます。
+
 ### Changed
 
 - Repository scripts and their tests now use TypeScript with Node's built-in type stripping.
