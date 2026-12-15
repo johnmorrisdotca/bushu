@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-15
+
 ### Added
 
 - French: the picker's words (`BUSHU_STRINGS.fr`), chosen by `language: "fr"` or `lang="fr"`. The picker now reads any `fr-*` tag as French. A radical's name in French is Kanji alive's English meaning, which has no French. New review list `docs/strings-fr.md`, held by `src/docs.test.ts`. The builder and embed page offer French.
