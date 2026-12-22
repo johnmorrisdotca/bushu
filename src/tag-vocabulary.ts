@@ -116,14 +116,17 @@ export const TAGS = [
     en: "Houses and buildings",
     ja: "家と建物",
     reading: "いえとたてもの",
-    search: { en: ["dwelling", "dwellings", "house", "buildings"], ja: ["住まい", "すまい", "建物", "たてもの"] },
+    search: {
+      en: ["dwelling", "dwellings", "house", "houses", "building", "buildings"],
+      ja: ["住まい", "すまい", "建物", "たてもの"],
+    },
   },
   {
     id: "garment",
     en: "Clothing and cloth",
     ja: "衣服と布",
     reading: "いふくとぬの",
-    search: { en: ["clothing", "clothes", "cloth"], ja: ["衣類", "いるい", "布", "ぬの"] },
+    search: { en: ["clothing", "clothes", "cloth"], ja: ["衣類", "いるい", "服", "ふく", "布", "ぬの"] },
   },
   { id: "movement", en: "Movement", ja: "移動", reading: "いどう", search: { en: ["motion"], ja: ["動き", "うごき"] } },
   {
@@ -136,8 +139,8 @@ export const TAGS = [
   {
     id: "sky",
     en: "Sky and time",
-    ja: "空と時",
-    reading: "そらととき",
+    ja: "空と時間",
+    reading: "そらとじかん",
     search: { en: ["sky", "sun and moon"], ja: ["天体", "てんたい"] },
   },
   {
@@ -162,13 +165,13 @@ export const TAGS = [
     parent: "quality",
     search: { en: ["colour", "color", "colors"], ja: ["色彩", "しきさい"] },
   },
-  { id: "action", en: "Actions", ja: "動作", reading: "どうさ", search: { en: ["action"], ja: ["行い", "おこない"] } },
+  { id: "action", en: "Actions", ja: "動作", reading: "どうさ", search: { en: ["action"], ja: ["行動", "こうどう"] } },
   {
     id: "spirit",
     en: "Gods and ritual",
     ja: "神と祭り",
     reading: "かみとまつり",
-    search: { en: ["gods", "ritual", "religion"], ja: ["信仰", "祭り", "まつり"] },
+    search: { en: ["god", "gods", "ritual", "religion"], ja: ["神", "信仰", "祭り", "まつり"] },
   },
   {
     id: "idea",

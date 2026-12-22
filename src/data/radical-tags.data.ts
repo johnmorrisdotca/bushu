@@ -182,7 +182,7 @@ export const RADICAL_TAG_ROWS: readonly string[] = [
   "血 body-part",
   "行 movement",
   "衣 garment",
-  "西 idea",
+  "西 stroke",
   "臣 people",
   "見 action",
   "角 animal body-part",
