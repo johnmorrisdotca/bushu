@@ -2,8 +2,13 @@
 
 <h1 align="center">Bushu <sub>部首</sub> — Find kanji by their radicals</h1>
 
+<p align="center">部首から漢字を探す</p>
+
 <p align="center"><strong>Find a kanji by the parts it is made of, for JavaScript and TypeScript.</strong><br>
 Choose the parts you can see, and get every kanji that holds all of them, with the parts that could still narrow the search kept lit and the rest dimmed: the multi-radical lookup that dictionary sites have, as a small package. The 253 radicals and their 6,355 kanji from RADKFILE, the shapes people see (氵 for the 汁 the file keys it by), the names a Japanese school teaches (さんずい, にんべん), the strokes of every kanji, and a radical picker for any page, as a function call or a tag, in English and Japanese. No dependencies.</p>
+
+<p align="center"><strong>漢字を作る部品から漢字を探す、JavaScript と TypeScript 向けのパッケージです。</strong><br>
+見えている部品を選ぶと、そのすべてを含む漢字が出ます。さらに絞り込める部品は明るいまま、ほかは薄くなります。辞書サイトにある複数部首検索を、小さなパッケージにしました。RADKFILE の 253 の部首と 6,355 の漢字、人が目にする形（ファイルでは 汁 をキーにしている 氵 など）、日本の学校で習う名前（さんずい、にんべん）、すべての漢字の画数、どのページにも置ける部首の選択画面（関数でもタグでも使えます。英語と日本語に対応）が入っています。依存パッケージはありません。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/bushu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/bushu/actions/workflows/ci.yml/badge.svg"></a>
@@ -24,14 +29,14 @@ Choose the parts you can see, and get every kanji that holds all of them, with t
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/hero-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page header with the language chooser, five cloth patches and the Help switch, the grid of 253 radicals by stroke count on the left with the parts that cannot narrow the search dimmed, and on the right the chosen parts 日 sun and 月 moon, the line &quot;31 kanji hold all of these parts&quot;, the list of those kanji with 明 selected, and the card of 明 with its eight strokes and its two parts" width="600">
 </picture>
-<br><em>The demo on a desk: 日 and 月 chosen, 31 kanji hold both, 明 opened.</em>
+<br><em>The demo on a desk: 日 and 月 chosen, 31 kanji hold both, 明 opened.</em><br><em>机の上のデモ。日 と 月 を選び、両方を含む 31 の漢字から 明 を開いたところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/hero-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese: the part 氵 chosen with its school name さんずい, the line saying how many kanji hold it, the list of kanji, the card of 海 with its strokes and parts, and the start of the grid of parts under its stroke headings" width="190">
 </picture>
-<br><em>On a phone, in Japanese, in the device's light or dark.</em>
+<br><em>On a phone, in Japanese, in the device's light or dark.</em><br><em>日本語表示のスマートフォン。端末の明るい表示と暗い表示に合わせます。</em>
 </td>
 </tr>
 </table>
@@ -40,7 +45,9 @@ You cannot type a kanji you cannot read, and you cannot look it up by a reading 
 Bushu is that lookup: choose the parts, and the kanji that hold all of them are listed, simplest first. It is a package for finding kanji by their parts, and
 a picker built from it, which is in [the demo](https://johnmorrisdotca.github.io/bushu/) with nothing to install.
 
-## In 30 seconds
+読めない漢字は入力できず、知らない読みでは引けません。それでも、左に 氵、右に 毎 があることは見えます。Bushu はその引き方です。部品を選ぶと、すべてを含む漢字が、画数の少ない順に並びます。部品から漢字を探すパッケージと、それで作った選択画面があります。選択画面は[デモ](https://johnmorrisdotca.github.io/bushu/)で、何もインストールせずに試せます。
+
+## In 30 seconds / 30秒で始める
 
 ```sh
 npm install @johnmorrisdotca/bushu
@@ -60,32 +67,50 @@ radicalName("汁");                                   // "さんずい": what a 
 
 And in a page, the whole picker, with nothing else to set up:
 
+ページには、ほかに何も設定せず、選択画面をそのまま置けます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/bushu@1/dist/element-define.js"></script>
 <bushu-picker lang="ja" parts="氵 日"></bushu-picker>
 ```
 
-## Who it is for
+## Who it is for / こんな方に
 
 - **Kanji dictionaries and study apps** that want a lookup by parts for a reader who cannot type the character, as Jisho and WWWJDIC have, without a server: the data is a plain import and the search is a set intersection.
+  **漢字の辞書や学習アプリ。** 字を入力できない人のために、Jisho や WWWJDIC のような部品検索を、サーバーなしで用意できます。データはそのまま読み込め、検索は集合の共通部分を取るだけです。
 - **Anyone who needs the decomposition**: which parts is this kanji made of, and which kanji hold this part, in the 6,355 kanji of JIS X 0208, with the shapes and the names of the parts as people see and say them.
+  **漢字の分解が必要な人。** JIS X 0208 の 6,355 の漢字について、どの部品でできているか、ある部品を含む漢字はどれかを、人が見て呼ぶ形と名前でわかります。
 - **Pages that want the picker**: the grid by stroke count, the narrowing, the card of a kanji, in English, Japanese and French, as one call or one tag.
+  **選択画面がほしいページ。** 画数順の一覧、絞り込み、漢字のカードを、英語・日本語・フランス語で、関数1つかタグ1つで置けます。
 
-## Features
+## Features / 特長
 
 - **Every part narrows.** The matches are the kanji that hold all of the chosen parts, and `usableRadicals` says which other parts still lead anywhere, so a picker can dim the dead ends instead of letting a reader click their way to an empty list.
+  **部品を選ぶほど絞れます。** 結果は、選んだ部品をすべて含む漢字です。`usableRadicals` はまだ先がある部品を返すので、行き止まりを薄くでき、空の一覧にたどり着かせません。
 - **The data is EDRDG's own**: RADKFILE's 253 radicals with their 6,355 kanji, checked against KRADFILE, which lists the same thing from the other side, and rebuilt from the Group's files by a script that records each file's address, date and SHA-256.
+  **データは EDRDG のものです。** RADKFILE の 253 の部首と 6,355 の漢字です。同じ内容を逆向きに並べた KRADFILE と照合し、各ファイルの取得元、日付、SHA-256 を記録するスクリプトで作り直しています。
 - **The shapes people see.** RADKFILE uses JIS X 0208 keys for shapes such as 氵, 扌 and 艹 (汁, 扎 and 艾), with the radical's stroke count beside each key. `radicalForm` gives the shape, and `withCorrectedStrokes` files 舛 under six strokes.
+  **人が目にする形。** RADKFILE は 氵、扌、艹 などの形に JIS X 0208 のキー（汁、扎、艾）を使い、キーの横に部首の画数を記します。`radicalForm` は形を返し、`withCorrectedStrokes` は 舛 を6画に入れます。
 - **The names a school teaches**: さんずい, にんべん, くさかんむり, 228 of the 253, in hiragana, with romaji, an English meaning, the Kangxi number and the position (へん, つくり, かんむり) where Kanji alive supplies it.
+  **学校で習う名前。** さんずい、にんべん、くさかんむりなど、253 のうち 228 に、ひらがな、ローマ字、英語の意味、康熙部首の番号、Kanji alive にある場合は位置（へん、つくり、かんむり）があります。
+- **Radicals by kind**: all 253 are tagged in 26 kinds, such as body parts, water or plants, searchable in English and Japanese.
+  **種類で探せます。** 253 のすべてに、体の部分、水、植物など 26 種類のタグがあり、英語と日本語で検索できます。
 - **Strokes** for every one of the 6,355 kanji, from KANJIDIC2, to put the matches simplest first.
+  **画数。** 6,355 の漢字すべての画数を KANJIDIC2 から持ち、結果を画数の少ない順に並べます。
 - **A picker for any page**: `mountBushu` or `<bushu-picker>`. The grid by stroke count, the chosen parts as chips, the matches, and a card for the kanji tapped, with its parts and a Copy button. Parts that cannot narrow are dimmed and cannot be pressed.
+  **どのページにも置ける選択画面。** `mountBushu` か `<bushu-picker>` を使います。画数順の一覧、選んだ部品、結果、押した漢字のカード（部品とコピーボタン付き）があります。絞り込めない部品は薄くなり、押せません。
 - **English, Japanese and French** in the picker's words, and in the radicals' names in English and Japanese, followed from the page's `lang`.
+  **英語、日本語、フランス語。** 選択画面の言葉は3つの言語、部首の名前は英語と日本語で、ページの `lang` に合わせます。
 - **Light and dark**, custom properties to set, 44-pixel touch targets, nothing moving when something is chosen, and a layout that fits a phone at 390 pixels.
+  **明るい表示と暗い表示。** 設定できるカスタムプロパティ、44ピクセルのタッチ領域があり、何かを選んでも画面は動かず、390ピクセル幅のスマートフォンに収まります。
 - **No dependencies**, no network requests (the data is imported, not fetched), and nothing stored outside the page it is in.
+  **依存パッケージはありません。** 通信もしません（データは取得せず読み込みます）。置いたページの外には何も保存しません。
 
-### What's in it
+### What's in it / 画面の中身
 
 Each picture is the real picker, drawn by the package and taken from [the demo](https://johnmorrisdotca.github.io/bushu/) with `pnpm screenshots:readme`, in light and dark.
+
+どの画像も実際の選択画面です。パッケージが描いたものを、`pnpm screenshots:readme` で[デモ](https://johnmorrisdotca.github.io/bushu/)から明るい表示と暗い表示で撮っています。
 
 <table>
 <tr>
@@ -94,14 +119,14 @@ Each picture is the real picker, drawn by the package and taken from [the demo](
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/narrowing-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/narrowing-desk-light.webp" alt="The picker with the parts 日 and 月 chosen: the grid of radicals by stroke count, with the parts no remaining kanji holds dimmed and the parts that can still narrow the search in full strength, beside the two chosen parts, the line &quot;31 kanji hold all of these parts&quot; and the list of those kanji" width="400">
 </picture>
-<br><em><strong>Narrowing.</strong> Every kanji that holds all the chosen parts is listed, and the parts that could not narrow it further are dimmed.</em>
+<br><em><strong>Narrowing.</strong> Every kanji that holds all the chosen parts is listed, and the parts that could not narrow it further are dimmed.</em><br><em><strong>絞り込み。</strong> 選んだ部品をすべて含む漢字が並び、それ以上絞れない部品は薄くなります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/japanese-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/japanese-desk-light.webp" alt="The picker in Japanese with the part 氵 chosen: the stroke headings in Japanese, the chosen part with its school name さんずい, the line saying how many kanji hold it and that the first 120 are shown, and the list of kanji" width="400">
 </picture>
-<br><em><strong>In Japanese.</strong> The picker's words and the radicals' names follow the page's <code>lang</code>.</em>
+<br><em><strong>In Japanese.</strong> The picker's words and the radicals' names follow the page's <code>lang</code>.</em><br><em><strong>日本語表示。</strong> 選択画面の言葉と部首の名前は、ページの <code>lang</code> に合わせます。</em>
 </td>
 </tr>
 <tr>
@@ -110,14 +135,14 @@ Each picture is the real picker, drawn by the package and taken from [the demo](
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/grid-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/grid-phone-light.webp" alt="The top of the radical grid on a phone with 日 and 月 chosen: the headings 1 stroke, 2 strokes and 3 strokes, each over rows of 44-pixel tiles, the chosen parts filled in and the parts no kanji could join to them dimmed" width="220">
 </picture>
-<br><em><strong>The grid.</strong> Parts sit under their stroke counts, on tiles a finger can press, and the ones that lead nowhere are dimmed.</em>
+<br><em><strong>The grid.</strong> Parts sit under their stroke counts, on tiles a finger can press, and the ones that lead nowhere are dimmed.</em><br><em><strong>部品の一覧。</strong> 部品は画数ごとに、指で押せる大きさで並びます。先がない部品は薄くなります。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/kanji-card-phone-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/kanji-card-phone-light.webp" alt="The card of the kanji 明 on a phone: the kanji in large type, the words Parts of 明 and 8 strokes, a Copy button, and its two parts 日 sun and 月 moon as pressed buttons" width="300">
 </picture>
-<br><em><strong>A kanji's card.</strong> Its strokes, a Copy button, and the parts it is made of, each of which can be chosen from there.</em>
+<br><em><strong>A kanji's card.</strong> Its strokes, a Copy button, and the parts it is made of, each of which can be chosen from there.</em><br><em><strong>漢字のカード。</strong> 画数、コピーボタン、含まれる部品があり、部品はここからも選べます。</em>
 </td>
 </tr>
 <tr>
@@ -126,21 +151,21 @@ Each picture is the real picker, drawn by the package and taken from [the demo](
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/matches-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/matches-desk-light.webp" alt="The list of matches for the part 扌 on a desk: a box of kanji, each on its own 44-pixel tile, simplest first, in a list that scrolls" width="300">
 </picture>
-<br><em><strong>The matches.</strong> Simplest first, in a box that scrolls and stops at 120 unless <code>limit</code> says.</em>
+<br><em><strong>The matches.</strong> Simplest first, in a box that scrolls and stops at 120 unless <code>limit</code> says.</em><br><em><strong>結果。</strong> 画数の少ない順で、スクロールする枠に表示します。<code>limit</code> で指定しなければ 120 件までです。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/school-names-desk-dark.webp">
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/bushu/main/docs/images/school-names-desk-light.webp" alt="Three chosen parts drawn as chips: 氵 with its school name さんずい, 扌 with てへん and 日 with ひ, and a Clear button after them" width="400">
 </picture>
-<br><em><strong>The names a school teaches.</strong> Beside each chosen part, in Japanese; in English, its meaning.</em>
+<br><em><strong>The names a school teaches.</strong> Beside each chosen part, in Japanese; in English, its meaning.</em><br><em><strong>学校で習う名前。</strong> 日本語では選んだ部品の横に名前、英語では意味が出ます。</em>
 </td>
 </tr>
 </table>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install kanji@npm:@johnmorrisdotca/bushu
@@ -151,7 +176,7 @@ import { radicalForm } from "kanji";
 console.log(radicalForm("汁"));
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/bushu
@@ -161,52 +186,15 @@ npm install @johnmorrisdotca/bushu
 
 A page with no bundler loads the tag from a CDN (`@1` is the major version):
 
-```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/bushu@1/dist/element-define.js"></script>
-```
-
-### The lookup, alone
-
-```ts
-import { kanjiForRadicals, orderChosen, radicalGroups, radicalsInKanji, usableRadicals, withCorrectedStrokes } from "@johnmorrisdotca/bushu";
-import { RADKFILE } from "@johnmorrisdotca/bushu/radkfile";
-import { sortByStrokes } from "@johnmorrisdotca/bushu/strokes";
-
-const radicals = withCorrectedStrokes(RADKFILE.radicals);   // 舛 filed under six strokes
-radicalGroups(radicals);                                    // [{ strokes: 1, radicals: ["一", "｜", …] }, …] the grid
-const chosen = orderChosen(radicals, ["月", "日"]);         // ["日", "月"], in the grid's order
-sortByStrokes(kanjiForRadicals(radicals, chosen));          // the matches, fewest strokes first
-radicalsInKanji(radicals, "明").map((part) => part.radical); // ["日", "月"]: what a kanji is made of
-```
-
-Nothing is changed in what it is given: every function returns a new value. A function that takes the radicals takes them as an argument, so a page loads
-the data only when it asks for it (`import("@johnmorrisdotca/bushu/radkfile")`), and a bundler can leave the rest out.
-
-### A picker in a page
-
-```ts no-run
-import { loadBushuData, mountBushu } from "@johnmorrisdotca/bushu/picker";
-
-const host = document.getElementById("find")!;
-const picker = mountBushu(host, { ...(await loadBushuData()), language: "ja" });
-host.addEventListener("bushu-pick", (event) => console.log((event as CustomEvent).detail.kanji, (event as CustomEvent).detail.parts));
-picker.toggle("氵");   // by its shape or its RADKFILE key (汁): the same part
-```
-
-`loadBushuData()` loads the radicals, the names and the strokes. Or hand `mountBushu` only what you want shown: `{ radicals }` alone draws the grid with no names and the matches in dictionary order.
-
-### A tag
+バンドラーを使わないページでは、CDN からタグを読み込みます（`@1` はメジャーバージョンです）。
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/bushu@1/dist/element-define.js"></script>
-<bushu-picker parts="氵 日" limit="40"></bushu-picker>
-<script>
-  document.querySelector("bushu-picker").addEventListener("bushu-change", (event) => console.log(event.detail.chosen, event.detail.matches));
-</script>
 ```
 
-With a bundler, `import "@johnmorrisdotca/bushu/element/define"` once, in code that runs in the browser, and `<bushu-picker>` is a tag like any other, in a framework: tell the compiler the tag is a custom element, and listen to its events with `addEventListener`. In a
-server-rendering framework, import it from a client component, or call `mountBushu` in an effect: the handle it returns has `destroy()`.
+The lookup alone, a picker mounted by a call, the `<bushu-picker>` tag and Angular are in [Using Bushu in a project](docs/guides/in-a-project.md).
+
+検索だけを使う方法、関数で置く選択画面、`<bushu-picker>` タグ、Angular の例は[プロジェクトで Bushu を使う](docs/guides/ja/in-a-project.md)にあります。
 
 ### React
 
@@ -251,38 +239,33 @@ const picked = (event) => console.log(event.detail.kanji, event.detail.parts);
 <p>{kanji}</p>
 ```
 
-### Angular
-
-```ts no-check
-import { CUSTOM_ELEMENTS_SCHEMA, Component } from "@angular/core";
-import "@johnmorrisdotca/bushu/element/define";
-
-@Component({
-  selector: "app-finder",
-  standalone: true,
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<bushu-picker lang="en" (bushu-pick)="kanji = $any($event).detail.kanji"></bushu-picker> {{ kanji }}`,
-})
-export class FinderComponent {
-  kanji = "";
-}
-```
-
-### What a page that shows this data says
+### What a page that shows this data says / このデータを表示するページに書くこと
 
 EDRDG's licence asks that a page showing its data acknowledges the source, and [NOTICE.md](./NOTICE.md) has a line for it. The demo's footer is an example.
 
-### Embed builder
+EDRDG のライセンスでは、データを表示するページに出典を示す必要があります。[NOTICE.md](./NOTICE.md) にそのための一文があります。デモのフッターが例です。
+
+### Embed builder / 埋め込みビルダー
 
 [Build a radical picker](https://johnmorrisdotca.github.io/bushu/builder.html), preview it and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. Choices stay in the URL; the embed reads no storage. `size` selects small (320px), medium (480px) or large (640px), with optional pixel `width`, auto/light/dark `theme` and a spoken `label`. See [the embed guide](docs/embeds.md).
 
-## Examples
+[部首の選択画面を作る](https://johnmorrisdotca.github.io/bushu/builder.html)ページで、プレビューして、要素、iframe、モジュール、React 19、Vue、Svelte、Angular、HTML、URL のコードをコピーできます。選んだ内容は URL に残り、埋め込みはブラウザーの保存領域を読みません。`size` は小（320px）、中（480px）、大（640px）を選び、ピクセル指定の `width`、自動・明・暗の `theme`、読み上げ用の `label` も使えます。[埋め込みの説明](docs/embeds.md)をご覧ください。
+
+## Examples / 使用例
 
 `pnpm test:readme` runs the TypeScript and JavaScript examples against the built package and checks lines marked `// =>` against their printed output. Browser-only TypeScript examples are type-checked.
 
-### A page with nothing else
+`pnpm test:readme` は TypeScript と JavaScript の例を、ビルドしたパッケージで実行し、`// =>` の行を出力と照らし合わせます。ブラウザー専用の TypeScript の例は型だけを確認します。
+
+More examples are in [More examples](docs/guides/more-examples.md): choosing by the shape a reader sees, a search route, listening to a picker, loading the data late and a look of your own.
+
+ほかの例は[その他の使用例](docs/guides/ja/more-examples.md)にあります。目に見える形で選ぶ、検索用の URL、選択画面のイベントを受け取る、データをあとで読み込む、見た目を変える、の例です。
+
+### A page with nothing else / これだけのページ
 
 Save this as `kanji.html` and open it. The tag loads its own data and draws the whole picker:
+
+これを `kanji.html` として保存して開きます。タグが自分のデータを読み込み、選択画面全体を描きます。
 
 ```html
 <!doctype html>
@@ -292,7 +275,7 @@ Save this as `kanji.html` and open it. The tag loads its own data and draws the 
 <bushu-picker lang="en" parts="日 月"></bushu-picker>
 ```
 
-### The kanji that hold every chosen part
+### The kanji that hold every chosen part / 選んだ部品をすべて含む漢字
 
 ```ts
 import { kanjiForRadicals, withCorrectedStrokes } from "@johnmorrisdotca/bushu";
@@ -305,9 +288,11 @@ console.log(found.length);                       // => 31
 console.log(JSON.stringify(sortByStrokes(found).slice(0, 6))); // => ["明","胆","胛","胄","脂","萌"]
 ```
 
-### Which parts can still help
+### Which parts can still help / まだ使える部品
 
 `usableRadicals` is what dims the grid: the parts that appear in at least one of the kanji left.
+
+一覧の部品を薄くするのは `usableRadicals` です。残った漢字のどれかに含まれる部品を返します。
 
 ```ts
 import { usableRadicals, withCorrectedStrokes } from "@johnmorrisdotca/bushu";
@@ -322,7 +307,9 @@ console.log(usableRadicals(radicals, []).size);   // => 253
 
 No kanji in the index holds 日, 月 and 水, so a picker dims 水. With an empty selection all parts are usable.
 
-### What a kanji is made of
+索引には 日、月、水 をすべて含む漢字がないので、選択画面は 水 を薄くします。何も選んでいないときは、すべての部品が使えます。
+
+### What a kanji is made of / 漢字を作る部品
 
 ```ts
 import { radicalForm, radicalsInKanji } from "@johnmorrisdotca/bushu";
@@ -332,7 +319,7 @@ const parts = radicalsInKanji(RADKFILE.radicals, "海").map((part) => radicalFor
 console.log(JSON.stringify(parts));   // => ["𠂉","氵","毋","母"]
 ```
 
-### The shape and the name of a part
+### The shape and the name of a part / 部品の形と名前
 
 ```ts
 import { radicalForm } from "@johnmorrisdotca/bushu";
@@ -344,24 +331,7 @@ console.log(radicalNameForShape("扌"));   // => てへん
 console.log(JSON.stringify(radicalNameEntry("汁"))); // => {"name":"さんずい","romaji":"sanzui","meaning":"water","position":"へん","kangxi":85}
 ```
 
-### Choose by the shape a reader sees
-
-The lookup takes RADKFILE keys. Convert a display form such as 氵 to its key first. The picker does this automatically. For 阝, preserve the distinction between 邦 and 阡 because each key has its own kanji list.
-
-```ts
-import { RADICAL_FORMS, kanjiForRadicals, withCorrectedStrokes } from "@johnmorrisdotca/bushu";
-import { RADKFILE } from "@johnmorrisdotca/bushu/radkfile";
-
-const radicals = withCorrectedStrokes(RADKFILE.radicals);
-const keysOfShape = (shape: string) => Object.entries(RADICAL_FORMS).filter(([, form]) => form === shape).map(([key]) => key);
-
-console.log(JSON.stringify(keysOfShape("氵")));                      // => ["汁"]
-console.log(kanjiForRadicals(radicals, ["氵"]).length);               // => 0
-console.log(kanjiForRadicals(radicals, keysOfShape("氵")).length);    // => 364
-console.log(JSON.stringify(keysOfShape("阝")));                      // => ["邦","阡"]
-```
-
-### Strokes
+### Strokes / 画数
 
 ```ts
 import { sortByStrokes, strokesOf } from "@johnmorrisdotca/bushu/strokes";
@@ -371,263 +341,139 @@ console.log(strokesOf("々"));                     // => null
 console.log(JSON.stringify(sortByStrokes(["海", "明", "日"])));   // => ["日","明","海"]
 ```
 
-### A search route that keeps nothing
+## The data / データ
 
-The data is a plain import, so a server needs no database and no state: the lookup is a set intersection.
+The radicals and their kanji come from RADKFILE and KRADFILE, the strokes from KANJIDIC2 and the school names from Kanji alive. Each is its own entry point, so a page loads only what it uses. [The data, limits and theming](docs/guides/reference.md) lists what each holds and how it is made.
+
+部首とその漢字は RADKFILE と KRADFILE、画数は KANJIDIC2、学校で習う名前は Kanji alive のデータです。それぞれ別の入口なので、ページは使うものだけを読み込みます。内容と作り方は[データ、上限、見た目](docs/guides/ja/reference.md)にあります。
+
+## Shapes and names / 形と名前
+
+RADKFILE keys 26 shapes by a whole kanji that holds them, such as 汁 for 氵. Keep the key for lookup and ask `radicalForm(key)` before drawing it. All the stand-ins and their school names are in [Keep lookup keys and display shapes distinct](docs/guides/shapes-and-names.md).
+
+RADKFILE は 26 の形を、それを含む漢字で表します。たとえば 氵 のキーは 汁 です。検索にはキーを使い、表示する前に `radicalForm(key)` で形を調べます。代わりの字と学校で習う名前の一覧は[検索キーと表示形を使い分ける](docs/guides/ja/shapes-and-names.md)にあります。
+
+## Find radicals by kind / 種類で部首を探す
+
+Every radical has one or more of 26 kinds, chosen by hand from what it means. `findRadicals` takes a shape, a Japanese name, its romaji, an English meaning, or a kind in English or Japanese, and returns RADKFILE keys for `kanjiForRadicals`. The kinds are this package's own reading, not part of RADKFILE or Kanji alive.
+
+どの部首にも、意味をもとに手作業で決めた種類が、26 種類の中から1つ以上付いています。`findRadicals` は、形、日本語の名前、そのローマ字、英語の意味、英語か日本語の種類名を受け取り、`kanjiForRadicals` に渡せる RADKFILE のキーを返します。この分類はこのパッケージ独自のもので、RADKFILE や Kanji alive のものではありません。
 
 ```ts
-import { kanjiForRadicals, withCorrectedStrokes } from "@johnmorrisdotca/bushu";
+import { kanjiForRadicals } from "@johnmorrisdotca/bushu";
 import { RADKFILE } from "@johnmorrisdotca/bushu/radkfile";
-import { sortByStrokes } from "@johnmorrisdotca/bushu/strokes";
+import { findRadicals, radicalTags } from "@johnmorrisdotca/bushu/tags";
 
-const radicals = withCorrectedStrokes(RADKFILE.radicals);
-
-/** GET /kanji?parts=日月 answers { count: 31, kanji: ["明", "胆", …] }. */
-function handle(url: URL): Response {
-  const parts = [...(url.searchParams.get("parts") ?? "")];
-  const kanji = parts.length === 0 ? [] : sortByStrokes(kanjiForRadicals(radicals, parts));
-  return Response.json({ count: kanji.length, kanji: kanji.slice(0, 50) });
-}
-
-const answer = await handle(new URL("https://example.test/kanji?parts=日月")).json();
-console.log(answer.count, JSON.stringify(answer.kanji.slice(0, 3)));   // => 31 ["明","胆","胛"]
+findRadicals("plants"); // ["屮", "艾", "支", "木", ...]
+findRadicals("さんずい"); // ["汁"]
+radicalTags("汁"); // ["water"]
+kanjiForRadicals(RADKFILE.radicals, [findRadicals("雨")[0]!]); // the kanji that hold 雨
 ```
 
-### A picker in a page, listening
+## The picker / 選択画面
 
-```ts no-run
-import { loadBushuData, mountBushu, type BushuEventDetail } from "@johnmorrisdotca/bushu/picker";
+`mountBushu(host, options)` from `@johnmorrisdotca/bushu/picker` draws the chosen parts, the matches, the card of a kanji and the grid by stroke count. The `<bushu-picker>` element takes `lang`, `parts`, `kanji`, `limit`, `size`, `width`, `theme` and `label`. Options, methods and events are in [The picker and its element](docs/guides/picker.md).
 
-const host = document.getElementById("find")!;
-const picker = mountBushu(host, { ...(await loadBushuData()), language: "en", chosen: ["日"] });
-host.addEventListener("bushu-change", (event) => console.log((event as CustomEvent<BushuEventDetail>).detail.matches));
-picker.toggle("月");   // the same as a tap on 月
-picker.destroy();      // when the page removes it
-```
-
-### Load the data only when it is asked for
-
-The radical index is a separate import, so a page that shows it only on a tap can defer loading it.
-
-```ts no-run
-const button = document.querySelector("button")!;
-button.addEventListener("click", async () => {
-  const { RADKFILE } = await import("@johnmorrisdotca/bushu/radkfile");
-  const { kanjiForRadicals } = await import("@johnmorrisdotca/bushu");
-  console.log(kanjiForRadicals(RADKFILE.radicals, ["口", "木"]).length);
-});
-```
-
-### A look of your own
-
-```css
-bushu-picker { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; --bp-surface: #fffdf7; }
-```
-
-## The data
-
-| Entry point | What it holds | Made from |
-| --- | --- | --- |
-| `@johnmorrisdotca/bushu/radkfile` | `RADKFILE.radicals` has all 253 radicals with their strokes and member kanji. `RADKFILE.unicode` maps stand-ins to Unicode forms. `RADKFILE.sources` records the provenance. | RADKFILE and KRADFILE |
-| `@johnmorrisdotca/bushu/names` | `radicalName`, `radicalNameEntry`, `radicalNameForShape`, `radicalNameCount` and `RADICAL_NAMES` | Kanji alive |
-| `@johnmorrisdotca/bushu/strokes` | `strokesOf`, `sortByStrokes` and `KANJI_STROKES`, grouped by count | KANJIDIC2 |
-
-Each is its own entry point, so a page loads only what it uses. Every file of data says what it was made from, at what address, with what SHA-256, and what date the file gave itself, and a test holds
-[NOTICE.md](./NOTICE.md) to the same figures. `pnpm data:radkfile` makes the radicals and strokes again from EDRDG's files and `pnpm data:names` the names; both are deterministic.
-
-## Shapes and names
-
-RADKFILE predates Unicode having a character for every radical shape, so for a shape with no character of its own it writes a whole kanji that holds the shape, and
-files the radical under the shape's strokes, not the stand-in's. Drawn as written, a picker puts a five-stroke kanji under three strokes and calls it "soup". So the key stays the key
-(it is what the index speaks) and anything that **draws** a radical asks `radicalForm(key)` first. These are all 26, held by a test to the code:
-
-| Key | Shape | School name |
-| --- | --- | --- |
-| `化` | 亻 | にんべん |
-| `个` | 𠆢 | ひとやね |
-| `并` | 丷 | はちがしら |
-| `刈` | 刂 | りっとう |
-| `ハ` | 八 | はち |
-| `乞` | 𠂉 | (none) |
-| `込` | 辶 | しんにょう |
-| `汁` | 氵 | さんずい |
-| `尚` | ⺌ | しょうかんむり |
-| `犯` | 犭 | けものへん |
-| `邦` | 阝 | おおざと |
-| `阡` | 阝 | こざとへん |
-| `忙` | 忄 | りっしんべん |
-| `扎` | 扌 | てへん |
-| `艾` | 艹 | くさかんむり |
-| `ヨ` | 彐 | けいがしら |
-| `礼` | 礻 | しめすへん |
-| `老` | 耂 | おいかんむり |
-| `杰` | 灬 | れっか |
-| `初` | 衤 | ころもへん |
-| `買` | 罒 | あみがしら |
-| `疔` | 疒 | やまいだれ |
-| `禹` | 禸 | じゅうのあし |
-| `滴` | 啇 | (none) |
-| `｜` | 丨 | たてぼう |
-| `ノ` | 丿 | の |
-
-(`滴` stands for 啇, the part of 敵, 適 and 摘. 邦 and 阡 are the same shape on the two sides of a character, and RADKFILE keeps two keys because the two kanji lists differ.)
-EDRDG lists the same stand-ins, and the Unicode character it means by each (the CJK Radicals Supplement's ⺅ for 化), in `RADKFILE.unicode`. The shapes here are the CJK Unified Ideographs that look the same, which
-nearly every font draws; a test holds the two lists to the same stand-ins.
-
-The names are what a Japanese school calls a radical, and are neither a dictionary's English nor a course's mnemonics: 汁 (氵) is さんずい, 扎 (扌) is てへん, 艾 (艹) is くさかんむり.
-`radicalName(key)` answers by RADKFILE key, `radicalNameForShape(shape)` by the character a reader sees, and `radicalNameEntry(key)` gives everything: the name, its romaji, an English meaning, where the shape sits and the
-Kangxi radical it belongs to. Both 母 and 毋 use なかれ for Kangxi radical 80, with “mother” for 母 and “not” for 毋. 25 of the 253 have no entry in the names table (including 九, 井, 久 and 乞), and the name functions return `null` for those keys.
-
-KRADFILE identifies the key 乞 as U+20089 (𠂉), a two-stroke component seen in 毎. The lookup keeps 乞 as the key, and `strokesOf("乞")` gives three for the whole kanji.
-`withCorrectedStrokes` uses KANJIDIC2's six strokes for 舛. The correction is applied on reading, so the source data retains RADKFILE's count.
-
-## The picker
-
-The picker is the entry `@johnmorrisdotca/bushu/picker`, so a server never loads it. `mountBushu(host, options)` draws, into any element:
-
-- the **chosen parts** as chips (a chip takes the part away) with a Clear button, and a line that says how many kanji hold all of them;
-- the **matches**, simplest first, a list that scrolls in a box of its own and is cut at `limit` (120) with a line that says to choose another part;
-- the **card of a kanji** when one is tapped: the kanji, its strokes, a Copy button and its parts, each of which can be chosen from there;
-- the **grid**, under its stroke counts, in which a part that no kanji could join to what is chosen is dimmed and cannot be pressed.
-
-Options: `radicals` (required), `names`, `strokes`, `language`, `limit`, `chosen`, `kanji`, `onChange`, `onPick`. A part may be given by its RADKFILE key or by its shape. The handle has `toggle`, `remove`, `clear`,
-`select`, `chosen`, `matches`, `set` and `destroy`. Both `bushu-change` and `bushu-pick` bubble and cross shadow roots with detail `{ chosen, matches, kanji, parts }`.
-In event detail, `matches` is the total count. Call `picker.matches()` for the complete array.
-
-### The element
-
-```html
-<bushu-picker lang="ja" parts="氵 日" kanji="海" limit="60"></bushu-picker>
-```
-
-The element observes `lang`, `parts`, `kanji`, `limit`, `size`, `width`, `theme` and `label`. Set `options` for host data or callbacks. Removing a lookup attribute restores the corresponding host setting or default.
-The methods are `toggle(part)`, `clear()` and `select(kanji)`. The `.picker` handle is available after `bushu-load`. See the [embed contract](docs/embeds.md) for option precedence, events and the iframe.
-`@johnmorrisdotca/bushu/element/define` registers the default tag. Import `BushuPicker` or `definePicker` from `@johnmorrisdotca/bushu/element` for custom registration. The tag loads its own data when connected unless it has host radicals.
+`@johnmorrisdotca/bushu/picker` の `mountBushu(host, options)` は、選んだ部品、結果、漢字のカード、画数順の一覧を描きます。`<bushu-picker>` 要素には `lang`、`parts`、`kanji`、`limit`、`size`、`width`、`theme`、`label` を指定できます。オプション、メソッド、イベントは[選択画面と要素](docs/guides/ja/picker.md)にあります。
 
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/bushu/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/bushu/api.html) retains export anchors.
 
+[ドキュメント](https://johnmorrisdotca.github.io/bushu/docs/)には英語と日本語の説明、ページ内検索、動作を確認した例があります。[API の索引](https://johnmorrisdotca.github.io/bushu/api.html)では、エクスポートごとのアンカーをそのまま使えます。
+
 Every export of every entry point, with its signature and its doc comment, is in the
 [API reference](https://johnmorrisdotca.github.io/bushu/api.html), made from the source when the site is built so it cannot fall behind the code.
 
-### Entry points
+すべての入口のすべてのエクスポートは、シグネチャと説明コメント付きで [API リファレンス](https://johnmorrisdotca.github.io/bushu/api.html)にあります。サイトのビルド時にソースから作るので、コードとずれません。
 
-| Import | What it holds |
+### Entry points / 入口
+
+| Import / 読み込み | What it holds / 内容 |
 | --- | --- |
-| `@johnmorrisdotca/bushu` | The lookup and the shapes: `kanjiForRadicals`, `usableRadicals`, `radicalGroups`, `orderChosen`, `radicalsInKanji`, `radicalForm`, `withCorrectedStrokes`. No data and no page. |
-| `@johnmorrisdotca/bushu/radkfile` | The data: 253 radicals and their kanji, from RADKFILE and KRADFILE. |
-| `@johnmorrisdotca/bushu/names` | The names a school teaches: `radicalName`, `radicalNameEntry`, `radicalNameForShape`, `radicalNameCount`. |
-| `@johnmorrisdotca/bushu/strokes` | The strokes of every kanji: `strokesOf`, `sortByStrokes`. |
-| `@johnmorrisdotca/bushu/picker` | The picker for a page: `mountBushu`, `loadBushuData`, its words and its style. |
-| `@johnmorrisdotca/bushu/element` | The `<bushu-picker>` class alone. |
-| `@johnmorrisdotca/bushu/element/define` | Defines the `<bushu-picker>` tag on the page. |
+| `@johnmorrisdotca/bushu` | The lookup and the shapes: `kanjiForRadicals`, `usableRadicals`, `radicalGroups`, `orderChosen`, `radicalsInKanji`, `radicalForm`, `withCorrectedStrokes`. No data and no page.<br>検索と形の関数です。データもページもありません。 |
+| `@johnmorrisdotca/bushu/radkfile` | The data: 253 radicals and their kanji, from RADKFILE and KRADFILE.<br>データです。RADKFILE と KRADFILE の 253 の部首とその漢字があります。 |
+| `@johnmorrisdotca/bushu/names` | The names a school teaches: `radicalName`, `radicalNameEntry`, `radicalNameForShape`, `radicalNameCount`.<br>学校で習う名前です。 |
+| `@johnmorrisdotca/bushu/tags` | Radicals by kind of meaning: `TAGS`, `radicalTags`, `findRadicals`.<br>意味の種類で部首を探します。 |
+| `@johnmorrisdotca/bushu/strokes` | The strokes of every kanji: `strokesOf`, `sortByStrokes`.<br>すべての漢字の画数です。 |
+| `@johnmorrisdotca/bushu/picker` | The picker for a page: `mountBushu`, `loadBushuData`, its words and its style.<br>ページ用の選択画面と、その言葉とスタイルです。 |
+| `@johnmorrisdotca/bushu/element` | The `<bushu-picker>` class alone.<br>`<bushu-picker>` のクラスだけです。 |
+| `@johnmorrisdotca/bushu/element/define` | Defines the `<bushu-picker>` tag on the page.<br>ページに `<bushu-picker>` タグを登録します。 |
 
-### The calls to learn first
+The calls to learn first are listed in [The data, limits and theming](docs/guides/reference.md).
 
-| Call | What it does |
-| --- | --- |
-| `kanjiForRadicals(radicals, chosen)` | The kanji that hold every chosen part. |
-| `usableRadicals(radicals, chosen)` | The parts that can still narrow what is left: the ones a picker leaves lit. |
-| `radicalsInKanji(radicals, kanji)` | The parts a kanji is made of. |
-| `radicalGroups(radicals)` | The grid: the parts grouped by stroke count, fewest first. |
-| `radicalForm(key)` | The shape a person sees for a RADKFILE key (氵 for 汁). |
-| `radicalName(key)` | The name in the Kanji alive table (such as さんずい), or `null` for an unnamed key. |
-| `sortByStrokes(kanji)` | The kanji, fewest strokes first. |
-| `mountBushu(host, options)` | The picker, into any element; the handle has `toggle`, `clear`, `select` and `destroy`. |
+最初に覚える関数の一覧は[データ、上限、見た目](docs/guides/ja/reference.md)にあります。
 
-## Theming
+## Theming / 見た目の設定
 
-Nothing here is branded. The picker is coloured by custom properties on `.bushu`, and a page sets only the ones it wants different. It follows the device's light or dark setting; `data-theme="light"` or `"dark"` on `<html>` forces one.
+The picker is coloured by custom properties on `.bushu`, follows the device's light or dark setting, and `data-theme` on `<html>` forces one. Every property and its two values are in [the reference](docs/guides/reference.md).
 
-| Property | What it colours | Light | Dark |
-| --- | --- | --- | --- |
-| `--bp-ink` | text, and the focus ring | `#1f2320` | `#ece8dc` |
-| `--bp-muted` | the words under the chosen parts, and the stroke headings | `#6b6f68` | `#a09d93` |
-| `--bp-rule` | borders | `#ddd6c6` | `#3a3d38` |
-| `--bp-surface` | the boxes | `#fbf8f1` | `#1d201e` |
-| `--bp-chosen` | a chosen part, and the kanji whose card is open | `#2f5d4a` | `#6fcf97` |
-| `--bp-chosen-ink` | the text on a chosen part | `#f3efe4` | `#14211a` |
-| `--bp-accent` | reserved for a warning | `#b5452c` | `#ff8a6b` |
+選択画面の色は `.bushu` のカスタムプロパティで決まります。端末の明暗の設定に合わせ、`<html>` の `data-theme` でどちらかに固定できます。すべてのプロパティと2つの値は[リファレンス](docs/guides/ja/reference.md)にあります。
 
 ```css
 #find { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; }
 ```
 
-The demo's own page is the worked example: its colours are the family's stylesheet, `@johnmorrisdotca/kazoku-ui/family.css`, the same file in every sibling's demo. The picker sets a font stack for Japanese
-(Hiragino Sans, Yu Gothic, Noto Sans CJK JP). Shapes such as 𠆢, 𠂉 and ⺌ need a font with those glyphs.
+## Limits / 制限
 
-## Limits
+The index covers 253 radicals and the 6,355 kanji of JIS X 0208. A picker draws 120 matches unless `limit` says, and reports the complete count. Every limit is in [the reference](docs/guides/reference.md).
 
-All of these are held by tests, and the ones with a name are exported.
+索引にあるのは、253 の部首と JIS X 0208 の 6,355 の漢字です。選択画面は `limit` の指定がなければ 120 件を表示し、全体の件数も示します。すべての上限は[リファレンス](docs/guides/ja/reference.md)にあります。
 
-| Limit | Value | Where |
-| --- | --- | --- |
-| Radicals | 253 | `RADKFILE.radicals` |
-| Kanji in the index | 6,355, the JIS X 0208 set, none from JIS X 0212 or later | `RADKFILE`, `KANJI_STROKES` |
-| Stand-ins drawn as shapes | 26 | `RADICAL_FORMS` |
-| Radicals with a school name | 228 of 253 | `radicalNameCount` |
-| Matches a picker draws | 120 unless `limit` says | `BUSHU_RESULT_LIMIT` |
-| Stroke counts | 1 to 30 for a kanji, 1 to 17 for a radical | `KANJI_STROKES`, `RADKFILE` |
+## Accessibility / アクセシビリティ
 
-RADKFILE indexes visible components of typical glyphs. Its 253 entries include parts beyond the 214 Kangxi radicals. Coverage is limited to the kanji in JIS X 0208.
-The picker displays up to `limit` matches and reports the complete count.
+Every part and kanji is a labelled native button, the count is a polite live region, a part that leads nowhere is disabled, touch targets are at least 44 pixels and nothing animates. The details are in [Accessibility, browsers and languages](docs/guides/access.md).
 
-## Accessibility
+部品と漢字はすべてラベル付きの標準ボタンです。件数は控えめに読み上げ、先がない部品は無効になります。タッチ領域は44ピクセル以上で、動く表現はありません。詳しくは[アクセシビリティ、ブラウザー、言語](docs/guides/ja/access.md)をご覧ください。
 
-- **A screen reader hears the picker.** The picker is a labelled group. Every part in the grid is a button with a label that says the shape, its name where a school has one, and its stroke count; a chosen part is `aria-pressed`, and a chip's label says that pressing it takes the part away. Every kanji in the list is a button labelled with the kanji, `aria-pressed` for the one whose card is open.
-- **The count is announced.** The line that says how many kanji hold all the chosen parts is a polite live region, so a change is spoken without moving focus.
-- **A part that leads nowhere is disabled, not hidden.** It is a real disabled button, so it is skipped by the keyboard, announced as unavailable, and not drawn only by colour: the dimming is the tile's opacity and the browser's own disabled state.
-- **The keyboard.** Every control is a native `button`, reached with Tab and pressed with Enter or Space, with a two-pixel focus ring in the text colour. There are no arrow-key shortcuts.
-- **Touch targets.** Tiles, chips, the Clear and Copy buttons and the parts on a card are at least 44 pixels square, and the layout fits a phone at 390 pixels.
-- **Reduced motion.** Nothing in the picker animates or moves when something is chosen, so there is nothing for `prefers-reduced-motion` to change.
-- **Colour.** The picker follows the device's light or dark setting. A chosen part is filled and a dimmed one is faint, and the two are also told apart by their pressed and disabled states. The colour pairs in [Theming](#theming) have not been measured against WCAG contrast ratios.
-- **Language.** The picker's controls use its selected language. The displayed character in a result and on its card is marked as Japanese. See [Languages](#languages) for the translation review status.
+## Browser and runtime support / 対応するブラウザーと実行環境
 
-## Browser and runtime support
+ES2022 modules; the picker needs a DOM and CSS container queries. It is played in Chromium and WebKit; Firefox is not in that run. Node 22 and later. See [the details](docs/guides/access.md).
 
-The lookup, data and names ship as ES2022 modules. The picker needs a DOM and CSS container queries. It is
-played in a real Chromium at a phone's width (with touch) and a desk's, and in WebKit, Safari's engine, at a phone's width. Firefox is not in that run. The element draws in the page's own DOM, with no shadow DOM. The package declares Node 22 and later (`engines`), CI tests 22 and 24, and the packed package is installed and
-imported on Linux, macOS and Windows. A Copy button needs the clipboard API, and is silent where there is none.
+ES2022 モジュールです。選択画面には DOM と CSS コンテナクエリが必要です。Chromium と WebKit で操作を確認しています。Firefox はその対象に入っていません。Node は 22 以降です。[詳しい説明](docs/guides/ja/access.md)もご覧ください。
 
-## Languages
+## Languages / 言語
 
-English, Japanese and French, chosen by the `language` option, the host's `lang` or the page's (any `ja-*` or `fr-*` tag), and followed when the page's `lang` changes. The picker's words (`BUSHU_STRINGS`) are in all three. A radical's name is the school's in Japanese and Kanji alive's English meaning in English and in French: Kanji alive has no French, so the meanings are left as the source gives them.
-The demo has a chooser of its own, English and Japanese, and takes the browser's language on a first visit; its builder and embed page also offer French. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** Every string is listed beside its English in [docs/strings-ja.md](./docs/strings-ja.md) and [docs/strings-fr.md](./docs/strings-fr.md), and there is an
-[issue template](https://github.com/johnmorrisdotca/bushu/issues/new?template=fix-a-translation.md) for fixing one.
+English, Japanese and French. **Japanese and French: included; not yet reviewed by a native reader. Corrections welcome.** To fix a string, use the [issue template](https://github.com/johnmorrisdotca/bushu/issues/new?template=fix-a-translation.md). See [the details](docs/guides/access.md).
 
-## Roadmap
+英語、日本語、フランス語に対応しています。**日本語とフランス語は入っていますが、母語話者の確認はまだです。直すところがあれば歓迎します**。文字列を直すときは [issue テンプレート](https://github.com/johnmorrisdotca/bushu/issues/new?template=fix-a-translation.md)を使ってください。[詳しい説明](docs/guides/ja/access.md)もご覧ください。
 
-1.0.0 is complete as far as it goes. What is **done**: the lookup, the data and the names, the shapes, the strokes, the picker and the tag, English and Japanese, and a monthly refresh. What is **not**, and could come next:
+## Roadmap / 今後の予定
 
-- Kanji beyond JIS X 0208. The [EDRDG archive](https://www.edrdg.org/pub/Nihongo/) lists Jim Rose's extended decomposition files separately. Broader coverage needs verified redistribution terms and a compatible index.
-- A search box beside the grid that finds a radical by its name, in kana, romaji or English, as the dictionary sites have.
-- A stroke-count filter on the matches, and a filter on the grid's own stroke counts.
-- A font for the handful of shapes (𠆢, ⺌) that some systems lack.
-- The Japanese in the picker is written by the author of the package and has not been read by a native reader: corrections are welcome (the issue template says how).
+1.0.0 is complete as far as it goes. What could come next is listed in [The name, the roadmap and development](docs/guides/about.md).
 
-## Architecture
+1.0.0 は、今の範囲で完成しています。次に考えられることは[名前、今後の予定、開発](docs/guides/ja/about.md)にあります。
+
+## Architecture / 構成
 
 The lookup, generated data and browser picker are explained in the [architecture guide](docs/guides/architecture.md), with the full original source tree and build description preserved there.
 
-## The name
+検索、生成したデータ、ブラウザーの選択画面の仕組みは[構成の説明](docs/guides/architecture.md)にあります。元のソース一覧とビルドの説明もそこに残しています。
 
-*Bushu* (部首, 「ぶしゅ」) is Japanese for a radical, the part of a kanji that a dictionary files it under. It is written with 部, which
-[Wiktionary](https://en.wiktionary.org/wiki/%E9%83%A8) glosses as a section, a part, and 首, which it glosses as a neck, a head or a chief: the head part of a character.
-Wiktionary's entry for [部首](https://en.wiktionary.org/wiki/%E9%83%A8%E9%A6%96) gives "radical (of a Chinese character)". (The sources were read on 2026-10-01.) The lookup it names, by several parts at once, is the multi-radical lookup of the dictionary sites.
+## The name / 名前の由来
 
-## Where it comes from, and where it is used
+*Bushu* (部首, 「ぶしゅ」) is Japanese for a radical, the part of a kanji that a dictionary files it under. The sources for the word are in [The name, the roadmap and development](docs/guides/about.md).
+
+*Bushu*（部首、ぶしゅ）は、辞書で漢字を分類するときの部分です。言葉の出典は[名前、今後の予定、開発](docs/guides/ja/about.md)にあります。
+
+## Where it comes from, and where it is used / 出典と利用先
 
 The code is this package's own. The data is not, and the licence of each part is in [NOTICE.md](./NOTICE.md) and at the top of each data file:
 
+コードはこのパッケージ独自のものです。データは違います。各部分のライセンスは [NOTICE.md](./NOTICE.md) と各データファイルの先頭にあります。
+
 - **The radicals, their kanji and the strokes** are RADKFILE, KRADFILE and KANJIDIC2, the property of the Electronic Dictionary Research and Development Group (https://www.edrdg.org/), used under the Creative Commons
-  Attribution-ShareAlike 4.0 licence and the Group's conditions (https://www.edrdg.org/edrdg/licence.html). RADKFILE and KRADFILE are by Michael Raine, James Breen and the Group. The data in this package is derived from them and shared under the same licence.
+  **部首、その漢字、画数**は RADKFILE、KRADFILE、KANJIDIC2 のもので、Electronic Dictionary Research and Development Group（https://www.edrdg.org/）が権利を持ちます。Creative Commons 表示-継承 4.0 ライセンスと同グループの条件（https://www.edrdg.org/edrdg/licence.html）に従って使っています。RADKFILE と KRADFILE の作者は Michael Raine、James Breen と同グループです。このパッケージのデータはそこから作ったもので、同じライセンスで共有します。
 - **The school names of the radicals** are from the radicals table of Kanji alive, by Harumi Hibino Lory and Arno Bosse (University of Chicago, https://kanjialive.com), under the Creative Commons Attribution 4.0 licence. They are changed from the original: matched to RADKFILE's radicals and trimmed.
+  **部首の学校で習う名前**は、Harumi Hibino Lory と Arno Bosse（シカゴ大学、https://kanjialive.com）による Kanji alive の部首表のもので、Creative Commons 表示 4.0 ライセンスです。RADKFILE の部首に合わせ、削るという変更を加えています。
 - **EDRDG asks that its files are kept current**, so the data is made again from the newest files every month by a workflow that opens a branch when they change, and a program built on this package should take the newest release.
+  **EDRDG はファイルを最新に保つことを求めています。** そのため、毎月ワークフローが最新のファイルからデータを作り直し、変化があればブランチを作ります。このパッケージで作るプログラムは、最新のリリースを使ってください。
 
 Bushu was written for the kanji lookup of UmaKuma, a Japanese study app by the same author. Using it somewhere? [Tell us](https://github.com/johnmorrisdotca/bushu/issues/new?template=add-my-project.md).
 
-### The family
+Bushu は、同じ作者の日本語学習アプリ UmaKuma の漢字検索のために作りました。どこかで使っていたら、[教えてください](https://github.com/johnmorrisdotca/bushu/issues/new?template=add-my-project.md)。
+
+### The family / ファミリー
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Bushu is one of forty-three packages, each made for the same site, each at
@@ -710,7 +556,7 @@ Bushu is one of forty-three packages, each made for the same site, each at
 **This package is Bushu.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
 ```sh
 pnpm install
@@ -730,17 +576,25 @@ Biome uses the shared kazoku-ui settings. Vitest checks the package and data par
 
 Biome は kazoku-ui の共通設定を使います。Vitest はパッケージとデータの解析処理を対象に、行・分岐・関数・文のカバレッジの下限を確認します。Playwright は CI の Linux イメージでスクリーンショットを比較し、デモとドキュメントを axe で検査します。
 
-## Contributing
+## Contributing / 参加する
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). The commands are under [Development](#development--開発).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。コマンドは[開発](#development--開発)にあります。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security problem is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。セキュリティの問題は、公開の issue ではなく[セキュリティポリシー](./SECURITY.md)に従って知らせてください。
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release is 1.2.0.
+## Changes / 変更履歴
 
-## Licence
+See [CHANGELOG.md](./CHANGELOG.md). The latest release is 1.5.0.
+
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新のリリースは 1.5.0 です。
+
+## Licence / ライセンス
 
 The code is [MIT](./LICENSE) © John Morris. The data is other people's work, under their own terms: Creative Commons Attribution-ShareAlike 4.0 for the radicals, their kanji and the strokes (the Electronic Dictionary Research and Development Group), and Creative Commons Attribution 4.0 for the
 school names (Kanji alive). [NOTICE.md](./NOTICE.md) says which file is which, credits each as its licence asks, and says what that asks of a project that uses it.
+
+コードは [MIT](./LICENSE) © John Morris です。データはほかの方々の著作物で、それぞれの条件に従います。部首、その漢字、画数は Creative Commons 表示-継承 4.0（Electronic Dictionary Research and Development Group）、学校で習う名前は Creative Commons 表示 4.0（Kanji alive）です。どのファイルがどれに当たるか、各ライセンスに沿った表示、利用するプロジェクトに求められることは [NOTICE.md](./NOTICE.md) にあります。

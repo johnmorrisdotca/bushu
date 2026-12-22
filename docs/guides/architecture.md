@@ -16,6 +16,8 @@ src/
 ├── radicals.ts       the lookup: the grid by strokes, kanji for parts, the parts still usable, a kanji's parts
 ├── forms.ts          the shapes behind RADKFILE's stand-ins and the corrected stroke count for 舛
 ├── names.ts          the "/names" entry: the school names of the radicals, by key and by shape
+├── tags.ts           the "/tags" entry: the kinds of each radical, and finding radicals by them
+├── tag-vocabulary.ts the kinds, with their English and Japanese names and search words
 ├── strokes.ts        the "/strokes" entry: the strokes of a kanji, and sorting by them
 ├── version.ts        the package's version
 ├── strings.ts        the picker's words, in English, Japanese and French
@@ -28,6 +30,7 @@ src/
 ├── element-define.ts the "/element/define" entry: defines the tag on the page
 └── data/
     ├── radkfile.data.ts  the "/radkfile" entry: the 253 radicals and their kanji, from RADKFILE and KRADFILE
+    ├── radical-tags.data.ts  the hand-written kinds of the 253 radicals
     ├── strokes.data.ts   the strokes of the 6,355 kanji, from KANJIDIC2
     └── names.data.ts     the school names of 228 radicals, from Kanji alive
 ```

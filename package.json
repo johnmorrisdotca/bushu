@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/bushu",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Bushu 部首 — Find kanji by their radicals: intersect chosen RADKFILE parts, use Japanese radical names and kanji stroke counts, and mount an English/Japanese picker. 253 radicals and their 6,355 kanji. Zero dependencies.",
   "keywords": [
     "browser",
@@ -10,10 +10,16 @@
     "edrdg",
     "itsutsu",
     "japanese",
+    "japanese-language",
+    "japanese-learning",
     "javascript",
     "kanji",
+    "kanji-components",
+    "kanji-finder",
     "kanji-lookup",
+    "kanji-parts",
     "kanji-search",
+    "kanji-strokes",
     "kanjidic",
     "kradfile",
     "learning",
@@ -21,11 +27,20 @@
     "node",
     "radical",
     "radical-lookup",
+    "radical-names",
+    "radical-picker",
     "radicals",
     "radkfile",
+    "stroke-count",
     "typescript",
     "web-component",
-    "zero-dependencies"
+    "zero-dependencies",
+    "部首",
+    "部首検索",
+    "漢字",
+    "漢字検索",
+    "画数",
+    "さんずい"
   ],
   "homepage": "https://johnmorrisdotca.github.io/bushu/",
   "repository": {
@@ -64,6 +79,11 @@
       "types": "./dist/strokes.d.ts",
       "import": "./dist/strokes.js",
       "default": "./dist/strokes.js"
+    },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "import": "./dist/tags.js",
+      "default": "./dist/tags.js"
     },
     "./picker": {
       "types": "./dist/picker-entry.d.ts",
