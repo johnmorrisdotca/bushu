@@ -65,6 +65,11 @@
       "import": "./dist/strokes.js",
       "default": "./dist/strokes.js"
     },
+    "./tags": {
+      "types": "./dist/tags.d.ts",
+      "import": "./dist/tags.js",
+      "default": "./dist/tags.js"
+    },
     "./picker": {
       "types": "./dist/picker-entry.d.ts",
       "import": "./dist/picker-entry.js",
