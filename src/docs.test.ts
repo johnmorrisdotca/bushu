@@ -17,13 +17,15 @@ import { VERSION } from "./version.ts";
 
 const readme = readFileSync("README.md", "utf8");
 const notice = readFileSync("NOTICE.md", "utf8");
+const shapesGuide = readFileSync("docs/guides/shapes-and-names.md", "utf8");
+const referenceGuide = readFileSync("docs/guides/reference.md", "utf8");
 
-/** A README section's text, from its heading to the next heading of the same level. */
-const section = (heading: string) => {
-  const from = readme.indexOf(`\n## ${heading}\n`);
-  if (from < 0) throw new Error(`no “## ${heading}” in the README`);
-  const next = readme.indexOf("\n## ", from + 5);
-  return readme.slice(from, next < 0 ? undefined : next);
+/** A section's text, from its heading (English, or English / Japanese) to the next heading of the same level. */
+const section = (heading: string, text = readme) => {
+  const from = text.search(new RegExp(`\n## ${heading}(?: / [^\n]*)?\n`));
+  if (from < 0) throw new Error(`no “## ${heading}” section`);
+  const next = text.indexOf("\n## ", from + 5);
+  return text.slice(from, next < 0 ? undefined : next);
 };
 
 /** The cells of every table row in a piece of text, header and rule rows left out. */
@@ -127,7 +129,7 @@ describe("the README's promises", () => {
     const light = declarations(BUSHU_STYLE.slice(0, BUSHU_STYLE.indexOf("@media")));
     const dark = declarations(BUSHU_STYLE.slice(BUSHU_STYLE.indexOf(':root[data-theme="dark"]')).split("}")[0]!);
     const table: Record<string, string[]> = Object.fromEntries(
-      rows(section("Theming"))
+      rows(section("Theming", referenceGuide))
         .filter((row) => row[0]?.startsWith("`--"))
         .map((row) => [row[0]!.replace(/`/g, ""), row]),
     );
@@ -141,7 +143,9 @@ describe("the README's promises", () => {
   });
 
   it("lists every stand-in and its shape and school name, as the code has them", () => {
-    const table = rows(section("Shapes and names")).filter((row) => row[0]?.startsWith("`") && row.length === 3);
+    const table = rows(section("Every stand-in", shapesGuide)).filter(
+      (row) => row[0]?.startsWith("`") && row.length === 3,
+    );
     expect(table).toHaveLength(Object.keys(RADICAL_FORMS).length);
     for (const [key, shape] of Object.entries(RADICAL_FORMS)) {
       const row = table.find((one) => one[0] === `\`${key}\``);
@@ -149,7 +153,7 @@ describe("the README's promises", () => {
       expect(row![1], key).toBe(shape);
       expect(row![2], key).toBe(radicalName(key) ?? "(none)");
     }
-    expect(readme).toContain(`These are all ${Object.keys(RADICAL_FORMS).length}`);
+    expect(shapesGuide).toContain(`These are all ${Object.keys(RADICAL_FORMS).length}`);
   });
 
   it("states the numbers of the data as the data has them", () => {
@@ -159,10 +163,10 @@ describe("the README's promises", () => {
     );
     expect(readme).toContain(`${RADKFILE.radicals.length} parts, each with every kanji that holds it`);
     expect(readme).toContain(`${radicalNameCount()} of the ${RADKFILE.radicals.length}`);
-    expect(readme).toContain(
+    expect(shapesGuide).toContain(
       `${RADKFILE.radicals.length - radicalNameCount()} of the ${RADKFILE.radicals.length} have no entry in the names table`,
     );
-    const limits = section("Limits");
+    const limits = section("Limits", referenceGuide);
     expect(limits).toContain(`| Radicals | ${RADKFILE.radicals.length} |`);
     expect(limits).toContain(`| Kanji in the index | ${grouped(kanji)},`);
     expect(limits).toContain(`| Stand-ins drawn as shapes | ${Object.keys(RADICAL_FORMS).length} |`);
