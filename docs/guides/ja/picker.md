@@ -14,8 +14,8 @@ description: オプション、メソッド、イベント、属性です。
 - **漢字のカード**。漢字を押すと、漢字、画数、コピーボタン、部品を表示します。部品はここからも選べます。
 - 画数ごとの**部品の一覧**。選んだ部品と一緒の漢字がない部品は薄くなり、押せません。
 
-オプションは `radicals`（必須）、`names`、`strokes`、`language`、`limit`、`chosen`、`kanji`、`onChange`、`onPick` です。部品は RADKFILE のキーでも形でも指定できます。ハンドルには `toggle`、`remove`、`clear`、`select`、`chosen`、`matches`、`set`、`destroy` があります。`bushu-change` と `bushu-pick` はバブルし、shadow root を越えます。詳細は `{ chosen, matches, kanji, parts }` です。
-イベントの詳細の `matches` は総数です。配列全体は `picker.matches()` で取得します。
+オプションは `radicals`（必須）、`names`、`strokes`、`language`、`limit`、`chosen`、`kanji`、`onChange`、`onPick` です。部品は RADKFILE のキーでも形でも指定できます。ハンドルには `toggle`、`remove`、`clear`、`select`、`chosen`、`matches`、`set`、`destroy` があります。`bushu-change` と `bushu-pick` はバブルし、shadow root を越えます。`detail` は `{ chosen, matches, kanji, parts }` です。
+イベントの `detail` の `matches` は件数です。配列全体は `picker.matches()` で取得します。
 
 ## 要素
 
