@@ -25,15 +25,7 @@
     "radkfile",
     "typescript",
     "web-component",
-    "zero-dependencies",
-    "radical-search",
-    "kanji-components",
-    "stroke-count",
-    "japanese-language",
-    "部首",
-    "漢字",
-    "部首検索",
-    "漢字検索"
+    "zero-dependencies"
   ],
   "homepage": "https://johnmorrisdotca.github.io/bushu/",
   "repository": {
