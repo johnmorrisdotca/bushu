@@ -77,6 +77,7 @@ And in a page, the whole picker, with nothing else to set up:
 - **The data is EDRDG's own**: RADKFILE's 253 radicals with their 6,355 kanji, checked against KRADFILE, which lists the same thing from the other side, and rebuilt from the Group's files by a script that records each file's address, date and SHA-256.
 - **The shapes people see.** RADKFILE uses JIS X 0208 keys for shapes such as 氵, 扌 and 艹 (汁, 扎 and 艾), with the radical's stroke count beside each key. `radicalForm` gives the shape, and `withCorrectedStrokes` files 舛 under six strokes.
 - **The names a school teaches**: さんずい, にんべん, くさかんむり, 228 of the 253, in hiragana, with romaji, an English meaning, the Kangxi number and the position (へん, つくり, かんむり) where Kanji alive supplies it.
+- **Radicals by kind**: all 253 are tagged in 26 kinds, such as body parts, water or plants, searchable in English and Japanese.
 - **Strokes** for every one of the 6,355 kanji, from KANJIDIC2, to put the matches simplest first.
 - **A picker for any page**: `mountBushu` or `<bushu-picker>`. The grid by stroke count, the chosen parts as chips, the matches, and a card for the kanji tapped, with its parts and a Copy button. Parts that cannot narrow are dimmed and cannot be pressed.
 - **English, Japanese and French** in the picker's words, and in the radicals' names in English and Japanese, followed from the page's `lang`.
@@ -430,6 +431,7 @@ bushu-picker { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; --bp-surface: #fffdf
 | --- | --- | --- |
 | `@johnmorrisdotca/bushu/radkfile` | `RADKFILE.radicals` has all 253 radicals with their strokes and member kanji. `RADKFILE.unicode` maps stand-ins to Unicode forms. `RADKFILE.sources` records the provenance. | RADKFILE and KRADFILE |
 | `@johnmorrisdotca/bushu/names` | `radicalName`, `radicalNameEntry`, `radicalNameForShape`, `radicalNameCount` and `RADICAL_NAMES` | Kanji alive |
+| `@johnmorrisdotca/bushu/tags` | Radicals by kind of meaning: `TAGS`, `radicalTags`, `findRadicals`. | This package, by hand |
 | `@johnmorrisdotca/bushu/strokes` | `strokesOf`, `sortByStrokes` and `KANJI_STROKES`, grouped by count | KANJIDIC2 |
 
 Each is its own entry point, so a page loads only what it uses. Every file of data says what it was made from, at what address, with what SHA-256, and what date the file gave itself, and a test holds
@@ -480,6 +482,21 @@ Kangxi radical it belongs to. Both 母 and 毋 use なかれ for Kangxi radical 
 
 KRADFILE identifies the key 乞 as U+20089 (𠂉), a two-stroke component seen in 毎. The lookup keeps 乞 as the key, and `strokesOf("乞")` gives three for the whole kanji.
 `withCorrectedStrokes` uses KANJIDIC2's six strokes for 舛. The correction is applied on reading, so the source data retains RADKFILE's count.
+
+## Find radicals by kind
+
+Every radical has one or more of 26 kinds, chosen by hand from what it means. `findRadicals` takes a shape, a Japanese name, its romaji, an English meaning, or a kind in English or Japanese, and returns RADKFILE keys for `kanjiForRadicals`. The kinds are this package's own reading, not part of RADKFILE or Kanji alive.
+
+```ts
+import { kanjiForRadicals } from "@johnmorrisdotca/bushu";
+import { RADKFILE } from "@johnmorrisdotca/bushu/radkfile";
+import { findRadicals, radicalTags } from "@johnmorrisdotca/bushu/tags";
+
+findRadicals("plants"); // ["屮", "艾", "支", "木", ...]
+findRadicals("さんずい"); // ["汁"]
+radicalTags("汁"); // ["water"]
+kanjiForRadicals(RADKFILE.radicals, [findRadicals("雨")[0]!]); // the kanji that hold 雨
+```
 
 ## The picker
 

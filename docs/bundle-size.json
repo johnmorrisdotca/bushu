@@ -17,6 +17,10 @@
       "minified": 38962,
       "gzip": 17090
     },
+    "./tags": {
+      "minified": 33345,
+      "gzip": 8862
+    },
     "./picker": {
       "minified": 244378,
       "gzip": 90166

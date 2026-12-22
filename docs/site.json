@@ -26,6 +26,10 @@
       "en": "Kanji stroke counts",
       "ja": "漢字の画数"
     },
+    "./tags": {
+      "en": "Radicals by kind of meaning",
+      "ja": "意味の種類で部首を探す"
+    },
     "./picker": {
       "en": "Native radical picker",
       "ja": "標準の部首選択"

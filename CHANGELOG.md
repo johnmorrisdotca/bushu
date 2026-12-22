@@ -6,6 +6,11 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Radicals by kind of meaning, in a new entry, `/tags`: 26 kinds in English and Japanese (`TAGS`), the kinds of each radical (`radicalTags`), and `findRadicals`, which finds radicals by shape, name, meaning or kind. The other entries are unchanged.
+  意味の種類で部首を探せるようになりました。新しい入口 `/tags` に、英語と日本語の 26 種類（`TAGS`）、各部首の種類（`radicalTags`）、形・名前・意味・種類で探す `findRadicals` があります。他の入口は変わりません。
+
 ## [1.4.0] - 2026-12-15
 
 ### Added
