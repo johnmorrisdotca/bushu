@@ -450,6 +450,8 @@ The lookup, generated data and browser picker are explained in the [architecture
 
 検索、生成したデータ、ブラウザーの選択画面の仕組みは[構成の説明](docs/guides/architecture.md)にあります。元のソース一覧とビルドの説明もそこに残しています。
 
+<a name="the-name"></a>
+
 ## The name / 名前の由来
 
 *Bushu* (部首, 「ぶしゅ」) is Japanese for a radical, the part of a kanji that a dictionary files it under. The sources for the word are in [The name, the roadmap and development](docs/guides/about.md).
@@ -630,6 +632,7 @@ pnpm docs:check     # typecheck and run the API and guide examples
 pnpm docs:site      # build the demo, docs and local search index
 pnpm site           # build the demo into site/, as the Pages workflow publishes it
 pnpm test:readme    # type-check and run every example in this README against the built package
+pnpm test:usage     # build and run every way of using the package, as npm packs it
 pnpm screenshots:readme   # build the demo and retake the pictures in docs/images
 pnpm data           # make the data again from EDRDG's files and Kanji alive's (needs the network)
 ```
