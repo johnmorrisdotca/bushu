@@ -13,6 +13,11 @@ All notable changes to this project are written here. The format follows
 - Guides for a plain page, an iframe, Vite and webpack, React, Vue, Svelte and Angular, and TypeScript and Node, in English and Japanese. Every example in them is built and run.
   素のページ、iframe、Vite と webpack、React・Vue・Svelte・Angular、TypeScript と Node のガイドを、英語と日本語で追加しました。載せた例はすべてビルドして動作を確認しています。
 
+### Changed
+
+- The site has a site map, so search engines can find every page.
+  サイトマップを追加し、検索エンジンがすべてのページを見つけられるようにしました。
+
 ### Fixed
 
 - The demo's code for こざとへん (阡) now selects it, not おおざと, which has the same shape.

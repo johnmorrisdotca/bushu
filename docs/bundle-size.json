@@ -3,51 +3,51 @@
   "entries": {
     ".": {
       "minified": 1864,
-      "gzip": 943
+      "gzip": 944
     },
     "./radkfile": {
       "minified": 164646,
       "gzip": 60013
     },
     "./names": {
-      "minified": 23661,
-      "gzip": 5663
+      "minified": 23571,
+      "gzip": 5644
     },
     "./strokes": {
-      "minified": 38962,
-      "gzip": 17090
+      "minified": 38932,
+      "gzip": 17066
     },
     "./tags": {
-      "minified": 33418,
-      "gzip": 8890
+      "minified": 33328,
+      "gzip": 8876
     },
     "./picker": {
-      "minified": 17886,
-      "gzip": 6083,
+      "minified": 17651,
+      "gzip": 5916,
       "chunks": {
-        "count": 4,
-        "minified": 227469,
-        "gzip": 82949,
+        "count": 5,
+        "minified": 228390,
+        "gzip": 83403,
         "largestGzip": 60013
       }
     },
     "./element": {
-      "minified": 23261,
-      "gzip": 7792,
+      "minified": 23251,
+      "gzip": 7676,
       "chunks": {
-        "count": 5,
-        "minified": 228208,
-        "gzip": 83426,
+        "count": 6,
+        "minified": 229129,
+        "gzip": 83861,
         "largestGzip": 60053
       }
     },
     "./element/define": {
-      "minified": 23266,
-      "gzip": 7796,
+      "minified": 23256,
+      "gzip": 7681,
       "chunks": {
-        "count": 5,
-        "minified": 228208,
-        "gzip": 83426,
+        "count": 6,
+        "minified": 229129,
+        "gzip": 83861,
         "largestGzip": 60053
       }
     }
