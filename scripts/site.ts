@@ -15,7 +15,6 @@ import {
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
-import { API_CSS, apiPage } from "./api.ts";
 import { type PackageJson, publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "bushu";
@@ -58,7 +57,6 @@ const head = `${familyHead({
     "Choose the parts you can see, and find the kanji. The multi-radical lookup, in a small open-source package.",
 })}
     ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")) as PackageJson, { alt: ALT })}
-    <link rel="icon" href="${ICON}" />
     <link rel="icon" href="${ICON}" />`;
 const parts = {
   header: familyHeader({ id, links }),
@@ -115,23 +113,6 @@ await build({
   minify: true,
   logLevel: "silent",
 });
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync(
-  "site/api.html",
-  apiPage({
-    id,
-    name: "Bushu",
-    icon: ICON,
-    header: headerOf(
-      "API reference",
-      "API リファレンス（英語）",
-      "Every export of the Bushu package, with its signature and its documentation.",
-      "Bushu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-    ),
-    credits,
-  }),
-);
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
