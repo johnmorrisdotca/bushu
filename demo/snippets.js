@@ -13,12 +13,13 @@ export const USUAL = { parts: ["日", "月"], size: 480, lang: "en" };
 /** The height a frame needs for the chosen parts, the matches, the kanji's card, the grid and the credit. */
 export const frameHeight = (size) => (size < 480 ? 1000 : 940);
 
-/** The parts as the shapes people see (氵 for the 汁 the file keys it by). */
-export const shapesOf = (parts) => parts.map(radicalForm).join(" ");
+/** The parts as the shapes people see (氵 for the 汁 the file keys it by). こざとへん keeps its key, 阡: its shape, 阝, is おおざと's too. */
+const written = (part) => (part === "阡" ? part : radicalForm(part));
+export const shapesOf = (parts) => parts.map(written).join(" ");
 
 /** The embed page's address for the choice; `base` is empty for the page's own copy. */
 export function embedAddress({ parts, size, lang }, base = SITE) {
-  const asked = parts.length > 0 ? `parts=${encodeURIComponent(parts.map(radicalForm).join(""))}&` : "";
+  const asked = parts.length > 0 ? `parts=${encodeURIComponent(parts.map(written).join(""))}&` : "";
   return `${base}embed/?${asked}size=${SIZE_NAMES[size]}&lang=${lang}`;
 }
 

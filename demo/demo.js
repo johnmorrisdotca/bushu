@@ -26,7 +26,7 @@ const WORDS = {
     moreText:
       "The picker above is the package itself: the lookup, the data and the words. Each line below is all it takes.",
     tagTitle: "As a tag",
-    tagText: "The same picker in one element, with no framework: 氵 and 日 chosen, in Japanese, thirty kanji at most.",
+    tagText: "The same picker in one element, with no framework: 氵 and 日 chosen, in Japanese, forty kanji at most.",
     foot: "The radicals and their kanji are RADKFILE, the strokes are KANJIDIC2 (both EDRDG, CC BY-SA 4.0), and the school names are Kanji alive (CC BY 4.0). Your choices stay on this device.",
   },
   ja: {
@@ -59,7 +59,7 @@ const KEY = "bushu.page";
 const params = new URLSearchParams(location.search);
 const read = () => {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    return { ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
   } catch {
     return {};
   }
@@ -88,7 +88,8 @@ const settings = {
       ? kept.limit
       : 120,
 };
-let chosen = params.has("parts") ? [...params.get("parts")].filter((one) => one.trim() !== "") : (kept.chosen ?? []);
+const keptParts = Array.isArray(kept.chosen) ? kept.chosen.filter((part) => typeof part === "string") : [];
+let chosen = params.has("parts") ? [...params.get("parts")].filter((one) => one.trim() !== "") : keptParts;
 const kanji = params.get("kanji") ?? null;
 
 const language = familyLanguage({

@@ -19,6 +19,17 @@ test("Put it in your page follows the parts chosen on the page, in either langua
   expect(errors).toEqual([]);
 });
 
+test("the code names こざとへん by its key, because its shape is おおざと's too", async ({ page }) => {
+  const errors = await open(page, "?lang=en&help=off&parts=");
+  await tile(page, "阡").click();
+  const panel = page.locator("#embed-panel");
+  await expect(panel.locator("pre").first()).toContainText('parts="阡"');
+  await expect(panel.locator(`bushu-picker .bp-chip[data-radical="阡"]`)).toBeVisible();
+  await panel.getByRole("tab", { name: "iframe" }).click();
+  await expect(panel.locator("pre").first()).toContainText(`parts=${encodeURIComponent("阡")}`);
+  expect(errors).toEqual([]);
+});
+
 for (const width of [320, 480, 640]) {
   test(`the frame the code names, ${width} px wide, shows the whole picker and its credit`, async ({ page }) => {
     await open(page, "?lang=en&help=off");

@@ -76,7 +76,7 @@ const options = [
     "lang",
     "choice",
     ["Language", "Controls and spoken kanji."],
-    ["読み上げる言語", "操作ボタンと漢字の読み上げに使います。"],
+    ["言語", "操作ボタンと漢字の読み上げに使います。"],
     { choices: ["en", "ja", "fr"] },
   ),
   row(

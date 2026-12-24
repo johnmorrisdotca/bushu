@@ -13,6 +13,29 @@ All notable changes to this project are written here. The format follows
 - Guides for a plain page, an iframe, Vite and webpack, React, Vue, Svelte and Angular, and TypeScript and Node, in English and Japanese. Every example in them is built and run.
   素のページ、iframe、Vite と webpack、React・Vue・Svelte・Angular、TypeScript と Node のガイドを、英語と日本語で追加しました。載せた例はすべてビルドして動作を確認しています。
 
+### Fixed
+
+- The demo's code for こざとへん (阡) now selects it, not おおざと, which has the same shape.
+  デモで こざとへん（阡）を選んだとき、コピーするコードが同じ形の おおざと にならないようになりました。
+- The tag follows `data-theme` on the page, and `theme="light"` stays light on a dark page or device.
+  タグがページの `data-theme` に従い、`theme="light"` は暗いページや端末でも明るいままになります。
+- `mountBushu` inside a shadow root now has its style, and `ensureBushuStyle` also takes a shadow root.
+  シャドウルートの中の `mountBushu` にもスタイルが付き、`ensureBushuStyle` にシャドウルートも渡せます。
+- Properties set on the tag before it is registered are no longer lost.
+  タグの登録前に設定したプロパティが失われないようになりました。
+- The picker leaves a label and role you gave its element, and `destroy` removes only its own.
+  要素に付けたラベルと role を上書きせず、`destroy` は選択画面が付けたものだけを外します。
+- Keyboard focus stays in the picker when a chosen part is taken away.
+  選んだ部品をはずしても、キーボードのフォーカスが選択画面の中に残ります。
+- The position of the enclosing radicals, such as もんがまえ, is now かまえ instead of the radical's own name.
+  もんがまえ などの部首の位置が、部首名ではなく「かまえ」になりました。
+- An empty kanji closes the card instead of saying that nothing is missing from the index.
+  空の漢字を指定すると、「索引にありません」と表示せずにカードを閉じます。
+- An unknown `language` shows English instead of throwing an error.
+  対応していない `language` を指定しても、エラーにならず英語で表示します。
+- The demo's embed page accepts ｜ in `parts`, and saved settings it cannot read no longer stop the page.
+  埋め込みページの `parts` で ｜ が使えるようになり、読めない保存設定があってもページが動きます。
+
 ## [1.5.0] - 2026-12-23
 
 ### Added
