@@ -11,7 +11,7 @@ const SIZE_NAMES = { 320: "small", 480: "medium", 640: "large" };
 export const USUAL = { parts: ["日", "月"], size: 480, lang: "en" };
 
 /** The height a frame needs for the chosen parts, the matches, the kanji's card, the grid and the credit. */
-export const frameHeight = (size) => (size < 480 ? 960 : 900);
+export const frameHeight = (size) => (size < 480 ? 1000 : 940);
 
 /** The parts as the shapes people see (氵 for the 汁 the file keys it by). */
 export const shapesOf = (parts) => parts.map(radicalForm).join(" ");
@@ -104,23 +104,21 @@ onBeforeUnmount(() => {
 
 <div bind:this={box} style="${boxStyle(size)}"></div>`;
   if (kind === "angular")
-    return `import { afterNextRender, Component, type ElementRef, type OnDestroy, viewChild } from "@angular/core";
+    return `import { type AfterViewInit, Component, ElementRef, type OnDestroy, ViewChild } from "@angular/core";
 ${imported}
 
 @Component({
   selector: "app-picker",
   template: \`<div #box style="${boxStyle(size)}"></div>\`,
 })
-export class PickerComponent implements OnDestroy {
-  private readonly box = viewChild.required<ElementRef<HTMLDivElement>>("box");
+export class PickerComponent implements AfterViewInit, OnDestroy {
+  @ViewChild("box") box!: ElementRef<HTMLDivElement>;
   private mounted?: ReturnType<typeof mountBushu>;
   private gone = false;
 
-  constructor() {
-    afterNextRender(async () => {
-      const data = await loadBushuData();
-      if (!this.gone) this.mounted = mountBushu(this.box().nativeElement, ${options});
-    });
+  async ngAfterViewInit() {
+    const data = await loadBushuData();
+    if (!this.gone) this.mounted = mountBushu(this.box.nativeElement, ${options});
   }
 
   ngOnDestroy() {
