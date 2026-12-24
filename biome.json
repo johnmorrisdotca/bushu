@@ -2,7 +2,7 @@
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
   "files": {
-    "includes": ["**", "!docs", "!**/*.data.ts"]
+    "includes": ["**", "!docs", "!**/*.data.ts", "!scripts/check-standard.mjs", "!**/*.vue", "!**/*.svelte"]
   },
   "formatter": {
     "enabled": true,

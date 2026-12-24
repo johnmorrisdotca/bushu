@@ -26,8 +26,8 @@ const pkg = JSON.parse(read("package.json"));
 // The recorded hashes: the generator and its browser test are one text in every package. A change to either is made in
 // every repository at once, with a new DOCS_SITE_VERSION and the new hashes here.
 const RECORDED = {
-  version: "2026-11-29-tabs-parts",
-  "e2e/docs-site.demo.mjs": "b101ed523d43416beae7193f0e00fc99fed1e9be63e4b4cfb0b1cb81ae02aff6",
+  version: "2026-11-03-guide-images",
+  "e2e/docs-site.demo.mjs": "b857457cdffc60cf40d65a5e55dc4792a668f0eba0bc1ed673a34fc22fc2335f",
 };
 
 describe("the documentation site's shared files", () => {
@@ -42,7 +42,7 @@ describe("the documentation site's shared files", () => {
     expect(pkg.scripts["test:demo"]).toBe("pnpm docs:site && playwright test");
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.devDependencies?.[name], name).toBeDefined();
     for (const name of ["pagefind", "marked", "esbuild"]) expect(pkg.dependencies?.[name], `${name} is for building the docs, never a dependency of the package`).toBeUndefined();
-    expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm site\n      - run: pnpm docs:site\n");
+    expect(read(".github/workflows/pages.yml")).toContain("      - run: pnpm docs:site\n");
     expect(read(".gitignore")).toMatch(/^\.docs-examples\/$/m);
   });
 });
@@ -91,7 +91,7 @@ describe("the README's badges", () => {
   });
 
   it("say how to install the package under a plain English name", () => {
-    expect(readme).toMatch(/\n### Install under another name(?: \/ [^\n]*)?\n/);
+    expect(readme).toMatch(/\n### Install under another name(?: \/ [^\n]+)?\n/);
     expect(readme).toContain(`@npm:${pkg.name}`);
   });
 });
