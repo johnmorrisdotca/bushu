@@ -1,5 +1,5 @@
 /**
- * THE STROKE COUNT OF EVERY KANJI IN THE RADICAL INDEX, from KANJIDIC2. Written by `scripts/build-data.mjs`, never edited by
+ * THE STROKE COUNT OF EVERY KANJI IN THE RADICAL INDEX, from KANJIDIC2. Written by `scripts/build-data.ts`, never edited by
  * hand; the monthly refresh (.github/workflows/radkfile-refresh.yml) runs the script again.
  *
  * KANJIDIC2 is the property of the Electronic Dictionary Research and Development Group (EDRDG), used under the Creative
@@ -22,7 +22,7 @@ export const KANJI_STROKES: {
   /** Stroke count to the kanji with that many, in code point order. */
   byStrokes: Readonly<Record<string, string>>;
 } = {
-  source: { name: "KANJIDIC2", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz", fileVersion: "4", databaseVersion: "2026-339", fileDate: "2026-12-05", sha256: "63cab0caef3569a4e1721f2ab8987b38aa099030ebccafeab2d0c7f4deb2c8a9", retrieved: "2026-12-05" },
+  source: { name: "KANJIDIC2", url: "http://www.edrdg.org/kanjidic/kanjidic2.xml.gz", fileVersion: "4", databaseVersion: "2026-358", fileDate: "2026-12-24", sha256: "9c40394cb73c981da42d4a0462c967dd60d79a165822d33d414ffc210acb92d1", retrieved: "2026-12-24" },
   byStrokes: {
     "1": "一丶丿乙亅",
     "2": "丁七乂乃九了二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又",

@@ -39,7 +39,7 @@ What the Group's conditions ask, and where this package does it:
 | --- | --- | --- | --- | --- |
 | RADKFILE | http://ftp.edrdg.org/pub/Nihongo/radkfile.gz | October 2013 (last line of its header) | `20baf276a98173466c29c373668e044719809f510487695fe40abfd0269a004e` | 2026-10-01 |
 | KRADFILE | http://ftp.edrdg.org/pub/Nihongo/kradfile.gz | March 2023 (last line of its header) | `0c5487c1de77e36ffb5bde652f469f2de9c52efc8320137c115506f3500e9c5f` | 2026-10-01 |
-| KANJIDIC2 | http://www.edrdg.org/kanjidic/kanjidic2.xml.gz | file version 4, database version 2026-339, created 2026-12-05 | `63cab0caef3569a4e1721f2ab8987b38aa099030ebccafeab2d0c7f4deb2c8a9` | 2026-12-05 |
+| KANJIDIC2 | http://www.edrdg.org/kanjidic/kanjidic2.xml.gz | file version 4, database version 2026-358, created 2026-12-24 | `9c40394cb73c981da42d4a0462c967dd60d79a165822d33d414ffc210acb92d1` | 2026-12-24 |
 
 RADKFILE and KRADFILE say the same thing from two sides, radical by radical and kanji by kanji. The build checks that they agree on every one of the 6,355
 kanji and refuses to write anything if they do not.

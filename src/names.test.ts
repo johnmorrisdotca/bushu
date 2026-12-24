@@ -77,6 +77,20 @@ describe("what a Japanese school calls a radical", () => {
     ).toEqual([]);
   });
 
+  it("gives a position as the kind of place, never as the radical's own name", () => {
+    const positions = new Set(Object.values(RADICAL_NAMES.names).map((entry) => entry.position));
+    expect([...positions].filter(Boolean).sort()).toEqual([
+      "あし",
+      "かまえ",
+      "かんむり",
+      "たれ",
+      "つくり",
+      "にょう",
+      "へん",
+    ]);
+    expect(radicalNameEntry("門")?.position).toBe("かまえ");
+  });
+
   it("says where the names came from", () => {
     expect(RADICAL_NAMES.source.name).toBe("Kanji alive");
     expect(RADICAL_NAMES.source.licence).toBe("CC BY 4.0");

@@ -133,8 +133,8 @@ const rows: Row[] = names.map((row, index) => {
     meaning: meaning ?? "",
     reading: reading ?? "",
     romaji: romaji ?? "",
-    // "かまえ, くにがまえ" names the family and the member; the member is the position.
-    position: positionJ ? (positionJ.split(",").pop()?.trim() ?? null) : null,
+    // "かまえ, くにがまえ" is the position and then the name of this one.
+    position: positionJ ? (positionJ.split(",")[0]?.trim() ?? null) : null,
     kangxi,
   };
 });

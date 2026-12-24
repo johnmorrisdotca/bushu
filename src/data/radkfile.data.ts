@@ -1,7 +1,7 @@
 import type { Radical } from "../types.ts";
 
 /**
- * THE RADICALS AND THEIR KANJI, from RADKFILE. Written by `scripts/build-data.mjs`, never edited by hand; the monthly
+ * THE RADICALS AND THEIR KANJI, from RADKFILE. Written by `scripts/build-data.ts`, never edited by hand; the monthly
  * refresh (.github/workflows/radkfile-refresh.yml) runs the script again.
  *
  * RADKFILE and KRADFILE are the property of the Electronic Dictionary Research and Development Group (EDRDG), used under
