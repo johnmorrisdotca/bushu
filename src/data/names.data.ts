@@ -189,7 +189,7 @@ export const RADICAL_NAMES: {
     "血": { name: "ち", romaji: "chi", meaning: "blood", position: null, kangxi: 143 },
     "行": { name: "ぎょうがまえ", romaji: "gyougamae", meaning: "to go", position: "かまえ", kangxi: 144 },
     "衣": { name: "ころも", romaji: "koromo", meaning: "clothing", position: null, kangxi: 145 },
-    "西": { name: "にし", romaji: "nishi", meaning: "cover", position: null, kangxi: 146 },
+    "西": { name: "にし", romaji: "nishi", meaning: "west", position: null, kangxi: 146 },
     "臣": { name: "しん", romaji: "shin", meaning: "retainer", position: null, kangxi: 131 },
     "見": { name: "みる", romaji: "miru", meaning: "to see", position: null, kangxi: 147 },
     "角": { name: "つの", romaji: "tsuno", meaning: "horn", position: null, kangxi: 148 },

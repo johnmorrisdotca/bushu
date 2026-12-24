@@ -91,6 +91,10 @@ describe("what a Japanese school calls a radical", () => {
     expect(radicalNameEntry("門")?.position).toBe("かまえ");
   });
 
+  it("gives 西 the meaning of its name, west", () => {
+    expect(radicalNameEntry("西")).toMatchObject({ name: "にし", meaning: "west" });
+  });
+
   it("says where the names came from", () => {
     expect(RADICAL_NAMES.source.name).toBe("Kanji alive");
     expect(RADICAL_NAMES.source.licence).toBe("CC BY 4.0");

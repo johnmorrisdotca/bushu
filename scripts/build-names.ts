@@ -159,7 +159,13 @@ for (const { radical } of RADKFILE.radicals) {
   if (row === null) unnamed.push(radical);
   else {
     const meanings = row.meaning.split(",").map((meaning) => meaning.trim());
-    const meaning = radical === "母" ? meanings.find((gloss) => gloss === "mother") : meanings[0];
+    // The first meaning, except where another one is the meaning of the name shown.
+    const wanted =
+      new Map([
+        ["母", "mother"],
+        ["西", "west"],
+      ]).get(radical) ?? meanings[0];
+    const meaning = meanings.find((gloss) => gloss === wanted);
     if (meaning === undefined) throw new Error(`Kanji alive has no matching gloss for ${radical}`);
     named[radical] = {
       name: row.reading,
