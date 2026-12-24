@@ -23,6 +23,9 @@ export const BUSHU_STYLE = `
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .bushu { --bp-ink: #ece8dc; --bp-muted: #a09d93; --bp-rule: #3a3d38; --bp-surface: #1d201e; --bp-chosen: #6fcf97; --bp-chosen-ink: #14211a; --bp-accent: #ff8a6b; }
 }
+@media (prefers-color-scheme: dark) {
+  :host .bushu { --bp-ink: #ece8dc; --bp-muted: #a09d93; --bp-rule: #3a3d38; --bp-surface: #1d201e; --bp-chosen: #6fcf97; --bp-chosen-ink: #14211a; --bp-accent: #ff8a6b; }
+}
 :root[data-theme="dark"] .bushu { --bp-ink: #ece8dc; --bp-muted: #a09d93; --bp-rule: #3a3d38; --bp-surface: #1d201e; --bp-chosen: #6fcf97; --bp-chosen-ink: #14211a; --bp-accent: #ff8a6b; }
 .bushu *, .bushu *::before, .bushu *::after { box-sizing: border-box; }
 .bushu [hidden] { display: none !important; }

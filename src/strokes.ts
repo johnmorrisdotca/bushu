@@ -1,4 +1,5 @@
 import { KANJI_STROKES } from "./data/strokes.data.ts";
+import { fewestStrokesFirst } from "./radicals.ts";
 
 /**
  * THE STROKE COUNT OF A KANJI, from KANJIDIC2 (CC BY-SA 4.0, credit in NOTICE.md), for every kanji in the radical index: 6,355 of them,
@@ -15,7 +16,7 @@ const COUNTS: ReadonlyMap<string, number> = (() => {
 
 /** The strokes in a kanji, or null for a character the index does not hold.
  *
- * @param kanji - The kanji to look up, or the supplied kanji list where the signature requires an array.
+ * @param kanji - One kanji.
  * @returns The native kanji stroke count, or null when the character is absent from the index.
  * @example
  * ```ts
@@ -32,7 +33,7 @@ export function strokesOf(kanji: string): number | null {
  * The kanji with the fewest strokes first; kanji with the same count keep the order they were given in, and a character with no count goes last.
  * A new array: what was given is not changed.
  *
- * @param kanji - The kanji to look up, or the supplied kanji list where the signature requires an array.
+ * @param kanji - The kanji to put in order.
  * @returns The kanji with the fewest strokes first; kanji with the same count keep the order they were given in, and a character with no count goes last. A new array: what was given is not changed.
  * @example
  * ```ts
@@ -42,10 +43,5 @@ export function strokesOf(kanji: string): number | null {
  * ```
  */
 export function sortByStrokes(kanji: readonly string[]): string[] {
-  return kanji
-    .map((one, index) => ({ one, index, strokes: COUNTS.get(one) ?? Number.POSITIVE_INFINITY }))
-    .sort((left, right) =>
-      left.strokes === right.strokes ? left.index - right.index : left.strokes < right.strokes ? -1 : 1,
-    )
-    .map((row) => row.one);
+  return fewestStrokesFirst(kanji, strokesOf);
 }

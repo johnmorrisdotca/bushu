@@ -169,3 +169,11 @@ export function radicalsInKanji(radicals: readonly Radical[], kanji: string): Ra
       (left, right) => left.strokes - right.strokes || left.radical.codePointAt(0)! - right.radical.codePointAt(0)!,
     );
 }
+
+/** The kanji with the fewest strokes first, as a new array. The sort is stable, and a kanji with no count goes last. */
+export function fewestStrokesFirst(kanji: readonly string[], countOf: (kanji: string) => number | null): string[] {
+  return kanji
+    .map((one) => ({ one, strokes: countOf(one) ?? Number.MAX_SAFE_INTEGER }))
+    .sort((left, right) => left.strokes - right.strokes)
+    .map((row) => row.one);
+}

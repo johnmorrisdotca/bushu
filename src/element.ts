@@ -95,24 +95,27 @@ export class BushuPicker extends ElementBase {
       style.textContent =
         BUSHU_STYLE +
         palette("dark") +
-        `\n[data-bushu-embed][theme="light"].bushu {${light}}` +
-        `@media(prefers-color-scheme:dark){${palette("dark").replaceAll('[theme="dark"]', ':not([theme="light"]):not([theme="dark"])')}}`;
+        // The class twice, so that the element's own theme outranks the page's and the device's.
+        `\n[data-bushu-embed][theme="light"].bushu.bushu {${light}}`;
       target.append(style);
     }
     if (this.#mount !== null && this.hasAttribute("label")) {
       this.#labelBefore ??= { role: this.getAttribute("role"), label: this.getAttribute("aria-label") };
       this.setAttribute("role", "group");
       this.setAttribute("aria-label", this.getAttribute("label")!);
-    } else if (this.#labelBefore !== null) {
-      for (const [name, value] of [
-        ["role", this.#labelBefore.role],
-        ["aria-label", this.#labelBefore.label],
-      ]) {
-        if (value === null) this.removeAttribute(name!);
-        else this.setAttribute(name!, value!);
-      }
-      this.#labelBefore = null;
+    } else this.#unlabel();
+  }
+  /** Puts back the role and label the element had before its `label` attribute named it. */
+  #unlabel(): void {
+    if (this.#labelBefore === null) return;
+    for (const [name, value] of [
+      ["role", this.#labelBefore.role],
+      ["aria-label", this.#labelBefore.label],
+    ]) {
+      if (value === null) this.removeAttribute(name!);
+      else this.setAttribute(name!, value!);
     }
+    this.#labelBefore = null;
   }
   #mount: BushuMount | null = null;
   #revision = 0;
@@ -139,7 +142,22 @@ export class BushuPicker extends ElementBase {
     }
     if (this.isConnected) this.#frame();
   }
+  /** A property set before the tag was registered sits on the object and hides the class's accessor: take it off and set it again. */
+  #takeUpEarlyProperties(): void {
+    if (Object.hasOwn(this, "options")) {
+      const { options } = this;
+      delete (this as Partial<this>).options;
+      this.#options = options ?? {};
+    }
+    for (const name of ["parts", "kanji", "limit", "size", "width", "theme", "label"] as const) {
+      if (!Object.hasOwn(this, name)) continue;
+      const value = this[name];
+      delete (this as Partial<this>)[name];
+      this[name] = value;
+    }
+  }
   connectedCallback(): void {
+    this.#takeUpEarlyProperties();
     this.#frame();
     const revision = ++this.#revision;
     if (this.#mount !== null) return;
@@ -181,6 +199,7 @@ export class BushuPicker extends ElementBase {
   }
   disconnectedCallback(): void {
     ++this.#revision;
+    this.#unlabel();
     this.#mount?.destroy();
     this.#mount = null;
   }

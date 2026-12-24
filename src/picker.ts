@@ -1,5 +1,12 @@
 import { radicalForm, withCorrectedStrokes } from "./forms.ts";
-import { kanjiForRadicals, orderChosen, radicalGroups, radicalsInKanji, usableRadicals } from "./radicals.ts";
+import {
+  fewestStrokesFirst,
+  kanjiForRadicals,
+  orderChosen,
+  radicalGroups,
+  radicalsInKanji,
+  usableRadicals,
+} from "./radicals.ts";
 import { type BushuLanguage, bushuLanguageOf, bushuSay } from "./strings.ts";
 import { BUSHU_STYLE } from "./style.ts";
 import type { Radical } from "./types.ts";
@@ -11,8 +18,8 @@ import type { Radical } from "./types.ts";
  *
  * It is handed what it shows rather than finding it: the radicals (`@johnmorrisdotca/bushu/radkfile`), and if you want them, the Japanese
  * names (`radicalNameEntry` from `/names`) and the strokes of a kanji (`strokesOf` from `/strokes`), which put the matches in order. So a page loads
- * only the data it uses. `loadBushuData()` loads all three. The stand-ins are drawn as the shapes people see (汁 as 氵) and the two miscounted
- * radicals are filed under the right strokes, with nothing to ask for.
+ * only the data it uses. `loadBushuData()` loads all three. The stand-ins are drawn as the shapes people see (汁 as 氵) and the miscounted
+ * radical (舛) is filed under the right strokes, with nothing to ask for.
  *
  * What happens is told in events on the host (and to the callbacks given): `bushu-change` after each choice, with the parts chosen and how many kanji
  * match, and `bushu-pick` when a kanji is tapped, with the kanji and its parts. Everything a button does is also a method of the returned handle.
@@ -131,9 +138,9 @@ export type BushuMount = {
  */
 export const BUSHU_RESULT_LIMIT = 120;
 
-/** Puts the picker's style in the page once. Called by `mountBushu`; call it yourself to share one style with your own markup.
+/** Puts the picker's style in the page, or in a shadow root, once. Called by `mountBushu`; call it yourself to share one style with your own markup.
  *
- * @param document - The browser document whose head receives the native picker styles.
+ * @param target - The document whose head receives the picker's styles, or the shadow root that does.
  * @example
  * ```ts no-run
  * import { ensureBushuStyle } from "@johnmorrisdotca/bushu/picker";
@@ -142,12 +149,12 @@ export const BUSHU_RESULT_LIMIT = 120;
  * console.log(document.getElementById("bushu-style")!==null);
  * ```
  */
-export function ensureBushuStyle(document: Document = globalThis.document): void {
-  if (document.getElementById("bushu-style") !== null) return;
-  const style = document.createElement("style");
+export function ensureBushuStyle(target: Document | ShadowRoot = globalThis.document): void {
+  if (target.getElementById("bushu-style") !== null) return;
+  const style = ("head" in target ? target : target.ownerDocument).createElement("style");
   style.id = "bushu-style";
   style.textContent = BUSHU_STYLE;
-  document.head.append(style);
+  ("head" in target ? target.head : target).append(style);
 }
 
 type Made<K extends keyof HTMLElementTagNameMap> = HTMLElementTagNameMap[K];
@@ -170,10 +177,11 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, 
  * ```
  */
 export function mountBushu(host: HTMLElement, options: BushuMountOptions): BushuMount {
-  ensureBushuStyle(host.ownerDocument);
+  const scope = host.getRootNode();
+  ensureBushuStyle(scope.nodeType === 11 && "host" in scope ? (scope as ShadowRoot) : host.ownerDocument);
   const grid = withCorrectedStrokes(options.radicals);
   const known = new Set(grid.map((entry) => entry.radical));
-  // A part may be named by its key or by the shape people see (氵 for 汁); a key that is itself a shape wins (八 is a key, and the form of ハ).
+  // A part may be named by its key or by the shape people see (氵 for 汁); a key wins over another key's shape.
   const byShape = new Map<string, string>();
   for (const { radical } of grid)
     if (!known.has(radicalForm(radical)) && !byShape.has(radicalForm(radical)))
@@ -196,10 +204,11 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
   if (!languageSources.includes(page)) languageSources.push(page);
   const inheritedLanguage = () =>
     bushuLanguageOf(languageSources.find((element) => element.hasAttribute("lang"))?.getAttribute("lang"));
-  let languageOverride = options.language;
+  const supported = (asked: string | undefined) => (asked === undefined ? undefined : bushuLanguageOf(asked));
+  let languageOverride = supported(options.language);
   let language = languageOverride ?? inheritedLanguage();
   let chosen = orderedKeys(options.chosen ?? []);
-  let selected: string | null = options.kanji ?? null;
+  let selected: string | null = options.kanji || null;
   let matches: string[] = [];
   let destroyed = false;
   let copiedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -224,7 +233,16 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
   gridBox.setAttribute("role", "group");
   root.append(chosenBox, says, results, detail, gridBox);
   host.classList.add("bushu");
-  host.setAttribute("role", "group");
+  const hadRole = host.hasAttribute("role");
+  if (!hadRole) host.setAttribute("role", "group");
+  /** The label the picker wrote on the host. A label that says anything else is the host's own, and is left alone. */
+  let written: string | null = null;
+  function labelHost(): void {
+    const now = host.getAttribute("aria-label");
+    if (now !== null && now !== written) return;
+    written = say("pickerLabel");
+    host.setAttribute("aria-label", written);
+  }
   host.replaceChildren(root);
 
   const tiles = new Map<string, HTMLButtonElement>();
@@ -344,16 +362,23 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     detail.append(head, list);
   }
 
+  /** The chips and the card are drawn afresh, so a keyboard user's place among them goes to the control that took its place. */
+  function keepFocus(redraw: () => void): void {
+    const held = (host.getRootNode() as Document | ShadowRoot).activeElement as HTMLElement | null;
+    const inDetail = detail.contains(held);
+    const inChosen = chosenBox.contains(held);
+    redraw();
+    if (held === null || held.isConnected || !(inDetail || inChosen)) return;
+    const key = held.dataset.radical;
+    const again = inDetail
+      ? detail.querySelector<HTMLElement>(key === undefined ? ".bp-copy" : `.bp-part[data-radical="${key}"]`)
+      : (tiles.get(key ?? "") ?? gridBox.querySelector<HTMLElement>(".bp-tile:not(:disabled)"));
+    again?.focus({ preventScroll: true });
+  }
+
   function draw(): void {
     const all = kanjiForRadicals(grid, chosen);
-    const count = strokes;
-    matches =
-      count === undefined
-        ? all
-        : all
-            .map((kanji, index) => ({ kanji, index, n: count(kanji) ?? Infinity }))
-            .sort((left, right) => (left.n === right.n ? left.index - right.index : left.n < right.n ? -1 : 1))
-            .map((row) => row.kanji);
+    matches = strokes === undefined ? all : fewestStrokesFirst(all, strokes);
     const usable = usableRadicals(grid, chosen);
 
     chosenBox.setAttribute("aria-label", say("chosenLabel"));
@@ -401,7 +426,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
   }
 
   function changed(): void {
-    draw();
+    keepFocus(draw);
     const detailNow = eventDetail();
     options.onChange?.(detailNow);
     host.dispatchEvent(new CustomEvent("bushu-change", { detail: detailNow, bubbles: true, composed: true }));
@@ -432,12 +457,12 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       changed();
     },
     select(kanji) {
-      selected = kanji;
+      selected = kanji || null;
       for (const button of results.querySelectorAll<HTMLButtonElement>(".bp-kanji"))
         button.setAttribute("aria-pressed", String(button.dataset.kanji === selected));
       drawDetail();
       const detailNow = eventDetail();
-      if (kanji !== null) {
+      if (selected !== null) {
         options.onPick?.(detailNow);
         host.dispatchEvent(new CustomEvent("bushu-pick", { detail: detailNow, bubbles: true, composed: true }));
       }
@@ -446,9 +471,9 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     matches: () => [...matches],
     set(next) {
       if ("language" in next) {
-        languageOverride = next.language;
+        languageOverride = supported(next.language);
         language = languageOverride ?? inheritedLanguage();
-        host.setAttribute("aria-label", say("pickerLabel"));
+        labelHost();
       }
       if ("limit" in next) limit = resultLimit(next.limit);
       if ("names" in next) names = next.names;
@@ -467,7 +492,8 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       languageObserver?.disconnect();
       host.replaceChildren();
       host.classList.remove("bushu");
-      host.removeAttribute("role");
+      if (!hadRole) host.removeAttribute("role");
+      if (written !== null && host.getAttribute("aria-label") === written) host.removeAttribute("aria-label");
     },
   };
 
@@ -478,13 +504,12 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       : new Observer(() => {
           const next = languageOverride ?? inheritedLanguage();
           if (next === language) return;
-          const usesDefaultLabel = host.getAttribute("aria-label") === say("pickerLabel");
           language = next;
-          if (usesDefaultLabel) host.setAttribute("aria-label", say("pickerLabel"));
+          labelHost();
           buildGrid();
           draw();
         });
-  host.setAttribute("aria-label", say("pickerLabel"));
+  labelHost();
   buildGrid();
   draw();
   for (const element of languageSources) languageObserver?.observe(element, { attributeFilter: ["lang"] });

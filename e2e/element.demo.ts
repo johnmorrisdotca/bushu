@@ -98,3 +98,42 @@ test("attribute removal restores host settings and the picker follows inherited 
   await expect(picker.locator(".bp-chip")).toContainText("water");
   await expect(picker).toHaveAttribute("aria-label", "Find a kanji by its parts");
 });
+
+for (const device of ["light", "dark"] as const) {
+  test(`the tag follows the page's data-theme and its own theme on a ${device} device`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: device });
+    await bare(
+      page,
+      `<bushu-picker id="auto"></bushu-picker><bushu-picker id="light" theme="light"></bushu-picker><bushu-picker id="dark" theme="dark"></bushu-picker>`,
+    );
+    await expect(page.locator("#dark .bp-tile")).toHaveCount(253);
+    const inks = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll("bushu-picker")].map((one) =>
+          getComputedStyle(one).getPropertyValue("--bp-ink").trim() === "#ece8dc" ? "dark" : "light",
+        ),
+      );
+    expect(await inks()).toEqual([device, "light", "dark"]);
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate((value) => {
+        document.documentElement.dataset.theme = value;
+      }, theme);
+      expect(await inks()).toEqual([theme, "light", "dark"]);
+    }
+  });
+}
+
+test("a picker mounted in a shadow root is styled and follows a dark device", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await bare(page, `<div id="outer"></div>`);
+  await page.evaluate(async () => {
+    const root = document.getElementById("outer")!.attachShadow({ mode: "open" });
+    const host = document.createElement("div");
+    root.append(host);
+    const entry = "/dist/picker-entry.js";
+    const { loadBushuData, mountBushu } = await import(entry);
+    mountBushu(host, await loadBushuData());
+  });
+  await expect(page.locator("#outer .bp-tile").first()).toHaveCSS("width", "44px");
+  await expect(page.locator("#outer .bp-says")).toHaveCSS("color", "rgb(160, 157, 147)");
+});

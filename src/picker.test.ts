@@ -6,7 +6,7 @@ import { type BushuPicker, definePicker } from "./element.ts";
 import * as data from "./load.ts";
 import { radicalNameEntry } from "./names.ts";
 import { type BushuMountOptions, mountBushu } from "./picker.ts";
-import { BUSHU_STRINGS } from "./strings.ts";
+import { BUSHU_STRINGS, bushuSay } from "./strings.ts";
 import { strokesOf } from "./strokes.ts";
 import type { Radical } from "./types.ts";
 
@@ -118,7 +118,7 @@ describe("mountBushu", () => {
     picker.set({ language: "en" });
     expect(host.querySelector(".bp-layout")?.getAttribute("lang")).toBe("en");
     picker.set({ language: undefined });
-    expect(host.getAttribute("aria-label")).toBe(BUSHU_STRINGS.ja.pickerLabel);
+    expect(host.getAttribute("aria-label")).toBe("Dictionary");
     picker.destroy();
     expect(host.hasChildNodes()).toBe(false);
     expect(host.hasAttribute("role")).toBe(false);
@@ -248,5 +248,100 @@ describe("bushu-picker", () => {
     document.body.append(element);
     await vi.waitFor(() => expect(element.picker).not.toBeNull());
     expect(element.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it("keeps the label and role the host gave itself, and takes away only its own", () => {
+    const own = document.createElement("div");
+    own.setAttribute("aria-label", "Article dictionary");
+    own.setAttribute("role", "region");
+    const bare = document.createElement("div");
+    document.body.append(own, bare);
+    for (const host of [own, bare]) {
+      const mount = mountBushu(host, { radicals });
+      mount.set({ language: "ja" });
+      mount.destroy();
+    }
+    expect([own.getAttribute("role"), own.getAttribute("aria-label")]).toEqual(["region", "Article dictionary"]);
+    expect([bare.getAttribute("role"), bare.getAttribute("aria-label")]).toEqual([null, null]);
+  });
+
+  it("keeps keyboard focus in the picker when the control that had it goes away", () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    mountBushu(host, { radicals, chosen: ["月"], kanji: "明" });
+    const tileOf = (key: string) => host.querySelector(`.bp-tile[data-radical="${key}"]`);
+    const press = (selector: string) => {
+      const button = host.querySelector<HTMLButtonElement>(selector)!;
+      button.focus();
+      button.click();
+    };
+    press(`.bp-chip[data-radical="月"]`);
+    expect(document.activeElement).toBe(tileOf("月"));
+    press(`.bp-part[data-radical="日"]`);
+    expect(document.activeElement).toBe(host.querySelector(`.bp-part[data-radical="日"]`));
+    press(".bp-clear");
+    expect(document.activeElement).toBe(host.querySelector(".bp-tile:not(:disabled)"));
+  });
+
+  it("closes the card for an empty kanji", () => {
+    const host = document.createElement("div");
+    const picked = vi.fn();
+    const mount = mountBushu(host, { radicals, kanji: "", onPick: picked });
+    const empty = () => expect(host.querySelector(".bp-detail")?.textContent).toBe(BUSHU_STRINGS.en.detailEmpty);
+    empty();
+    mount.select("");
+    empty();
+    mount.select(undefined as unknown as null);
+    empty();
+    expect(picked).not.toHaveBeenCalled();
+  });
+
+  it("speaks English for a language it does not have", () => {
+    const host = document.createElement("div");
+    const mount = mountBushu(host, { radicals, language: "de" as "en" });
+    expect(host.getAttribute("aria-label")).toBe(BUSHU_STRINGS.en.pickerLabel);
+    mount.set({ language: "xx" as "en" });
+    expect(host.getAttribute("aria-label")).toBe(BUSHU_STRINGS.en.pickerLabel);
+    expect(bushuSay("de" as "en", "found", { n: 1 })).toBe("1 kanji holds all of these parts.");
+  });
+
+  it("puts its style inside the shadow root it is mounted in", () => {
+    const outer = document.createElement("div");
+    document.body.append(outer);
+    const root = outer.attachShadow({ mode: "open" });
+    const host = document.createElement("div");
+    root.append(host);
+    mountBushu(host, { radicals });
+    expect(root.getElementById("bushu-style")).not.toBeNull();
+  });
+
+  it("takes up properties set before its tag was registered, over the markup's attributes", async () => {
+    const element = document.createElement("early-picker") as BushuPicker;
+    element.setAttribute("parts", "月");
+    element.parts = "日";
+    element.kanji = "明";
+    element.limit = 1;
+    element.options = { radicals };
+    document.body.append(element);
+    definePicker("early-picker");
+    await vi.waitFor(() => expect(element.picker?.chosen()).toEqual(["日"]));
+    expect([element.getAttribute("parts"), element.getAttribute("kanji")]).toEqual(["日", "明"]);
+    expect(element.querySelectorAll(".bp-kanji")).toHaveLength(1);
+  });
+
+  it("gives a reconnected element with a label attribute its own words back when the label goes", async () => {
+    const element = document.createElement("bushu-picker") as BushuPicker;
+    element.label = "Article dictionary";
+    element.lang = "en";
+    element.options = { radicals };
+    document.body.append(element);
+    await vi.waitFor(() => expect(element.picker).not.toBeNull());
+    element.remove();
+    element.lang = "ja";
+    document.body.append(element);
+    await vi.waitFor(() => expect(element.picker).not.toBeNull());
+    expect(element.getAttribute("aria-label")).toBe("Article dictionary");
+    element.label = null;
+    expect(element.getAttribute("aria-label")).toBe(BUSHU_STRINGS.ja.pickerLabel);
   });
 });

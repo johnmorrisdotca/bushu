@@ -145,7 +145,7 @@ export function bushuLanguageOf(tag: string | null | undefined): BushuLanguage {
  * ```
  */
 export function bushuSay(language: BushuLanguage, key: string, values: Record<string, string | number> = {}): string {
-  const table = BUSHU_STRINGS[language];
+  const table = BUSHU_STRINGS[Object.hasOwn(BUSHU_STRINGS, language) ? language : "en"];
   const one = values.n === 1 && Object.hasOwn(table, `${key}One`) ? `${key}One` : key;
   const english = BUSHU_STRINGS.en;
   const line = Object.hasOwn(table, one) ? table[one]! : Object.hasOwn(english, one) ? english[one]! : key;
