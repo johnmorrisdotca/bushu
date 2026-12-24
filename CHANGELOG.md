@@ -6,6 +6,8 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-25
+
 ### Added
 
 - The demo has "Put it in your page" with the family's panel, a header naming the page and a credit line, and the embed page shows the data's sources.

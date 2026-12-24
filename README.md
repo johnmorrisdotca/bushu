@@ -653,9 +653,9 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A security problem is
 
 ## Changes / 変更履歴
 
-See [CHANGELOG.md](./CHANGELOG.md). The latest release is 1.5.0.
+See [CHANGELOG.md](./CHANGELOG.md). The latest release is 1.5.1.
 
-[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新のリリースは 1.5.0 です。
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。最新のリリースは 1.5.1 です。
 
 ## Licence / ライセンス
 
