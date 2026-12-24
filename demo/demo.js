@@ -8,8 +8,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
-    pitch:
-      "Find a kanji by the parts you can see in it. Choose parts from the grid, and every kanji that holds all of them appears, while the parts that could not help any more are dimmed.",
+    pitch: "Find a kanji by the parts you can see in it.",
     name: "Bushu (部首) is Japanese for radical: 部, a section, and 首, the head, the part a dictionary files a kanji under.",
     nameLink: "About the name",
     findTitle: "Find a kanji",
@@ -32,11 +31,10 @@ const WORDS = {
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "漢字の中に見える部品から、その漢字を探します。グリッドから部品を選ぶと、すべての部品を含む漢字が出て、それ以上役に立たない部品は薄くなります。",
+    pageApi: "API",
+    pitch: "漢字の中に見える部品から、その漢字を探します。",
     name: "「部首」は、辞書が漢字を分類するときの目印になる部分のことです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     findTitle: "漢字を探す",
     optionsTitle: "設定",
     order: "並び順",
@@ -119,6 +117,7 @@ const mount = mountBushu(host, {
   onChange: (detail) => {
     chosen = detail.chosen;
     keep();
+    name();
   },
 });
 
@@ -167,6 +166,11 @@ function render() {
   });
 }
 
+/** The parts chosen on the page, which the embed panel starts from. */
+function name() {
+  document.documentElement.dataset.chosen = chosen.join(" ");
+}
+
 function change(next) {
   Object.assign(settings, next);
   keep();
@@ -179,6 +183,7 @@ document.getElementById("kanji-input").addEventListener("input", (event) => {
 });
 
 render();
+name();
 if (kanji !== null) document.getElementById("kanji-input").value = kanji;
 host.dataset.ready = "true";
 

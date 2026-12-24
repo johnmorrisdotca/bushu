@@ -1,0 +1,45 @@
+import { expect, test } from "@playwright/test";
+
+import { language, open, picker, serve, tile } from "./demo.ts";
+
+test("Put it in your page follows the parts chosen on the page, in either language", async ({ page }) => {
+  const errors = await open(page, "?lang=en&help=off&parts=");
+  const code = page.locator("#embed-panel pre").first();
+  await tile(page, "木").click();
+  await expect(code).toContainText('parts="木"');
+  await expect(page.locator("#embed-panel bushu-picker")).toHaveAttribute("parts", "木");
+  await page.locator('#embed-size button[data-value="320"]').click();
+  await expect(code).toContainText('size="small"');
+  await expect(page.locator("#put-title")).toHaveText("Put it in your page");
+  await language(page, "ja");
+  await expect(page.locator("#put-title")).toHaveText("自分のページに入れる");
+  await expect(code).toContainText('lang="ja"');
+  await expect(picker(page).locator(`.bp-chip[data-radical="木"]`)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+for (const width of [320, 480, 640]) {
+  test(`the frame the code names, ${width} px wide, shows the whole picker and its credit`, async ({ page }) => {
+    await open(page, "?lang=en&help=off");
+    await page.locator(`#embed-size button[data-value="${width}"]`).click();
+    await page.locator("#embed-panel").getByRole("tab", { name: "iframe" }).click();
+    const code = (await page.locator("#embed-panel pre").first().textContent())!;
+    const height = Number(/height="(\d+)"/.exec(code)![1]);
+    const query = /embed\/\?([^"]*)"/.exec(code)![1]!.replaceAll("&amp;", "&");
+    await serve(page);
+    await page.setViewportSize({ width, height });
+    for (const lang of ["en", "ja"]) {
+      await page.goto(`/embed/?${query.replace("lang=en", `lang=${lang}`)}`);
+      await expect(page.locator("bushu-picker .bp-tile").first()).toBeVisible();
+      const credit = page.locator("kazoku-page-credits");
+      await expect(credit).toContainText("RADKFILE");
+      const box = (await page.locator("bushu-picker").boundingBox())!;
+      const line = (await credit.boundingBox())!;
+      const grid = (await page.locator("bushu-picker .bp-grid").boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(grid.y + grid.height).toBeLessThanOrEqual(line.y + 1);
+      expect(line.y + line.height).toBeLessThanOrEqual(height);
+    }
+  });
+}

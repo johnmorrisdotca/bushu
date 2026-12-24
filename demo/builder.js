@@ -20,7 +20,7 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
+    pageApi: "API",
     pitch: "部首と最初に表示する漢字を選び、プレビューを確認して、ページに埋め込むコードをコピーできます。",
     name: "「部首」は漢字を分類する部分です。",
     nameLink: "名前について",

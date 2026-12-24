@@ -1,8 +1,4 @@
 /* Bushu's own look, after family.css: the picker on the page's own colours, the options, and the lines of use. */
-:root {
-  --intro-room: 11rem;
-  --intro-room-wide: 6rem;
-}
 .setup {
   margin-top: 10px;
 }
@@ -70,9 +66,29 @@ section > h2 {
   }
 }
 
-/* Keep navigation width stable across languages. */
-header nav a[data-say="pageDocs"] {
-  inline-size: 8rem;
-  justify-content: center;
-  flex: none;
+/* The header keeps the same rows and height in both languages. */
+header .intro {
+  flex: 1 1 0;
+  min-height: 5.75rem;
+}
+header .name a {
+  white-space: nowrap;
+}
+@media (max-width: 1079px) {
+  header .intro {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 799px) {
+  header .intro {
+    min-height: 6.75rem;
+  }
+}
+@media (max-width: 480px) {
+  header .intro {
+    min-height: 8.25rem;
+  }
+  header nav a {
+    padding: 0 2px;
+  }
 }

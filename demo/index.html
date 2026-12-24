@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="bushu.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <section class="setup" aria-labelledby="find-title">
+        <h2 id="find-title" data-say="findTitle">Find a kanji</h2>
+        <div id="picker" data-testid="picker" data-help-en="Tap the parts you can see in the kanji, in any order. The kanji that hold all of them appear, and the parts that could not narrow them further are dimmed. Tap a chosen part to take it away." data-help-ja="漢字の中に見える部品を、順番は問わず選びます。選んだ部品をすべて含む漢字が出て、それ以上絞れない部品は薄くなります。選んだ部品をもう一度押すと、はずれます。" data-help-after></div>
+      </section>
+      <section class="settings" aria-labelledby="options-title">
+        <h2 id="options-title" data-say="optionsTitle">Options</h2>
+        <div class="setup fam-row" data-help-en="Put the matches with the fewest strokes first, as a reader looks for them, or leave them in the dictionary's own order." data-help-ja="一致した漢字を、探すときに見やすい画数の少ない順に並べるか、辞書そのままの順にします。"><span class="fam-label" data-say="order">Order</span><fieldset class="fam-seg" data-say-label="order" id="order" data-testid="order"></fieldset></div>
+        <div class="setup fam-row" data-help-en="Show each radical's name beside it once chosen: the English meaning, or in Japanese the name a school teaches, such as さんずい." data-help-ja="選んだ部品の名前を表示します。英語では意味、日本語では学校で習う名前（さんずいなど）です。"><span class="fam-label" data-say="names">Names</span><fieldset class="fam-seg" data-say-label="names" id="names" data-testid="names"></fieldset></div>
+        <div class="setup fam-row" data-help-en="How many matches are drawn at once. Past that the picker says to choose another part." data-help-ja="一度に表示する漢字の数です。それを超えると、部品を足すよう案内します。"><span class="fam-label" data-say="limit">Most shown</span><fieldset class="fam-seg" data-say-label="limit" id="limit" data-testid="limit"></fieldset></div>
+        <div class="setup fam-row" data-help-en="Type a kanji to see the parts it is made of, without choosing anything." data-help-ja="漢字をひとつ入力すると、その漢字を作っている部品が見られます。"><label class="fam-label" for="kanji-input" data-say="kanji">Parts of a kanji</label><input class="fam-field kanji-input" id="kanji-input" data-testid="kanji-input" type="text" inputmode="text" maxlength="2" autocomplete="off" lang="ja" data-say-placeholder="kanjiPlaceholder" /></div>
+        <p class="fam-fine" data-say="keep">Your parts and these options stay on this device.</p>
+      </section>
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle">Using it</h2>
+        <p data-say="moreText">The picker above is the package itself: the lookup, the data and the words. Each line below is all it takes.</p>
+        <ul class="uses">
+          <li><code>import { kanjiForRadicals, usableRadicals } from "@johnmorrisdotca/bushu";</code></li>
+          <li><code>import { RADKFILE } from "@johnmorrisdotca/bushu/radkfile";  // 253 radicals, 6,355 kanji</code></li>
+          <li><code>kanjiForRadicals(RADKFILE.radicals, ["日", "月"])  // ["厭", "臆", …, "明", …]: kanji with both parts</code></li>
+          <li><code>usableRadicals(RADKFILE.radicals, ["日", "月"])  // the parts that can still narrow them; dim the rest</code></li>
+          <li><code>radicalForm("汁")  // "氵": RADKFILE keys a shape by a kanji that holds it; this is the shape people see</code></li>
+          <li><code>radicalName("汁")  // "さんずい", from "@johnmorrisdotca/bushu/names"</code></li>
+          <li><code>mountBushu(element, { ...(await loadBushuData()), language: "ja" })  // the picker above, in any page</code></li>
+          <li><code>&lt;bushu-picker lang="ja" parts="氵 日"&gt;&lt;/bushu-picker&gt;</code></li>
+        </ul>
+      </section>
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle">As a tag</h2>
+        <p data-say="tagText">The same picker in one element, with no framework: 氵 and 日 chosen, in Japanese, thirty kanji at most.</p>
+        <bushu-picker id="tag" data-testid="tag" parts="氵 日" lang="ja" limit="40"></bushu-picker>
+      </section>
+      <!-- family:unreviewed -->
+      <section class="fam-panel card" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose the parts to start with, then take the code for your page.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
+          <div slot="options" class="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label">Size</span>
+              <fieldset class="fam-seg" id="embed-size" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="320">320</button>
+                <button type="button" data-value="480">480</button>
+                <button type="button" data-value="640">640</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="dist/element-define.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="embed-panel.js"></script>
+  </body>
+</html>

@@ -37,6 +37,12 @@ export function listen(page: Page) {
   return errors;
 }
 
+/** Choose the language with the header's picker. */
+export async function language(page: Page, code: "en" | "ja") {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`header kazoku-language-picker button[data-v="${code}"]`).click();
+}
+
 export const at = (id: string) => `[data-testid="${id}"]`;
 export const picker = (page: Page) => page.locator(at("picker"));
 export const tile = (page: Page, key: string) => page.locator(`${at("picker")} .bp-tile[data-radical="${key}"]`);

@@ -6,6 +6,13 @@ All notable changes to this project are written here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The demo has "Put it in your page" with the family's panel, a header naming the page and a credit line, and the embed page shows the data's sources.
+  デモに「自分のページに入れる」、ページ名が分かる見出し、クレジットの行を追加しました。埋め込み用のページにもデータの出典を表示します。
+- Guides for a plain page, an iframe, Vite and webpack, React, Vue, Svelte and Angular, and TypeScript and Node, in English and Japanese. Every example in them is built and run.
+  素のページ、iframe、Vite と webpack、React・Vue・Svelte・Angular、TypeScript と Node のガイドを、英語と日本語で追加しました。載せた例はすべてビルドして動作を確認しています。
+
 ## [1.5.0] - 2026-12-23
 
 ### Added
