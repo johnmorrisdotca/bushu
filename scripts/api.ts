@@ -201,11 +201,15 @@ export function apiPage({
   id,
   name,
   icon,
+  header = "",
+  credits = "",
   api = apiBody(),
 }: {
   id: string;
   name: string;
   icon: string;
+  header?: string;
+  credits?: string;
   api?: ReturnType<typeof apiBody>;
 }) {
   return `<!doctype html>
@@ -219,12 +223,15 @@ export function apiPage({
   <body>
     <main>
       ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
+      ${header}
       ${api.html}
       ${familyUnreviewed({ id })}
+      ${credits}
       ${familyFooter({ id })}
     </main>
     <script>${FAMILY_SCRIPT}</script>
     <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>
     <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
   </body>
 </html>
