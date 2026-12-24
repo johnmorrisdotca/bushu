@@ -1,6 +1,7 @@
 // The demo's "Put it in your page": kazoku-ui's embed panel, filled with the parts to start from and the code.
 // The panel starts from the parts chosen on the page and follows them, named in <html data-chosen>.
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
+import { radicalForm } from "./dist/index.js";
 import { embedAddress, shapesOf, snippet, USUAL } from "./snippets.js";
 
 const WORDS = {
@@ -55,7 +56,7 @@ function refresh() {
   const starts = STARTS.some((one) => idOf(one) === idOf(parts)) ? STARTS : [...STARTS, parts];
   panel.items = starts.map((keys) => ({
     id: idOf(keys),
-    label: keys.length === 0 ? words.none : shapesOf(keys),
+    label: keys.length === 0 ? words.none : keys.map(radicalForm).join(" "),
   }));
   panel.value = idOf(parts);
   panel.openHref = embedAddress(at, "");

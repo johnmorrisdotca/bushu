@@ -24,4 +24,4 @@ picker.remove();
 
 Use `bushu-change` when parts change and `bushu-pick` when a kanji card opens. Both carry the chosen keys, total match count, open kanji and its parts. Use `bushu-load` to wait for `picker` and `bushu-error` to handle a failed load. Verify a frame message’s origin and source before accepting it. See the [full embed contract](../embeds.md).
 
-Lookup attributes override host options. Remove an attribute to restore the host setting or default. Set `parts=""` to explicitly clear the selection. Use `definePicker` from `/element` for a custom tag. Import `/element/define` for the standard tag.
+Lookup attributes override host options. Remove an attribute to restore the host setting or default. Set `parts=""` to explicitly clear the selection. In `parts`, `阝` selects おおざと (as in 邦). For こざとへん (as in 阡), write `阡`. Use `definePicker` from `/element` for a custom tag. Import `/element/define` for the standard tag.

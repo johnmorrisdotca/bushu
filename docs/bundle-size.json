@@ -10,43 +10,43 @@
       "gzip": 60013
     },
     "./names": {
-      "minified": 23571,
-      "gzip": 5644
+      "minified": 23570,
+      "gzip": 5645
     },
     "./strokes": {
       "minified": 38932,
       "gzip": 17066
     },
     "./tags": {
-      "minified": 33328,
-      "gzip": 8876
+      "minified": 33327,
+      "gzip": 8873
     },
     "./picker": {
-      "minified": 17723,
-      "gzip": 5930,
+      "minified": 17841,
+      "gzip": 5958,
       "chunks": {
         "count": 5,
-        "minified": 228390,
-        "gzip": 83403,
+        "minified": 228389,
+        "gzip": 83404,
         "largestGzip": 60013
       }
     },
     "./element": {
-      "minified": 23322,
-      "gzip": 7679,
+      "minified": 23441,
+      "gzip": 7703,
       "chunks": {
         "count": 6,
-        "minified": 229129,
+        "minified": 229128,
         "gzip": 83861,
         "largestGzip": 60053
       }
     },
     "./element/define": {
-      "minified": 23327,
-      "gzip": 7686,
+      "minified": 23446,
+      "gzip": 7709,
       "chunks": {
         "count": 6,
-        "minified": 229129,
+        "minified": 229128,
         "gzip": 83861,
         "largestGzip": 60053
       }

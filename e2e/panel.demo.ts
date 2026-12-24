@@ -25,6 +25,13 @@ test("the code names こざとへん by its key, because its shape is おおざ�
   const panel = page.locator("#embed-panel");
   await expect(panel.locator("pre").first()).toContainText('parts="阡"');
   await expect(panel.locator(`bushu-picker .bp-chip[data-radical="阡"]`)).toBeVisible();
+  const labels = () =>
+    page.evaluate(() =>
+      (document.getElementById("embed-panel") as HTMLElement & { items: { id: string; label: string }[] }).items.filter(
+        (item) => item.id === "阡",
+      ),
+    );
+  expect(await labels()).toEqual([{ id: "阡", label: "阝" }]);
   await panel.getByRole("tab", { name: "iframe" }).click();
   await expect(panel.locator("pre").first()).toContainText(`parts=${encodeURIComponent("阡")}`);
   expect(errors).toEqual([]);

@@ -20,7 +20,7 @@ picker.clear();
 picker.destroy();
 ```
 
-`toggle` and `remove` accept keys or supported forms. `toggle` can add a usable part or remove a chosen one. `select(null)` closes the kanji card. `set` updates language, limit, names, strokes or the full `chosen` array. Initial and replacement selections discard unknown or repeated keys and can produce zero matches. Pass custom radical data when mounting.
+`toggle` and `remove` accept keys or supported forms. `阝` selects おおざと (as in 邦). For こざとへん (as in 阡), write `阡`. `toggle` can add a usable part or remove a chosen one. `select(null)` closes the kanji card. `set` updates language, limit, names, strokes or the full `chosen` array. Initial and replacement selections discard unknown or repeated keys and can produce zero matches. Pass custom radical data when mounting.
 
 ## Results and lifecycle
 

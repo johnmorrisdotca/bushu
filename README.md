@@ -372,9 +372,9 @@ kanjiForRadicals(RADKFILE.radicals, [findRadicals("雨")[0]!]); // the kanji tha
 
 ## The picker / 選択画面
 
-`mountBushu(host, options)` from `@johnmorrisdotca/bushu/picker` draws the chosen parts, the matches, the card of a kanji and the grid by stroke count. The `<bushu-picker>` element takes `lang`, `parts`, `kanji`, `limit`, `size`, `width`, `theme` and `label`. Options, methods and events are in [The picker and its element](docs/guides/picker.md).
+`mountBushu(host, options)` from `@johnmorrisdotca/bushu/picker` draws the chosen parts, the matches, the card of a kanji and the grid by stroke count. The `<bushu-picker>` element takes `lang`, `parts`, `kanji`, `limit`, `size`, `width`, `theme` and `label`. Options, methods and events are in [The picker and its element](docs/guides/picker.md). In `parts` and `toggle`, `阝` selects おおざと (as in 邦). For こざとへん (as in 阡), write `阡`.
 
-`@johnmorrisdotca/bushu/picker` の `mountBushu(host, options)` は、選んだ部品、結果、漢字のカード、画数順の一覧を描きます。`<bushu-picker>` 要素には `lang`、`parts`、`kanji`、`limit`、`size`、`width`、`theme`、`label` を指定できます。オプション、メソッド、イベントは[選択画面と要素](docs/guides/ja/picker.md)にあります。
+`@johnmorrisdotca/bushu/picker` の `mountBushu(host, options)` は、選んだ部品、結果、漢字のカード、画数順の一覧を描きます。`<bushu-picker>` 要素には `lang`、`parts`、`kanji`、`limit`、`size`、`width`、`theme`、`label` を指定できます。オプション、メソッド、イベントは[選択画面と要素](docs/guides/ja/picker.md)にあります。`parts` と `toggle` では、`阝`を指定すると、おおざと（「邦」の阝）が選ばれます。こざとへん（「阡」の阝）を選ぶには、`阡`と指定してください。
 
 ## API
 
@@ -406,9 +406,9 @@ The calls to learn first are listed in [The data, limits and theming](docs/guide
 
 ## Theming / 見た目の設定
 
-The picker is coloured by custom properties on `.bushu`, follows the device's light or dark setting, and `data-theme` on `<html>` forces one. Every property and its two values are in [the reference](docs/guides/reference.md).
+The picker is coloured by custom properties on `.bushu`, follows the device's light or dark setting, and `data-theme` on `<html>` forces one. Every property and its two values are in [the reference](docs/guides/reference.md). A `<bushu-picker>` inside a shadow root does not see the page's `data-theme`: give it `theme`.
 
-選択画面の色は `.bushu` のカスタムプロパティで決まります。端末の明暗の設定に合わせ、`<html>` の `data-theme` でどちらかに固定できます。すべてのプロパティと2つの値は[リファレンス](docs/guides/ja/reference.md)にあります。
+選択画面の色は `.bushu` のカスタムプロパティで決まります。端末の明暗の設定に合わせ、`<html>` の `data-theme` でどちらかに固定できます。すべてのプロパティと2つの値は[リファレンス](docs/guides/ja/reference.md)にあります。シャドウルートの中の `<bushu-picker>` には、ページの `data-theme` が届きません。`theme` 属性を指定してください。
 
 ```css
 #find { --bp-chosen: #8a1c1c; --bp-chosen-ink: #fff; }

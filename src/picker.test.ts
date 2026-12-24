@@ -288,6 +288,42 @@ describe("bushu-picker", () => {
     expect(document.activeElement).toBe(host.querySelector(".bp-tile:not(:disabled)"));
   });
 
+  it("keeps focus on a chip that is drawn again by set or a change of language", async () => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const mount = mountBushu(host, { radicals, chosen: ["日", "月"] });
+    const chip = () => host.querySelector<HTMLButtonElement>(`.bp-chip[data-radical="日"]`)!;
+    chip().focus();
+    for (const change of [{ limit: 30 }, { language: "ja" }, { chosen: ["日"] }] as const) {
+      mount.set(change);
+      expect(document.activeElement).toBe(chip());
+    }
+    mount.set({ language: undefined });
+    host.lang = "fr";
+    await vi.waitFor(() => expect(chip().getAttribute("aria-label")).toContain("Retirer"));
+    expect(document.activeElement).toBe(chip());
+  });
+
+  it("leaves a role the host gave an element that already wears the class", () => {
+    const host = document.createElement("div");
+    host.className = "bushu";
+    host.setAttribute("role", "region");
+    document.body.append(host);
+    mountBushu(host, { radicals }).destroy();
+    expect(host.getAttribute("role")).toBe("region");
+    host.className = "bushu";
+    mountBushu(host, { radicals });
+    mountBushu(host, { radicals }).destroy();
+    expect(host.getAttribute("role")).toBe("region");
+  });
+
+  it("chooses and sets on a host that is not on the page yet", () => {
+    const mount = mountBushu(document.createElement("div"), { radicals });
+    mount.toggle("日");
+    mount.set({ limit: 5 });
+    expect(mount.chosen()).toEqual(["日"]);
+  });
+
   it("closes the card for an empty kanji", () => {
     const host = document.createElement("div");
     const picked = vi.fn();

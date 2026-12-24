@@ -11,7 +11,7 @@ All notable changes to this project are written here. The format follows
 - The demo has "Put it in your page" with the family's panel, a header naming the page and a credit line, and the embed page shows the data's sources.
   デモに「自分のページに入れる」、ページ名が分かる見出し、クレジットの行を追加しました。埋め込み用のページにもデータの出典を表示します。
 - Guides for a plain page, an iframe, Vite and webpack, React, Vue, Svelte and Angular, and TypeScript and Node, in English and Japanese. Every example in them is built and run.
-  素のページ、iframe、Vite と webpack、React・Vue・Svelte・Angular、TypeScript と Node のガイドを、英語と日本語で追加しました。載せた例はすべてビルドして動作を確認しています。
+  HTMLだけのページ、iframe、Vite と webpack、React・Vue・Svelte・Angular、TypeScript と Node のガイドを、英語と日本語で追加しました。載せた例はすべてビルドして動作を確認しています。
 
 ### Changed
 
@@ -21,9 +21,9 @@ All notable changes to this project are written here. The format follows
 ### Fixed
 
 - The demo's code for こざとへん (阡) now selects it, not おおざと, which has the same shape.
-  デモで こざとへん（阡）を選んだとき、コピーするコードが同じ形の おおざと にならないようになりました。
+  デモでこざとへん（阡）を選ぶと、コピー用のコードでもこざとへんが選ばれるようになりました。以前は同じ形のおおざとになっていました。
 - The tag follows `data-theme` on the page, and `theme="light"` stays light on a dark page or device.
-  タグがページの `data-theme` に従い、`theme="light"` は暗いページや端末でも明るいままになります。
+  タグがページの `data-theme` に従うようになりました。また、`theme="light"` は暗いページや端末でも明るいままになります。
 - `mountBushu` inside a shadow root now has its style, and `ensureBushuStyle` also takes a shadow root.
   シャドウルートの中の `mountBushu` にもスタイルが付き、`ensureBushuStyle` にシャドウルートも渡せます。
 - Properties set on the tag before it is registered are no longer lost.
@@ -33,13 +33,15 @@ All notable changes to this project are written here. The format follows
 - Keyboard focus stays in the picker when a chosen part is taken away.
   選んだ部品をはずしても、キーボードのフォーカスが選択画面の中に残ります。
 - The position of the enclosing radicals, such as もんがまえ, is now かまえ instead of the radical's own name.
-  もんがまえ などの部首の位置が、部首名ではなく「かまえ」になりました。
-- An empty kanji closes the card instead of saying that nothing is missing from the index.
-  空の漢字を指定すると、「索引にありません」と表示せずにカードを閉じます。
+  もんがまえ などの部首の「位置」が、それぞれの部首名ではなく「かまえ」になりました。
+- 西 now means "west", the meaning of its name にし, instead of "cover".
+  西 の意味が、読み「にし」に合わせて「cover」ではなく「west」になりました。
+- An empty kanji closes the card instead of showing a not-in-the-index message.
+  漢字に空文字を指定すると、「索引にありません」と表示せずにカードを閉じます。
 - An unknown `language` shows English instead of throwing an error.
   対応していない `language` を指定しても、エラーにならず英語で表示します。
 - The demo's embed page accepts ｜ in `parts`, and saved settings it cannot read no longer stop the page.
-  埋め込みページの `parts` で ｜ が使えるようになり、読めない保存設定があってもページが動きます。
+  埋め込みページの `parts` で ｜ が使えるようになり、読み込めない保存済みの設定があっても、ページが止まらなくなりました。
 
 ## [1.5.0] - 2026-12-23
 

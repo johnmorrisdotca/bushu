@@ -18,7 +18,9 @@ import { BUSHU_STYLE } from "./style.ts";
  *
  * Attributes (each is read again when it changes):
  *  - `lang`: `en`, `ja` or `fr`, or the page's.
- *  - `parts`: the parts chosen, as the shapes people see (氵) or RADKFILE keys, one character each, with or without spaces: `氵 日`. `kanji`: a kanji whose card is open.
+ *  - `parts`: the parts chosen, as the shapes people see (氵) or RADKFILE keys, one character each, with or without spaces: `氵 日`.
+ *    阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡.
+ *    `kanji`: a kanji whose card is open.
  *  - `limit`: the most matches drawn, 120 unless it says.
  *
  * It fires `bushu-change` and `bushu-pick` (see `mountBushu`), and has the methods `toggle(part)`, `clear()` and `select(kanji)`; `picker` is the
@@ -222,6 +224,7 @@ export class BushuPicker extends ElementBase {
     return this.#mount;
   }
 
+  /** Chooses a part, or takes it away (see `mountBushu`). 阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡. */
   toggle(part: string): void {
     this.#mount?.toggle(part);
   }
@@ -234,7 +237,7 @@ export class BushuPicker extends ElementBase {
     this.#mount?.select(kanji);
   }
 
-  /** The `parts` attribute, reflected. */
+  /** The `parts` attribute, reflected. 阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡. */
   get parts(): string | null {
     return this.getAttribute("parts");
   }

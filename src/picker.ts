@@ -84,7 +84,7 @@ export type BushuMountOptions = {
   language?: BushuLanguage;
   /** The most matches drawn at once; past it the picker says to choose another part. Default 120. */
   limit?: number;
-  /** Parts already chosen, by key or by shape; any the index does not have are dropped. */
+  /** Parts already chosen, by key or by shape; any the index does not have are dropped. 阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡. */
   chosen?: readonly string[];
   /** A kanji whose card is open. */
   kanji?: string;
@@ -110,9 +110,9 @@ export type BushuMountOptions = {
  * ```
  */
 export type BushuMount = {
-  /** Choose a part, by its RADKFILE key or by its shape (氵 for 汁), or take it away if it is chosen. A part that cannot narrow anything, or is not in the index, is left alone. */
+  /** Choose a part, by its RADKFILE key or by its shape (氵 for 汁), or take it away if it is chosen. A part that cannot narrow anything, or is not in the index, is left alone. 阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡. */
   toggle(radical: string): void;
-  /** Take a part away, by its key or its shape. */
+  /** Take a part away, by its key or its shape. 阝 selects おおざと (as in 邦). For こざとへん (as in 阡), write 阡. */
   remove(radical: string): void;
   /** Take every part away. */
   clear(): void;
@@ -233,7 +233,8 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
   gridBox.setAttribute("role", "group");
   root.append(chosenBox, says, results, detail, gridBox);
   // A host that already wears the class was left by an earlier mount, and so was its role.
-  const hadRole = host.hasAttribute("role") && !host.classList.contains("bushu");
+  const hadRole =
+    host.hasAttribute("role") && !(host.classList.contains("bushu") && host.getAttribute("role") === "group");
   host.classList.add("bushu");
   if (!hadRole) host.setAttribute("role", "group");
   /** A label that is none of the picker's own, in any language, is the host's, and is left alone. */
@@ -363,7 +364,8 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
 
   /** The chips and the card are drawn afresh, so a keyboard user's place among them goes to the control that took its place. */
   function keepFocus(redraw: () => void): void {
-    const held = (host.getRootNode() as Document | ShadowRoot).activeElement as HTMLElement | null;
+    // A host that is not on a page is its own root, and has no activeElement.
+    const held = ((host.getRootNode() as Partial<Document>).activeElement ?? null) as HTMLElement | null;
     const inDetail = detail.contains(held);
     const inChosen = chosenBox.contains(held);
     redraw();
@@ -371,7 +373,9 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
     const key = held.dataset.radical;
     const again = inDetail
       ? detail.querySelector<HTMLElement>(key === undefined ? ".bp-copy" : `.bp-part[data-radical="${key}"]`)
-      : (tiles.get(key ?? "") ?? gridBox.querySelector<HTMLElement>(".bp-tile:not(:disabled)"));
+      : (chosenBox.querySelector<HTMLElement>(key === undefined ? ".bp-clear" : `.bp-chip[data-radical="${key}"]`) ??
+        tiles.get(key ?? "") ??
+        gridBox.querySelector<HTMLElement>(".bp-tile:not(:disabled)"));
     again?.focus({ preventScroll: true });
   }
 
@@ -479,7 +483,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       if ("strokes" in next) strokes = next.strokes;
       if ("language" in next || "names" in next) buildGrid();
       const wanted = next.chosen === undefined ? chosen : orderedKeys(next.chosen);
-      if (wanted.length === chosen.length && wanted.every((key, index) => key === chosen[index])) draw();
+      if (wanted.length === chosen.length && wanted.every((key, index) => key === chosen[index])) keepFocus(draw);
       else {
         chosen = wanted;
         changed();
@@ -506,7 +510,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
           language = next;
           labelHost();
           buildGrid();
-          draw();
+          keepFocus(draw);
         });
   labelHost();
   buildGrid();
