@@ -6,7 +6,7 @@ name: EDRDG refresh
 #
 # On the 1st of each month this fetches the newest RADKFILE, KRADFILE and KANJIDIC2 and writes
 # src/data/radkfile.data.ts and strokes.data.ts again (scripts/build-data.ts). If they changed
-# (the SHA-256 of a file is in the data), it pushes them to a branch, data/edrdg-YYYY-MM, and FAILS on purpose,
+# (the SHA-256 of a file is in the data; a new KANJIDIC2 file with the same counts is no change), it pushes them to a branch, data/edrdg-YYYY-MM, and FAILS on purpose,
 # so the failure is the reminder: land the branch on main with a patch version in CHANGELOG.md, then tag it.
 # It opens no pull request and never pushes to main. A push to a branch that is not main starts no other workflow here.
 # The names (from one pinned commit of Kanji alive) do not change, and are not made again.
@@ -28,10 +28,17 @@ jobs:
         with:
           node-version: 24
       - name: Fetch the newest files and write the data again
-        run: node scripts/build-data.ts
+        # EDRDG's server sometimes does not answer. The script writes nothing until it has all three files.
+        run: |
+          for pause in 60 240 0; do
+            node scripts/build-data.ts && exit 0
+            sleep "$pause"
+          done
+          exit 1
       - name: Leave the new data on a branch, and say so by failing
         run: |
-          if git diff --quiet -- src/data; then
+          # KANJIDIC2 is made afresh every day, so the line that records its file is not a change by itself.
+          if git diff --quiet -I'^  source: \{ name: "KANJIDIC2"' -- src/data; then
             echo "The radicals and the strokes are what EDRDG's newest files make. Nothing to land."
             exit 0
           fi
