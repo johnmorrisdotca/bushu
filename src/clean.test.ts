@@ -19,6 +19,7 @@ const FORBIDDEN = [
 const SKIP = new Set([
   ".git",
   ".pnpm-store",
+  ".usage",
   "coverage",
   "dist",
   "node_modules",
