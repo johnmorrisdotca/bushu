@@ -22,8 +22,8 @@
       "gzip": 8876
     },
     "./picker": {
-      "minified": 17651,
-      "gzip": 5916,
+      "minified": 17723,
+      "gzip": 5930,
       "chunks": {
         "count": 5,
         "minified": 228390,
@@ -32,8 +32,8 @@
       }
     },
     "./element": {
-      "minified": 23251,
-      "gzip": 7676,
+      "minified": 23322,
+      "gzip": 7679,
       "chunks": {
         "count": 6,
         "minified": 229129,
@@ -42,8 +42,8 @@
       }
     },
     "./element/define": {
-      "minified": 23256,
-      "gzip": 7681,
+      "minified": 23327,
+      "gzip": 7686,
       "chunks": {
         "count": 6,
         "minified": 229129,

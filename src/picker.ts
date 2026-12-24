@@ -7,7 +7,7 @@ import {
   radicalsInKanji,
   usableRadicals,
 } from "./radicals.ts";
-import { type BushuLanguage, bushuLanguageOf, bushuSay } from "./strings.ts";
+import { BUSHU_STRINGS, type BushuLanguage, bushuLanguageOf, bushuSay } from "./strings.ts";
 import { BUSHU_STYLE } from "./style.ts";
 import type { Radical } from "./types.ts";
 
@@ -232,16 +232,15 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
   const gridBox = make("div", "bp-grid");
   gridBox.setAttribute("role", "group");
   root.append(chosenBox, says, results, detail, gridBox);
+  // A host that already wears the class was left by an earlier mount, and so was its role.
+  const hadRole = host.hasAttribute("role") && !host.classList.contains("bushu");
   host.classList.add("bushu");
-  const hadRole = host.hasAttribute("role");
   if (!hadRole) host.setAttribute("role", "group");
-  /** The label the picker wrote on the host. A label that says anything else is the host's own, and is left alone. */
-  let written: string | null = null;
+  /** A label that is none of the picker's own, in any language, is the host's, and is left alone. */
+  const ownLabels = Object.values(BUSHU_STRINGS).map((words) => words.pickerLabel!);
   function labelHost(): void {
     const now = host.getAttribute("aria-label");
-    if (now !== null && now !== written) return;
-    written = say("pickerLabel");
-    host.setAttribute("aria-label", written);
+    if (now === null || ownLabels.includes(now)) host.setAttribute("aria-label", say("pickerLabel"));
   }
   host.replaceChildren(root);
 
@@ -493,7 +492,7 @@ export function mountBushu(host: HTMLElement, options: BushuMountOptions): Bushu
       host.replaceChildren();
       host.classList.remove("bushu");
       if (!hadRole) host.removeAttribute("role");
-      if (written !== null && host.getAttribute("aria-label") === written) host.removeAttribute("aria-label");
+      if (ownLabels.includes(host.getAttribute("aria-label") ?? "")) host.removeAttribute("aria-label");
     },
   };
 

@@ -263,6 +263,11 @@ describe("bushu-picker", () => {
     }
     expect([own.getAttribute("role"), own.getAttribute("aria-label")]).toEqual(["region", "Article dictionary"]);
     expect([bare.getAttribute("role"), bare.getAttribute("aria-label")]).toEqual([null, null]);
+    mountBushu(bare, { radicals });
+    const again = mountBushu(bare, { radicals, language: "ja" });
+    expect(bare.getAttribute("aria-label")).toBe(BUSHU_STRINGS.ja.pickerLabel);
+    again.destroy();
+    expect([bare.getAttribute("role"), bare.getAttribute("aria-label")]).toEqual([null, null]);
   });
 
   it("keeps keyboard focus in the picker when the control that had it goes away", () => {
