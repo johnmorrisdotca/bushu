@@ -96,6 +96,10 @@ def find_radicals(text: str = "", *, tag: str | Sequence[str] | None = None) -> 
     With ``tag``, only radicals of that kind, or of any of those kinds.
     """
     asked = [tag] if isinstance(tag, str) else list(tag or ())
+    known = [one.id for one in tags()]
+    for one in asked:
+        if one not in known:
+            raise ValueError(f'bushu: unknown kind "{one}"; the kinds are {", ".join(known)}')
     raw = text.strip(SPACE)
     query = _fold(raw)
     words = "" if query in _FILLER else f" {query} "

@@ -210,7 +210,7 @@ const query = () => {
     term.slice(0, 1 + int(4)),
   ]).toWellFormed();
 };
-const tagIds = [...TAGS.map((tag) => tag.id), "nothing"];
+const tagIds = TAGS.map((tag) => tag.id);
 const tagged = () => (chance(0.7) ? null : chance(0.6) ? pick(tagIds) : many(3, () => pick(tagIds)));
 save(
   "find_radicals",
