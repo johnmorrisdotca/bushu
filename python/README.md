@@ -61,7 +61,7 @@ print(bushu.find_radicals(tag="plant")[:4])
 
 `find_radicals` takes a shape, a Japanese name, its romaji, an English meaning or a kind in English or Japanese. 228 of the 253 parts have a sourced name. A kind that does not exist raises `ValueError`; `bushu.tags()` lists them all.
 
-`find_radicals` には、部品の形、日本語の名前、そのローマ字表記、英語の意味、種類（英語か日本語）を渡せます。253個の部品のうち228個に、出典のある名前が付いています。ない種類を指定すると `ValueError` になります。種類の一覧は `bushu.tags()` で分かります。
+`find_radicals` には、部品の形、日本語の名前、そのローマ字表記、英語の意味、種類（英語か日本語）を渡せます。253個の部品のうち228個に、出典のある名前が付いています。存在しない種類を指定すると `ValueError` になります。種類の一覧は `bushu.tags()` で分かります。
 
 ## Compared with jamdict / jamdict との比較
 
