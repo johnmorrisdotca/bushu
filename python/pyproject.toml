@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bushu"
+version = "0.1.0"
+description = "Bushu 部首: find kanji by their radicals. Intersects RADKFILE parts for 6,355 kanji, with Japanese radical names, stroke counts and search by kind. No dependencies."
+readme = "README.md"
+license = "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "John Morris" }]
+requires-python = ">=3.10"
+keywords = [
+    "japanese",
+    "kanji",
+    "radicals",
+    "bushu",
+    "radical-search",
+    "kanji-search",
+    "kanji-lookup",
+    "multi-radical",
+    "radkfile",
+    "kradfile",
+    "kanjidic2",
+    "kanji-components",
+    "stroke-count",
+    "dictionary",
+    "language-learning",
+    "kanji-radicals",
+    "部首",
+    "漢字",
+    "部品",
+    "漢字検索",
+    "部首検索",
+    "画数",
+    "部首名",
+    "さんずい",
+    "にんべん",
+    "くさかんむり",
+    "偏",
+    "旁",
+    "冠",
+    "日本語",
+    "漢字の部品",
+    "漢字辞典",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Natural Language :: English",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Education",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://johnmorrisdotca.github.io/bushu/"
+Documentation = "https://github.com/johnmorrisdotca/bushu/tree/main/python#readme"
+Source = "https://github.com/johnmorrisdotca/bushu"
+Changelog = "https://github.com/johnmorrisdotca/bushu/blob/main/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/bushu/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["bushu"]
+
+[tool.setuptools.package-data]
+bushu = ["py.typed", "data/*.json"]
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "BLE", "C4", "E", "F", "I", "ISC", "PIE", "PLE", "RET", "RUF", "SIM", "UP", "W"]
+# Letters of other alphabets are here on purpose.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
