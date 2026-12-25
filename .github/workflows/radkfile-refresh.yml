@@ -8,6 +8,8 @@ name: EDRDG refresh
 # src/data/radkfile.data.ts and strokes.data.ts again (scripts/build-data.ts). If they changed
 # (the SHA-256 of a file is in the data; a new KANJIDIC2 file with the same counts is no change), it pushes them to a branch, data/edrdg-YYYY-MM, and FAILS on purpose,
 # so the failure is the reminder: land the branch on main with a patch version in CHANGELOG.md, then tag it.
+# PyPI needs a release of its own: a new version in python/pyproject.toml, python/src/bushu/__init__.py and
+# python/CHANGELOG.md (with the new data line), and a python-v<version> tag. The Python tests fail until then.
 # It opens no pull request and never pushes to main. A push to a branch that is not main starts no other workflow here.
 # The names (from one pinned commit of Kanji alive) do not change, and are not made again.
 on:
@@ -49,5 +51,5 @@ jobs:
           git add src/data
           git commit -m "The radicals and the strokes from EDRDG's newest files"
           git push --force origin "$branch"
-          echo "::error::EDRDG's files changed. Land $branch on main with a new version in CHANGELOG.md and a tag, then delete the branch."
+          echo "::error::EDRDG's files changed. Land $branch on main with a new version in package.json and CHANGELOG.md and a v<version> tag. For PyPI, also set a new version in python/pyproject.toml and python/src/bushu/__init__.py, add it to python/CHANGELOG.md with the data line the failing Python test prints, and tag python-v<version>. Then delete the branch."
           exit 1
