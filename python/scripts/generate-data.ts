@@ -1,4 +1,4 @@
-// Writes the data the Python package reads, from the TypeScript source, and copies the licence notes beside it.
+// Writes the data the Python package reads, from the TypeScript source, and copies the licence beside it. NOTICE.md is this package's own.
 import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { RADICAL_NAMES } from "../../src/data/names.data.ts";
 import { RADICAL_TAG_ROWS } from "../../src/data/radical-tags.data.ts";
@@ -43,5 +43,5 @@ write("forms.json", {
   strokeCorrections: RADKFILE_STROKE_CORRECTIONS,
   letters: ranges(/[\p{L}\p{N}]/u),
 });
-for (const file of ["LICENSE", "NOTICE.md"]) copyFileSync(new URL(file, root), new URL(`../${file}`, import.meta.url));
+copyFileSync(new URL("LICENSE", root), new URL("../LICENSE", import.meta.url));
 console.log("bushu data written");

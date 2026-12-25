@@ -59,9 +59,9 @@ print(bushu.find_radicals("water")[:4])
 print(bushu.find_radicals(tag="plant")[:4])
 ```
 
-`find_radicals` takes a shape, a Japanese name, its romaji, an English meaning or a kind in English or Japanese. 228 of the 253 parts have a sourced name.
+`find_radicals` takes a shape, a Japanese name, its romaji, an English meaning or a kind in English or Japanese. 228 of the 253 parts have a sourced name. A kind that does not exist raises `ValueError`; `bushu.tags()` lists them all.
 
-`find_radicals` には、部品の形、日本語の名前、そのローマ字表記、英語の意味、種類（英語か日本語）を渡せます。253個の部品のうち228個に、出典のある名前が付いています。
+`find_radicals` には、部品の形、日本語の名前、そのローマ字表記、英語の意味、種類（英語か日本語）を渡せます。253個の部品のうち228個に、出典のある名前が付いています。ない種類を指定すると `ValueError` になります。種類の一覧は `bushu.tags()` で分かります。
 
 ## Compared with jamdict / jamdict との比較
 
@@ -75,7 +75,7 @@ print(bushu.find_radicals(tag="plant")[:4])
 | Words, and kanji readings and meanings / 単語、漢字の読みと意味 | no / なし | yes / あり |
 | Searches a second / 1秒あたりの検索回数 | 9,000 | 26,000 |
 | Import to first answer / 読み込みから最初の結果まで | 0.03 s | 0.07 s |
-| Installed size / インストール後のサイズ | 0.2 MB | 310 MB |
+| Installed size / インストール後のサイズ | 0.3 MB | 310 MB |
 | Japanese radical names / 部首の日本語名 | 228 / 253 | 86 / 253 |
 | Search by kind / 種類での検索 | yes / あり | no / なし |
 | Stroke counts / 画数 | yes / あり | yes / あり |
@@ -90,6 +90,6 @@ The two do not always agree. Among the 6,355 kanji both have, they list a differ
 
 ## Data and licences / データとライセンス
 
-The code is MIT. The parts and their kanji are from RADKFILE and KRADFILE, the stroke counts from KANJIDIC2, all the property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) and used under CC BY-SA 4.0 and the [Group's licence](https://www.edrdg.org/edrdg/licence.html). The radical names are from [Kanji alive](https://kanjialive.com), CC BY 4.0. A page that shows these kanji or radicals should say where they are from; [NOTICE.md](https://github.com/johnmorrisdotca/bushu/blob/main/NOTICE.md), also in the package, has a line to use. `bushu.data_sources()` says which files the data was made from and when; take the newest release to keep it current.
+The code is MIT. The parts and their kanji are from RADKFILE and KRADFILE, the stroke counts from KANJIDIC2, all the property of the [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) and used under CC BY-SA 4.0 and the [Group's licence](https://www.edrdg.org/edrdg/licence.html). The radical names are from [Kanji alive](https://kanjialive.com), CC BY 4.0. A page that shows these kanji or radicals should say where they are from; [NOTICE.md](https://github.com/johnmorrisdotca/bushu/blob/main/python/NOTICE.md), also in the package, has a line to use. `bushu.data_sources()` says which files the data was made from and when; take the newest release to keep it current.
 
-コードは MIT ライセンスです。部品と漢字の対応は RADKFILE と KRADFILE、画数は KANJIDIC2 のもので、いずれも [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) が権利を持ち、CC BY-SA 4.0 と[同グループの利用条件](https://www.edrdg.org/edrdg/licence.html)に従って使っています。部首の名前は [Kanji alive](https://kanjialive.com) のもので、CC BY 4.0 です。これらの漢字や部首を表示するページには出典を書いてください。パッケージにも入っている [NOTICE.md](https://github.com/johnmorrisdotca/bushu/blob/main/NOTICE.md) に、そのまま使える文があります。データの元ファイルと取得日は `bushu.data_sources()` で分かります。最新の状態を保つには、最新のリリースに更新してください。
+コードは MIT ライセンスです。部品と漢字の対応は RADKFILE と KRADFILE、画数は KANJIDIC2 のもので、いずれも [Electronic Dictionary Research and Development Group](https://www.edrdg.org/) が権利を持ち、CC BY-SA 4.0 と[同グループの利用条件](https://www.edrdg.org/edrdg/licence.html)に従って使っています。部首の名前は [Kanji alive](https://kanjialive.com) のもので、CC BY 4.0 です。これらの漢字や部首を表示するページには出典を書いてください。パッケージにも入っている [NOTICE.md](https://github.com/johnmorrisdotca/bushu/blob/main/python/NOTICE.md) に、そのまま使える文があります。データの元ファイルと取得日は `bushu.data_sources()` で分かります。最新の状態を保つには、最新のリリースに更新してください。

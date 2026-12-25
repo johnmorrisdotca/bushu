@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Bushu 部首: find kanji by their radicals. Intersects RADKFILE parts for 6,355 kanji, with Japanese radical names, stroke counts and search by kind. No dependencies."
 readme = "README.md"
 license = "MIT AND CC-BY-SA-4.0 AND CC-BY-4.0"
-license-files = ["LICENSE", "NOTICE.md"]
+license-files = ["LICENSE", "NOTICE.md", "LICENSES/*", "LICENSES/EDRDG/*"]
 authors = [{ name = "John Morris" }]
 requires-python = ">=3.10"
 keywords = [

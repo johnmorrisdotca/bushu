@@ -1,7 +1,6 @@
 # Written from the TypeScript source by scripts/generate-data.ts
 src/bushu/data/
 LICENSE
-NOTICE.md
 # Written by scripts/generate-cases.ts
 tests/cases/
 __pycache__/

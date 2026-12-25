@@ -3,3 +3,4 @@ prune tests/cases
 prune tests/__pycache__
 recursive-include src/bushu/data *.json
 include LICENSE NOTICE.md
+graft LICENSES

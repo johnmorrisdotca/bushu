@@ -17,6 +17,9 @@ const FORBIDDEN = [
   /heisig/i,
 ];
 const SKIP = new Set([
+  // python/LICENSES/EDRDG: the Group's own licence and documentation pages, shipped unchanged; they print its addresses
+  // and the index names its dictionary file holds
+  "EDRDG",
   ".git",
   ".pnpm-store",
   ".usage",
