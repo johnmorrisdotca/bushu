@@ -376,6 +376,22 @@ kanjiForRadicals(RADKFILE.radicals, [findRadicals("雨")[0]!]); // the kanji tha
 
 `@johnmorrisdotca/bushu/picker` の `mountBushu(host, options)` は、選んだ部品、結果、漢字のカード、画数順の一覧を描きます。`<bushu-picker>` 要素には `lang`、`parts`、`kanji`、`limit`、`size`、`width`、`theme`、`label` を指定できます。オプション、メソッド、イベントは[選択画面と要素](docs/guides/ja/picker.md)にあります。`parts` と `toggle` では、`阝`を指定すると、おおざと（「邦」の阝）が選ばれます。こざとへん（「阡」の阝）を選ぶには、`阡`と指定してください。
 
+## Python / Python版
+
+The same radical index, names and search for Python 3.10 and later, with no dependencies. See [python/README.md](python/README.md) and the [Python guide](docs/guides/python.md).
+
+同じ部首のデータ、名前、検索を Python 3.10 以降でも使えます。ほかのパッケージは不要です。[python/README.md](python/README.md) と [Python のガイド](docs/guides/ja/python.md)をご覧ください。
+
+```sh
+pip install bushu
+```
+
+```text
+import bushu
+
+print(bushu.kanji_for_radicals(["日", "月"])[:6])
+```
+
 ## API
 
 The [documentation](https://johnmorrisdotca.github.io/bushu/docs/) provides paired guides, local search and checked examples. The [API index](https://johnmorrisdotca.github.io/bushu/api.html) retains export anchors.
