@@ -6,6 +6,17 @@ import { at, open, picker, tile } from "./demo.ts";
 const results = (page: Page) => page.locator(`${at("picker")} .bp-kanji`);
 const says = (page: Page) => picker(page).locator(".bp-says");
 
+test("a part in Browse starts a new search in the finder", async ({ page }) => {
+  const errors = await open(page, "?lang=en&parts=日月");
+  await page.locator("#tab-browse").click();
+  await expect(page.locator("#parts .fam-chip")).toHaveCount(253);
+  await page.locator('#parts [data-part="木"]').click();
+  await expect(picker(page)).toBeVisible();
+  await expect(picker(page).locator(".bp-chip")).toHaveCount(1);
+  await expect(picker(page).locator('.bp-chip[data-radical="木"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test("the grid is the 253 radicals grouped by stroke count, fewest first, on tiles a finger can press", async ({
   page,
 }) => {

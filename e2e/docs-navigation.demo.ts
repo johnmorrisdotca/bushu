@@ -7,12 +7,15 @@ for (const path of ["/", "/builder.html"]) {
     const errors = listen(page);
     await serve(page);
     await page.goto(`${path}?lang=ja&seed=42`);
-    const docs = page.locator('[data-say="pageDocs"]');
+    const desktop = page.locator('header nav > a[data-say="pageDocs"]');
+    const mobile = !(await desktop.isVisible());
+    const docs = mobile ? page.locator('header kazoku-menu.fam-menu [data-say="pageDocs"]') : desktop;
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
     await language(page, "en");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
     await language(page, "ja");
+    if (mobile) await page.locator("header kazoku-menu.fam-menu button.opener").click();
     await docs.click();
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
@@ -31,6 +34,8 @@ test("API anchors lead through a reference and back to the native table", async 
   await page.locator("header .lang button.lang-opener").click();
   await page.locator('header .lang a[data-lang="ja"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  if (!(await page.locator("header nav > a").filter({ hasText: "デモ" }).isVisible()))
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.getByRole("link", { name: "デモ", exact: true }).click();
   await expect(page.locator('[data-testid="picker"]')).toBeVisible();
   expect(errors).toEqual([]);
