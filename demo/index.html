@@ -8,7 +8,8 @@
   <body>
     <main>
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:lookup-->
       <section class="setup" aria-labelledby="find-title">
         <h2 id="find-title" data-say="findTitle">Find a kanji</h2>
         <div id="picker" data-testid="picker" data-help-en="Tap the parts you can see in the kanji, in any order. The kanji that hold all of them appear, and the parts that could not narrow them further are dimmed. Tap a chosen part to take it away." data-help-ja="漢字の中に見える部品を、順番は問わず選びます。選んだ部品をすべて含む漢字が出て、それ以上絞れない部品は薄くなります。選んだ部品をもう一度押すと、はずれます。" data-help-after></div>
@@ -21,6 +22,14 @@
         <div class="setup fam-row" data-help-en="Type a kanji to see the parts it is made of, without choosing anything." data-help-ja="漢字をひとつ入力すると、その漢字を作っている部品が見られます。"><label class="fam-label" for="kanji-input" data-say="kanji">Parts of a kanji</label><input class="fam-field kanji-input" id="kanji-input" data-testid="kanji-input" type="text" inputmode="text" maxlength="2" autocomplete="off" lang="ja" data-say-placeholder="kanjiPlaceholder" /></div>
         <p class="fam-fine" data-say="keep">Your parts and these options stay on this device.</p>
       </section>
+      <!--tab:browse-->
+      <p data-say="browseText"></p>
+      <div id="parts" class="fam-actions"></div>
+      <!--tab:works-->
+      <p data-say="partText"></p>
+      <p data-say="matchText"></p>
+      <!--tab:use-->
+      <!--family:install-->
       <section class="more" aria-labelledby="more-title">
         <h2 id="more-title" data-say="moreTitle">Using it</h2>
         <p data-say="moreText">The picker above is the package itself: the lookup, the data and the words. Each line below is all it takes.</p>
@@ -40,7 +49,6 @@
         <p data-say="tagText">The same picker in one element, with no framework: 氵 and 日 chosen, in Japanese, forty kanji at most.</p>
         <bushu-picker id="tag" data-testid="tag" parts="氵 日" lang="ja" limit="40"></bushu-picker>
       </section>
-      <!-- family:unreviewed -->
       <section class="fam-panel card" aria-labelledby="put-title">
         <h2 id="put-title">Put it in your page</h2>
         <p id="put-text">Choose the parts to start with, then take the code for your page.</p>
@@ -57,7 +65,8 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

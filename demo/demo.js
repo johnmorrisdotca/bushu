@@ -1,11 +1,15 @@
 // The demo page's own script: the radical picker, played by the package's own `mountBushu` (the grid by stroke count, the parts chosen, the kanji
 // that hold every one of them, the card of the kanji tapped), with the options the package has, kept on this device between visits, and spoken in
 // the language the header's chooser picks.
+import { radicalForm, radicalGroups } from "./dist/index.js";
 import { loadBushuData, mountBushu } from "./dist/picker-entry.js";
 
 // The page's own words, in the two languages it speaks. Set as text, never as HTML.
 const WORDS = {
   en: {
+    browseText: "Choose a part to start a new search.",
+    partText: "A part is a shape you can see inside a kanji. For example, the three drops in 海 are the water part.",
+    matchText: "Choose more parts to narrow the results. Every match contains all the parts you picked.",
     pageDocs: "Docs",
     pageApi: "API",
     pitch: "Find a kanji by the parts you can see in it.",
@@ -30,6 +34,9 @@ const WORDS = {
     foot: "The radicals and their kanji are RADKFILE, the strokes are KANJIDIC2 (both EDRDG, CC BY-SA 4.0), and the school names are Kanji alive (CC BY 4.0). Your choices stay on this device.",
   },
   ja: {
+    browseText: "部品を一つ選ぶと、新しい検索が始まります。",
+    partText: "部品とは、漢字の中に見える形のことです。たとえば「海」の左にある三つの点は、水を表す部品です。",
+    matchText: "部品を追加すると、候補が絞られます。選んだ部品をすべて含む漢字だけが表示されます。",
     pageDocs: "ドキュメント",
     pageApi: "API",
     pitch: "漢字の中に見える部品から、その漢字を探します。",
@@ -159,6 +166,10 @@ function render() {
     (each) => change({ limit: each }),
     (each) => String(each),
   );
+  for (const button of document.querySelectorAll("#parts button")) {
+    const label = data.names(button.dataset.part);
+    button.title = label || button.textContent;
+  }
   mount.set({
     language: language.lang,
     names: nameOf,
@@ -183,14 +194,32 @@ document.getElementById("kanji-input").addEventListener("input", (event) => {
   if (typed !== undefined) mount.select(typed);
 });
 
+const parts = document.getElementById("parts");
+for (const group of radicalGroups(data.radicals)) {
+  for (const key of group.radicals) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "fam-chip";
+    button.dataset.part = key;
+    button.textContent = radicalForm(key);
+    button.addEventListener("click", () => {
+      mount.select(null);
+      mount.set({ chosen: [key] });
+      document.getElementById("kanji-input").value = "";
+      document.getElementById("tab-lookup").click();
+      document.getElementById("tab-lookup").focus();
+    });
+    parts.append(button);
+  }
+}
 render();
 name();
 if (kanji !== null) document.getElementById("kanji-input").value = kanji;
 host.dataset.ready = "true";
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header a[data-say="pageDocs"]')) {
+    link.href = language.lang === "ja" ? "docs/ja/index.html" : "docs/index.html";
+  }
 }
 docsLink();

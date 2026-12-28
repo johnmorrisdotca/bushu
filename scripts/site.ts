@@ -12,8 +12,9 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
-import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { pageCreditsHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 import { type PackageJson, publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
@@ -23,24 +24,8 @@ const ALT =
 const ICON =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232f5d4a'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23f3efe4'%3E部%3C/text%3E%3C/svg%3E";
 
-const names = { name: "Bushu 部首", nameJa: "部首 Bushu" };
-/** The header line of a page: the package's name and what the page shows. */
-const headerOf = (what: string, whatJa: string, description: string, descriptionJa: string) =>
-  pageHeaderHtml({
-    en: { name: names.name, what, description },
-    ja: { name: names.nameJa, what: whatJa, description: descriptionJa },
-  });
-const credits = pageCreditsHtml(
-  {
-    en: [
-      "The lookup and the picker are the Bushu package's own (MIT). The data is RADKFILE and KANJIDIC2 (EDRDG, CC BY-SA 4.0) and Kanji alive (CC BY 4.0).",
-    ],
-    ja: [
-      "検索と選択画面は Bushu パッケージ（MIT）です。データは RADKFILE と KANJIDIC2（EDRDG、CC BY-SA 4.0）、Kanji alive（CC BY 4.0）を使っています。",
-    ],
-  },
-  { href: "https://github.com/johnmorrisdotca/bushu/blob/main/NOTICE.md" },
-);
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
 const links = [
   { href: "docs/index.html", say: "pageDocs" },
   { href: "api.html", say: "pageApi" },
@@ -61,20 +46,11 @@ const head = `${familyHead({
 const parts = {
   header: familyHeader({ id, links }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 const page = readFileSync("demo/index.html", "utf8")
   .replace("<!--family:head-->", () => head)
-  .replace("<!--frame:header-->", () =>
-    headerOf(
-      "Radical picker",
-      "部首検索",
-      "Find a kanji by the parts you can see in it.",
-      "漢字の中に見える部品から、その漢字を探します。",
-    ),
-  )
-  .replace("<!--frame:credits-->", () => credits)
   .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key: keyof typeof parts) => parts[key]);
 
 rmSync("site", { recursive: true, force: true });
@@ -87,17 +63,14 @@ writeFileSync(
   "site/family.css",
   `${familyCss}
 :root { --muted: #656861; }
-kazoku-page-header { margin-bottom: 12px; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
 .card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
 .card h2 { font-size: 1.05rem; }
 .card p { color: var(--muted); font-size: 0.9rem; }
-.card ~ kazoku-page-credits { display: block; margin-top: 24px; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options fieldset { min-inline-size: 0; margin: 0; }
 `,
 );
-writeFileSync("site/index.html", page);
+writeFileSync("site/index.html", withFamilyTabs(page, { id, docs: "docs/index.html", api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
 // The family header's language picker, theme switch and Menu, as one small module for every page of the site (the demo, the builder, the API reference and the docs).
@@ -127,22 +100,15 @@ const builderParts = {
   }),
   builderHeader: familyHeader({ id, links: [{ href: "./", say: "toGallery" }, ...links] }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 writeFileSync(
   "site/builder.html",
   readFileSync("demo/builder.html", "utf8")
     .replace("<!--family:head-->", () => builderParts.builderHead)
-    .replace("<!--frame:header-->", () =>
-      headerOf(
-        "Embed builder",
-        "埋め込みコードの作成",
-        "Choose radicals and a kanji, then copy the embed code.",
-        "部首と漢字を選んで、埋め込み用のコードをコピーできます。",
-      ),
-    )
-    .replace("<!--frame:credits-->", () => credits)
+    .replace("<!--frame:header-->", () => builderParts.builderHeader)
+    .replace("<!--frame:credits-->", () => builderParts.footer)
     .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key: keyof typeof builderParts) => builderParts[key]),
 );
 // The page made to sit in another site's iframe has the credit line in its small form.

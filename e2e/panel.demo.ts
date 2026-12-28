@@ -6,6 +6,7 @@ test("Put it in your page follows the parts chosen on the page, in either langua
   const errors = await open(page, "?lang=en&help=off&parts=");
   const code = page.locator("#embed-panel pre").first();
   await tile(page, "木").click();
+  await page.locator("#tab-use").click();
   await expect(code).toContainText('parts="木"');
   await expect(page.locator("#embed-panel bushu-picker")).toHaveAttribute("parts", "木");
   await page.locator('#embed-size button[data-value="320"]').click();
@@ -14,6 +15,7 @@ test("Put it in your page follows the parts chosen on the page, in either langua
   await language(page, "ja");
   await expect(page.locator("#put-title")).toHaveText("自分のページに入れる");
   await expect(code).toContainText('lang="ja"');
+  await page.locator("#tab-lookup").click();
   await expect(picker(page).locator(`.bp-chip[data-radical="木"]`)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors).toEqual([]);
@@ -22,6 +24,7 @@ test("Put it in your page follows the parts chosen on the page, in either langua
 test("the code names こざとへん by its key, because its shape is おおざと's too", async ({ page }) => {
   const errors = await open(page, "?lang=en&help=off&parts=");
   await tile(page, "阡").click();
+  await page.locator("#tab-use").click();
   const panel = page.locator("#embed-panel");
   await expect(panel.locator("pre").first()).toContainText('parts="阡"');
   await expect(panel.locator(`bushu-picker .bp-chip[data-radical="阡"]`)).toBeVisible();
@@ -40,6 +43,7 @@ test("the code names こざとへん by its key, because its shape is おおざ�
 for (const width of [320, 480, 640]) {
   test(`the frame the code names, ${width} px wide, shows the whole picker and its credit`, async ({ page }) => {
     await open(page, "?lang=en&help=off");
+    await page.locator("#tab-use").click();
     await page.locator(`#embed-size button[data-value="${width}"]`).click();
     await page.locator("#embed-panel").getByRole("tab", { name: "iframe" }).click();
     const code = (await page.locator("#embed-panel pre").first().textContent())!;

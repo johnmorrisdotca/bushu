@@ -1,4 +1,9 @@
 {
+  "credits": {
+    "en": "The lookup and the picker are the Bushu package's own (MIT). The data is RADKFILE and KANJIDIC2 (EDRDG, CC BY-SA 4.0) and Kanji alive (CC BY 4.0).",
+    "ja": "検索と選択画面は Bushu パッケージ（MIT）です。データは RADKFILE と KANJIDIC2（EDRDG、CC BY-SA 4.0）、Kanji alive（CC BY 4.0）を使っています。",
+    "href": "https://github.com/johnmorrisdotca/bushu/blob/main/NOTICE.md"
+  },
   "job": "Find kanji by their radicals",
   "pitch": {
     "en": "Choose the parts you can see in a kanji, intersect their matches, and add a radical picker to your page.",
